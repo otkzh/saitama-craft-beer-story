@@ -248,6 +248,7 @@ footer{padding-bottom:96px;line-height:1.8}
 .tonight-card h4{font-family:var(--serif);font-size:clamp(1.3rem,5.5vw,1.8rem);line-height:1.55;letter-spacing:.05em;margin:0 0 10px;font-weight:600}
 .tonight-card p{margin:0;line-height:1.9;opacity:.94}
 .tonight-card .meta{font-family:var(--sans);font-size:.8rem;opacity:.8;margin-top:14px}
+.tonight-card .tonight-reason{font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;opacity:.85;margin-top:8px}
 .tonight-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tonight-actions button,.tonight-actions a{flex:1 1 150px;min-height:48px;border:1px solid var(--line);background:var(--card);
  color:var(--ink);border-radius:8px;font-family:var(--serif);font-size:1rem;letter-spacing:.08em;cursor:pointer;
@@ -446,10 +447,44 @@ nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
  #netSvg{background:rgba(33,26,19,.58)}
  #netInfo{background-color:rgba(42,33,25,.90)}
 }
+
+/* ===== ビールの色の移ろい ===== */
+:root{--head1:#3a2410;--head2:#7a3f14;--tabbg:rgba(255,248,236,.86);--tint1:rgba(255,244,224,.82);--tint2:rgba(238,246,242,.82);--tint3:rgba(246,241,230,.82)}
+header{background:linear-gradient(135deg,var(--head1),var(--head2))}
+nav.tabs{background:var(--tabbg)}
+.card,.detail,.controls label,.netwrap,#netInfo,.entry-card,.table-wrap,details.fold,
+.layerfab,.layersheet,.toc,.ep-nav a,.tonight-actions button,.tonight-actions a,
+.activefilters button,.nettools button{background-color:var(--card)}
+.controls input[type=search],.controls select,.back,.chip,#termPop,.reader{background-color:var(--card);color:var(--ink)}
+.facts span,.toc a,.quoted-photo figure{background-color:var(--tint3)}
+.firstbatch{background-color:var(--tint1)}
+.latest{background-color:var(--tint2)}
+.unknowns{background-color:var(--tint3);color:var(--muted)}
+#netSvg{background:var(--tint3)}
+#beerWord{position:fixed;right:58px;bottom:84px;z-index:1500;pointer-events:none;
+ font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.42em;
+ color:var(--ink);opacity:0;transition:opacity 2.2s ease;text-transform:uppercase}
+#beerWord.show{opacity:.40}
+@media(prefers-reduced-motion:reduce){#beerWord{display:none}}
+
+/* ===== ライト／ダーク切り替え（一つの小さなアイコン、右下固定） ===== */
+#themeToggle{position:fixed;right:6px;bottom:10px;z-index:1700;width:44px;height:44px;
+ padding:13px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:0;opacity:.55;
+ -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+#themeToggle svg{display:block;width:18px;height:18px}
+#themeToggle:hover,#themeToggle:active{opacity:.9}
+#themeToggle:focus-visible{outline:1px solid currentColor;outline-offset:-5px}
+@media(max-width:760px){#themeToggle{bottom:calc(60px + env(safe-area-inset-bottom))}}
+table.beers thead th{background:var(--theadbg,#f3e8d5);color:var(--theadink,#5a431f)}
+.b-src{background:var(--srcbg,#efe6d4);color:var(--srcink,#6b5636)}
+.activefilters .af{background:var(--tint1)}
+.card .thumb{background:linear-gradient(135deg,var(--head2),var(--head1))}
+.tonight-card{background:linear-gradient(150deg,var(--head1),var(--head2))}
 </style>
 </head>
 <body>
 <div id="ambientBubbles" aria-hidden="true"></div>
+<div id="beerWord" aria-hidden="true"></div>
 <div id="readMeter" aria-hidden="true"><span class="rm-label">読了</span><span class="rm-track"><i id="readMeterBar"></i></span><span class="rm-pct" id="readMeterPct">0%</span></div>
 <div id="splash" role="button" aria-label="タップして本編へ">
   <div class="s-bubbles" aria-hidden="true"></div>
@@ -467,6 +502,10 @@ nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
   <p>埼玉県のブルワリーと、飲める店・買える店、県外のコラボ相手。人と人のつながりと、最初の一杯の物語。</p>
   <div class="counts" id="counts"></div>
 </header>
+<button type="button" id="themeToggle" aria-label="ダークテーマへ切り替え" title="ダークへ">
+  <svg class="tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+  <svg class="tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+</button>
 <nav class="tabs" id="tabs" role="tablist" aria-label="表示切替">
   <button data-view="home" class="active" role="tab" aria-selected="true">ホーム</button>
   <button data-view="map" role="tab" aria-selected="false">地図</button>
@@ -1997,10 +2036,55 @@ function selectNetEdge(i){
 /* ---------- ホーム（物語と探索を前面に） ---------- */
 function initHome(){
   const c=actualCounts();
-  /* 今夜の一話：日付で決まるので、その日は同じ話が出る */
+  /* 今夜の一話：日付に合う話を優先する。
+     月日の近さ（周年・開店・最初の一杯の日）を最優先し、時期に合う季節の話を加味。
+     同点は日付シードで決定的に選び、同じ日は同じ話。該当がなければ日替わり選択。 */
   const now=new Date();
   const seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
-  const tonight=D.episodes[seed%D.episodes.length];
+  const pickTonight=()=>{
+    const tm=now.getMonth()+1, td=now.getDate(), ty=now.getFullYear();
+    const dayOf=(m,d)=>{const c=[31,28,31,30,31,30,31,31,30,31,30,31];let n=d;for(let i=0;i<m-1;i++)n+=c[i];return n;};
+    const todayN=dayOf(tm,td);
+    const seasons=[['冬',['冬','雪','クリスマス','正月','新年']],['春',['春','桜','花見']],
+      ['夏',['夏','海','ビアガーデン']],['秋',['秋','紅葉','収穫','オクトーバーフェスト']]];
+    const season=tm===12||tm<=2?seasons[0]:tm<=5?seasons[1]:tm<=8?seasons[2]:seasons[3];
+    let best=null;
+    for(const e of D.episodes){
+      const m=String(e.date||'').match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/);
+      let score=0, reason='';
+      if(m&&m[2]&&m[3]){
+        const y=+m[1], em=+m[2], ed=+m[3];
+        let dist=Math.abs(dayOf(em,ed)-todayN); dist=Math.min(dist,365-dist);
+        const years=ty-y;
+        if(dist===0) score=100;
+        else if(dist<=3) score=88-dist*2;
+        else if(dist<=7) score=74-dist;
+        else if(dist<=14) score=58-dist;
+        else if(dist<=31) score=40-Math.floor(dist/3);
+        if(score>0){
+          if(e.kind==='founding'||e.kind==='first_batch') score+=6;
+          else if(e.kind==='event') score+=4;
+          if(dist===0) reason=years>0?(years+'年前の今日、'+em+'月'+ed+'日の話です')
+            :(years===0?('今日、'+em+'月'+ed+'日の話です'):('まもなく'+em+'月'+ed+'日を迎える話です'));
+          else if(dist<=7) reason=(years>0?years+'年前の':'')+em+'月'+ed+'日から'+dist+'日違いの話です';
+          else reason='今の時期に近い、'+y+'年'+em+'月'+ed+'日の話です';
+        }
+      }else if(m&&m[2]&&+m[2]===tm){
+        score=32; reason=tm+'月の話です（'+m[1]+'年'+tm+'月）';
+      }
+      const text=e.title+' '+(e.summary||'');
+      const word=season[1].find(w=>text.includes(w));
+      if(word){ score+=14; if(!reason) reason='「'+word+'」の季節に合わせた一話です'; }
+      if(score<=0) continue;
+      /* 同点は日付シード＋話IDのハッシュで決定的に（同じ日は同じ話） */
+      const tie=seededRand(seed+hashStr(e.id))();
+      if(!best||score+tie>best.score+best.tie) best={ep:e,score,tie,reason};
+    }
+    if(best&&best.score>=32) return best;
+    return {ep:D.episodes[seed%D.episodes.length],reason:'日替わりで選んだ一話です'};
+  };
+  const tonightPick=pickTonight();
+  const tonight=tonightPick.ep;
   /* 物語から読む：種類の違う話を1話ずつ */
   const pickKind=(kind,exclude)=>D.episodes.find(e=>e.kind===kind&&!exclude.has(e.id));
   const shown=new Set([tonight.id]);
@@ -2027,12 +2111,13 @@ function initHome(){
     'まずは物語からどうぞ。場所を探すときは地図と一覧が使えます。</p></div>'+
 
     '<section class="home-sec"><h3>今夜の一話</h3>'+
-    '<p class="sec-lead">日替わりで一話。酒のつまみに、短く読み耽れるエッセイです。</p>'+
+    '<p class="sec-lead">今日の日付に合う一話。酒のつまみに、短く読み耽れるエッセイです。</p>'+
     '<a class="tonight-card" href="#/episode/'+encodeURIComponent(tonight.id)+'">'+
     '<p class="kicker">今夜の一話</p><h4>'+esc(tonight.title)+'</h4>'+
     '<p>'+esc(epFirstSentence(tonight))+'</p>'+
     '<div class="meta">'+esc(EP_KIND[tonight.kind]||tonight.kind)+(tonight.date?' ／ '+esc(tonight.date):'')+
-    ' ／ 読了約'+epReadMin(tonight)+'分</div></a>'+
+    ' ／ 読了約'+epReadMin(tonight)+'分</div>'+
+    '<div class="tonight-reason">'+esc(tonightPick.reason)+'</div></a>'+
     '<div class="tonight-actions"><button type="button" id="homeRandom">ランダムにもう一話</button>'+
     '<a href="#episodes">エピソード一覧へ</a></div></section>'+
 
@@ -2151,13 +2236,13 @@ function initSplash(){
   const sp=$('#splash'); if(!sp) return;
   const bubbles=sp.querySelector('.s-bubbles');
   if(bubbles){
-    for(let i=0;i<22;i++){
+    for(let i=0;i<10;i++){
       const b=document.createElement('i');
       const size=6+Math.random()*30;
       b.style.width=b.style.height=size+'px';
       b.style.left=(Math.random()*100)+'%';
-      b.style.animationDuration=(3.5+Math.random()*4)+'s';
-      b.style.animationDelay=(-Math.random()*5)+'s';
+      b.style.animationDuration=(7+Math.random()*6)+'s';
+      b.style.animationDelay=(-Math.random()*10)+'s';
       bubbles.appendChild(b);
     }
   }
@@ -2180,23 +2265,117 @@ function fillSplashCounts(){
 function initAmbientBubbles(){
   const box=$('#ambientBubbles'); if(!box) return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const n=window.innerWidth<=760?26:40;
+  const n=window.innerWidth<=760?12:18;
   for(let i=0;i<n;i++){
     const b=document.createElement('i');
     const size=3+Math.pow(Math.random(),1.8)*22;
     b.style.width=b.style.height=size.toFixed(1)+'px';
     b.style.left=(Math.random()*100)+'%';
-    b.style.setProperty('--sway',((Math.random()*36-18)).toFixed(0)+'px');
-    b.style.setProperty('--bo',(0.28+Math.random()*0.4).toFixed(2));
-    b.style.animationDuration=(9+Math.random()*17).toFixed(1)+'s';
-    b.style.animationDelay=(-Math.random()*24).toFixed(1)+'s';
+    b.style.setProperty('--sway',((Math.random()*20-10)).toFixed(0)+'px');
+    b.style.setProperty('--bo',(0.16+Math.random()*0.24).toFixed(2));
+    b.style.animationDuration=(24+Math.random()*26).toFixed(1)+'s';
+    b.style.animationDelay=(-Math.random()*48).toFixed(1)+'s';
     box.appendChild(b);
   }
 }
 
+
+/* ---------- ビールの色の移ろい（ライト／ダーク各10色・30秒切り替え） ---------- */
+const BEER_COLORS_LIGHT=[
+ {word:'PALE STRAW', bg:[250, 243, 214], card:[254, 251, 240, 0.84], ink:[68, 56, 39], muted:[109, 91, 63], line:[220, 202, 160], accent:[176, 132, 28], accent2:[104, 132, 52], amber:[204, 156, 47], head1:[118, 89, 30], head2:[198, 156, 52], tab:[253, 247, 227, 0.88]},
+ {word:'PILSNER', bg:[248, 233, 183], card:[254, 249, 235, 0.84], ink:[67, 55, 34], muted:[109, 90, 58], line:[219, 197, 146], accent:[176, 116, 20], accent2:[95, 125, 45], amber:[204, 148, 42], head1:[117, 81, 21], head2:[196, 138, 32], tab:[252, 242, 213, 0.88]},
+ {word:'GOLDEN', bg:[246, 220, 150], card:[253, 247, 229, 0.84], ink:[67, 53, 30], muted:[108, 87, 52], line:[218, 191, 131], accent:[172, 108, 16], accent2:[100, 128, 44], amber:[202, 143, 40], head1:[115, 76, 19], head2:[192, 128, 28], tab:[251, 236, 198, 0.88]},
+ {word:'WHEAT', bg:[243, 214, 138], card:[253, 246, 227, 0.84], ink:[67, 52, 28], muted:[108, 86, 49], line:[217, 189, 126], accent:[168, 104, 16], accent2:[110, 128, 42], amber:[200, 141, 40], head1:[112, 76, 19], head2:[186, 128, 28], tab:[250, 234, 193, 0.88]},
+ {word:'HAZY', bg:[240, 205, 128], card:[252, 244, 225, 0.84], ink:[66, 51, 27], muted:[107, 84, 48], line:[216, 185, 121], accent:[164, 100, 20], accent2:[92, 122, 52], amber:[197, 139, 42], head1:[110, 73, 20], head2:[180, 120, 30], tab:[248, 230, 188, 0.88]},
+ {word:'PALE ALE', bg:[233, 185, 106], card:[251, 241, 221, 0.84], ink:[65, 48, 23], muted:[106, 81, 44], line:[213, 176, 112], accent:[156, 88, 18], accent2:[84, 116, 48], amber:[193, 132, 41], head1:[104, 66, 17], head2:[168, 104, 24], tab:[245, 221, 179, 0.88]},
+ {word:'AMBER', bg:[228, 172, 104], card:[250, 238, 220, 0.84], ink:[65, 46, 23], muted:[105, 79, 43], line:[210, 170, 111], accent:[148, 76, 18], accent2:[76, 108, 52], amber:[188, 126, 41], head1:[99, 60, 16], head2:[156, 92, 22], tab:[243, 215, 178, 0.88]},
+ {word:'COPPER', bg:[222, 156, 100], card:[249, 236, 220, 0.84], ink:[64, 44, 23], muted:[104, 76, 43], line:[208, 163, 109], accent:[140, 64, 18], accent2:[68, 102, 54], amber:[184, 119, 41], head1:[94, 55, 16], head2:[146, 80, 22], tab:[240, 208, 176, 0.88]},
+ {word:'RUBY', bg:[238, 204, 188], card:[252, 244, 236, 0.84], ink:[66, 51, 35], muted:[107, 84, 58], line:[215, 184, 148], accent:[150, 52, 44], accent2:[88, 112, 58], amber:[190, 112, 56], head1:[96, 48, 30], head2:[150, 64, 52], tab:[247, 229, 216, 0.88]},
+ {word:'FRESH HOP', bg:[224, 238, 194], card:[249, 250, 237, 0.84], ink:[64, 56, 36], muted:[104, 90, 60], line:[209, 200, 151], accent:[96, 128, 36], accent2:[52, 118, 62], amber:[160, 154, 51], head1:[78, 86, 32], head2:[110, 150, 56], tab:[241, 245, 218, 0.88]}
+];
+const BEER_COLORS_DARK=[
+ {word:'COPPER', bg:[88, 48, 26], card:[87, 56, 34, 0.84], ink:[242, 233, 218], muted:[191, 172, 145], line:[110, 78, 51], accent:[232, 150, 84], accent2:[130, 196, 140], amber:[232, 155, 75], head1:[49, 28, 16], head2:[143, 87, 48], tab:[64, 36, 20, 0.88]},
+ {word:'BROWN ALE', bg:[76, 46, 27], card:[80, 54, 35, 0.84], ink:[242, 233, 218], muted:[190, 172, 145], line:[105, 77, 52], accent:[228, 142, 76], accent2:[124, 190, 138], amber:[230, 150, 70], head1:[43, 26, 16], head2:[134, 82, 46], tab:[56, 35, 21, 0.88]},
+ {word:'CHESTNUT', bg:[68, 38, 25], card:[76, 50, 34, 0.84], ink:[242, 233, 218], muted:[188, 170, 145], line:[101, 73, 51], accent:[224, 134, 74], accent2:[120, 184, 134], amber:[227, 146, 69], head1:[39, 22, 15], head2:[127, 74, 44], tab:[51, 30, 20, 0.88]},
+ {word:'PORTER', bg:[46, 32, 25], card:[63, 46, 34, 0.84], ink:[242, 233, 218], muted:[185, 170, 145], line:[91, 70, 51], accent:[220, 140, 80], accent2:[116, 182, 146], amber:[225, 149, 72], head1:[28, 20, 15], head2:[112, 73, 46], tab:[37, 26, 20, 0.88]},
+ {word:'STOUT', bg:[24, 17, 13], card:[50, 38, 27, 0.84], ink:[242, 233, 218], muted:[182, 168, 143], line:[81, 64, 45], accent:[224, 138, 69], accent2:[77, 184, 148], amber:[227, 148, 66], head1:[17, 12, 9], head2:[100, 63, 34], tab:[23, 16, 12, 0.88]},
+ {word:'MIDNIGHT', bg:[19, 21, 30], card:[47, 40, 37, 0.84], ink:[242, 233, 218], muted:[182, 168, 145], line:[79, 66, 53], accent:[196, 164, 110], accent2:[110, 180, 170], amber:[210, 164, 90], head1:[14, 14, 18], head2:[86, 75, 60], tab:[19, 19, 23, 0.88]},
+ {word:'HOP', bg:[32, 54, 30], card:[55, 59, 37, 0.84], ink:[242, 233, 218], muted:[183, 173, 145], line:[85, 80, 53], accent:[168, 204, 96], accent2:[120, 196, 120], amber:[194, 188, 82], head1:[21, 30, 18], head2:[84, 111, 55], tab:[28, 40, 23, 0.88]},
+ {word:'MALT', bg:[60, 42, 21], card:[71, 52, 32, 0.84], ink:[242, 233, 218], muted:[187, 171, 144], line:[97, 75, 49], accent:[232, 168, 84], accent2:[134, 196, 128], amber:[232, 166, 75], head1:[35, 24, 13], head2:[125, 90, 45], tab:[46, 32, 17, 0.88]},
+ {word:'ROAST', bg:[38, 26, 19], card:[58, 43, 30, 0.84], ink:[242, 233, 218], muted:[184, 169, 144], line:[88, 68, 48], accent:[222, 146, 78], accent2:[118, 186, 140], amber:[226, 153, 71], head1:[24, 16, 12], head2:[108, 72, 41], tab:[32, 22, 16, 0.88]},
+ {word:'FOAM', bg:[66, 54, 39], card:[74, 59, 42, 0.84], ink:[242, 233, 218], muted:[188, 173, 146], line:[100, 80, 57], accent:[238, 196, 120], accent2:[150, 204, 150], amber:[236, 183, 96], head1:[38, 30, 22], head2:[131, 108, 70], tab:[50, 40, 29, 0.88]}
+];
+function beerLerp(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t);}
+function beerCss(v){return v.length>3?('rgba('+v.slice(0,3).map(Math.round).join(',')+','+v[3].toFixed(2)+')'):('rgb('+v.map(Math.round).join(',')+')');}
+function applyBeerColor(c){
+  const r=document.documentElement.style;
+  r.setProperty('--bg',beerCss(c.bg)); r.setProperty('--card',beerCss(c.card));
+  r.setProperty('--ink',beerCss(c.ink)); r.setProperty('--muted',beerCss(c.muted));
+  r.setProperty('--line',beerCss(c.line)); r.setProperty('--accent',beerCss(c.accent));
+  r.setProperty('--accent2',beerCss(c.accent2)); r.setProperty('--amber',beerCss(c.amber));
+  r.setProperty('--head1',beerCss(c.head1)); r.setProperty('--head2',beerCss(c.head2));
+  r.setProperty('--tabbg',beerCss(c.tab));
+  const tint=(v,a)=>beerCss([v[0],v[1],v[2],a]);
+  r.setProperty('--tint1',tint(c.card,.72)); r.setProperty('--tint2',tint(c.card,.72)); r.setProperty('--tint3',tint(c.card,.66));
+  r.setProperty('--theadbg',beerCss(beerLerp(c.card.slice(0,3),c.amber,.28)));
+  r.setProperty('--theadink',beerCss(c.ink));
+  r.setProperty('--srcbg',beerCss(beerLerp(c.card.slice(0,3),c.amber,.18)));
+  r.setProperty('--srcink',beerCss(c.muted));
+}
+let beerTheme='light';
+function beerPalettes(){return beerTheme==='dark'?BEER_COLORS_DARK:BEER_COLORS_LIGHT;}
+function initBeerColors(){
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wordEl=$('#beerWord'), themeBtn=$('#themeToggle');
+  /* 初期テーマ：保存した選択、なければ端末設定に追従 */
+  let saved=null; try{ saved=localStorage.getItem('beer-theme'); }catch(e){}
+  beerTheme=(saved==='light'||saved==='dark')?saved:
+    ((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+  const TRANS=22000, HOLD=8000; /* 留まる8秒＋遷移22秒＝1色30秒切り替え、各10色で5分周期 */
+  let start=performance.now(), shownFor=null, rafId=null;
+  function syncBtn(){
+    document.documentElement.dataset.theme=beerTheme;
+    if(!themeBtn) return;
+    /* アイコンは切り替え先を示す：ライト中は月（ダークへ）、ダーク中は太陽（ライトへ） */
+    const toDark=beerTheme==='light';
+    themeBtn.querySelector('.tt-moon').style.display=toDark?'':'none';
+    themeBtn.querySelector('.tt-sun').style.display=toDark?'none':'';
+    themeBtn.setAttribute('aria-label',toDark?'ダークテーマへ切り替え':'ライトテーマへ切り替え');
+    themeBtn.title=toDark?'ダークへ':'ライトへ';
+  }
+  function frame(now){
+    const pal=beerPalettes(), cycle=TRANS+HOLD;
+    const elapsed=now-start, step=Math.floor(elapsed/cycle), phase=elapsed%cycle;
+    const cur=pal[step%pal.length], nxt=pal[(step+1)%pal.length];
+    if(phase<HOLD){
+      applyBeerColor(cur);
+      const key=beerTheme+':'+step;
+      if(wordEl&&shownFor!==key){ shownFor=key; wordEl.textContent=cur.word; wordEl.classList.add('show');
+        setTimeout(()=>wordEl.classList.remove('show'),5200); }
+    }else{
+      let t=(phase-HOLD)/TRANS; t=t*t*(3-2*t); /* smoothstepで収まりかけを緩やかに */
+      const mix={}; for(const k in cur){ if(Array.isArray(cur[k])) mix[k]=beerLerp(cur[k],nxt[k],t); }
+      applyBeerColor(mix);
+    }
+    rafId=requestAnimationFrame(frame);
+  }
+  function restart(){
+    syncBtn(); start=performance.now(); shownFor=null;
+    if(reduced){ applyBeerColor(beerPalettes()[0]); return; }
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId=requestAnimationFrame(frame);
+  }
+  if(themeBtn) themeBtn.addEventListener('click',()=>{
+    beerTheme=(beerTheme==='light')?'dark':'light';
+    try{ localStorage.setItem('beer-theme',beerTheme); }catch(e){}
+    restart();
+  });
+  restart();
+}
+
 /* ---------- 起動 ---------- */
 (async function init(){
-  initSplash(); initAmbientBubbles();
+  initSplash(); initAmbientBubbles(); initBeerColors();
   try{
     D=await loadData();
   }catch(e){
