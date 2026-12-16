@@ -1,0 +1,1442 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Saitama Breweries",
+ "type": "object",
+ "required": [
+  "meta",
+  "breweries",
+  "places",
+  "connections",
+  "episodes",
+  "glossary",
+  "people",
+  "person_connections"
+ ],
+ "properties": {
+  "meta": {
+   "type": "object",
+   "required": [
+    "title",
+    "updated_at",
+    "scope",
+    "source_policy"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date"
+    },
+    "scope": {
+     "type": "string"
+    },
+    "source_policy": {
+     "type": "string"
+    },
+    "excluded": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "counts": {
+     "type": "object"
+    },
+    "open_data_sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "publisher": {
+        "type": "string"
+       },
+       "url": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "license": {
+        "type": "string"
+       },
+       "attribution": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "population": {
+     "type": [
+      "object",
+      "null"
+     ]
+    }
+   }
+  },
+  "breweries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "status",
+     "municipality",
+     "sites",
+     "story",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "name_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "status": {
+      "enum": [
+       "brewing",
+       "preparing",
+       "contract",
+       "closed",
+       "distillery",
+       "unknown"
+      ]
+     },
+     "municipality": {
+      "type": "string"
+     },
+     "area": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "founded_year": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "brewing_since": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "address",
+        "lat",
+        "lng"
+       ],
+       "properties": {
+        "label": {
+         "type": "string"
+        },
+        "role": {
+         "enum": [
+          "brewery",
+          "brewery_taproom",
+          "taproom",
+          "restaurant",
+          "factory",
+          "shop",
+          "office",
+          "retail",
+          "distillery"
+         ]
+        },
+        "address": {
+         "type": "string"
+        },
+        "lat": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "lng": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "taproom": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "representative_beers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "style": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "abv": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "note": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     },
+     "latest": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "summary": {
+        "type": "string"
+       }
+      }
+     },
+     "brewer": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "role": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "profile": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "why_founded": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "story": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string",
+         "format": "uri"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "other",
+          "sns"
+         ]
+        }
+       }
+      }
+     },
+     "unknowns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "prefecture": {
+      "type": "string"
+     },
+     "in_saitama": {
+      "type": "boolean"
+     },
+     "images": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "url",
+        "caption",
+        "credit",
+        "source_url"
+       ],
+       "properties": {
+        "url": {
+         "type": "string"
+        },
+        "caption": {
+         "type": "string"
+        },
+        "credit": {
+         "type": "string"
+        },
+        "source_url": {
+         "type": "string"
+        },
+        "kind": {
+         "enum": [
+          "photo",
+          "label",
+          "logo",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "first_batch": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "date": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "beer_name": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "style": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "abv": {
+        "type": [
+         "number",
+         "string",
+         "null"
+        ]
+       },
+       "where_brewed": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "summary": {
+        "type": "string"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "title",
+          "publisher",
+          "url",
+          "type"
+         ],
+         "properties": {
+          "title": {
+           "type": "string"
+          },
+          "publisher": {
+           "type": "string"
+          },
+          "date": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "url": {
+           "type": "string"
+          },
+          "type": {
+           "enum": [
+            "regional_media",
+            "media",
+            "wikipedia",
+            "official",
+            "sns",
+            "other"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "beers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "style": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "abv": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "ibu": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "kind": {
+         "enum": [
+          "core",
+          "seasonal",
+          "limited",
+          "collaboration",
+          "anniversary"
+         ]
+        },
+        "release_date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "note": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "awards": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "sources": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "title": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "publisher": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "date": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "url": {
+            "type": "string"
+           },
+           "type": {
+            "enum": [
+             "regional_media",
+             "media",
+             "wikipedia",
+             "official",
+             "sns",
+             "other"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "open_data": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "osm": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "OSM由来（ODbL）。他フィールドと分離して保持する"
+       },
+       "wikidata": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "license": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "nearest_station": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "line": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "distance_m": {
+          "type": "number"
+         },
+         "walk_min": {
+          "type": "number"
+         }
+        }
+       },
+       "food_license": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "ライセンス未確認の提供元分は confirmed のみで詳細を含めない"
+       },
+       "gsi": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "tourism": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "notes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "kind",
+     "municipality",
+     "address",
+     "lat",
+     "lng",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "taproom",
+       "beer_bar",
+       "bottle_shop",
+       "retail",
+       "restaurant",
+       "direct_store",
+       "other"
+      ]
+     },
+     "municipality": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "address": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "lat": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lng": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "serves_on_tap": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "sells_cans_bottles": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "tap_count": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "brewery_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sns": {
+      "type": "object",
+      "properties": {
+       "instagram": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "x": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "facebook": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "threads": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "website": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_confirmed": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "unknowns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "prefecture": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "in_saitama": {
+      "type": "boolean"
+     },
+     "images": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "url",
+        "caption",
+        "credit",
+        "source_url"
+       ],
+       "properties": {
+        "url": {
+         "type": "string"
+        },
+        "caption": {
+         "type": "string"
+        },
+        "credit": {
+         "type": "string"
+        },
+        "source_url": {
+         "type": "string"
+        },
+        "kind": {
+         "enum": [
+          "photo",
+          "label",
+          "logo",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "open_data": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "osm": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "OSM由来（ODbL）。他フィールドと分離して保持する"
+       },
+       "wikidata": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "license": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "nearest_station": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "line": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "distance_m": {
+          "type": "number"
+         },
+         "walk_min": {
+          "type": "number"
+         }
+        }
+       },
+       "food_license": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "ライセンス未確認の提供元分は confirmed のみで詳細を含めない"
+       },
+       "gsi": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "tourism": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "notes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "connections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from_id",
+     "to_id",
+     "type",
+     "label",
+     "sources"
+    ],
+    "properties": {
+     "from_id": {
+      "type": "string"
+     },
+     "to_id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "collaboration",
+       "guest_tap",
+       "retail",
+       "event",
+       "sns_mention",
+       "same_operator",
+       "contract_brewing",
+       "direct_store",
+       "other"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "evidence": {
+      "enum": [
+       "confirmed",
+       "reported",
+       "inferred"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "episodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "summary",
+     "sources"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "collaboration",
+       "encounter",
+       "founding",
+       "event",
+       "mentorship",
+       "other",
+       "first_batch"
+      ]
+     },
+     "people": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "brewery_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "place_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "summary": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "images": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "url",
+        "caption",
+        "credit",
+        "source_url"
+       ],
+       "properties": {
+        "url": {
+         "type": "string"
+        },
+        "caption": {
+         "type": "string"
+        },
+        "credit": {
+         "type": "string"
+        },
+        "source_url": {
+         "type": "string"
+        },
+        "kind": {
+         "enum": [
+          "photo",
+          "label",
+          "logo",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "essay": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "エッセイ本文（段落配列）"
+     },
+     "closed": {
+      "type": "boolean",
+      "description": "閉業・終了したブルワリーや銘柄のエピソード"
+     }
+    }
+   }
+  },
+  "glossary": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "term",
+     "category",
+     "short",
+     "detail"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "term": {
+      "type": "string"
+     },
+     "reading": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "category": {
+      "enum": [
+       "style",
+       "ingredient",
+       "process",
+       "equipment",
+       "culture",
+       "law",
+       "other"
+      ]
+     },
+     "short": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "related": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     },
+     "examples": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "text"
+       ],
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "brewery_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "episode_id": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      },
+      "description": "具体例（埼玉の実例を優先）"
+     }
+    }
+   }
+  },
+  "people": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "role",
+     "profile"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "name_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": "string"
+     },
+     "brewery_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "place_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "profile": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "person_connections": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from_id",
+     "to_id",
+     "type",
+     "label"
+    ],
+    "properties": {
+     "from_id": {
+      "type": "string"
+     },
+     "to_id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "co_founder",
+       "mentorship",
+       "collaboration",
+       "worked_at",
+       "encounter",
+       "family",
+       "classmate",
+       "other"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "title",
+        "publisher",
+        "url",
+        "type"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "publisher": {
+         "type": "string"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "url": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "regional_media",
+          "media",
+          "wikipedia",
+          "official",
+          "sns",
+          "other"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
