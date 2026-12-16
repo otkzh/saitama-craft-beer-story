@@ -413,6 +413,39 @@ details.more-text>summary{cursor:pointer;color:var(--accent);font-family:var(--s
  #termPop{left:8px;right:8px;max-height:58dvh}
  #termPop.at-top{top:40px}
 }
+
+/* ===== 相関図の力学配置＋泡が透ける背景 ===== */
+:root{--card:rgba(255,255,255,.80)}
+nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
+.card,.detail,.controls label,.netwrap,#netInfo,.entry-card,.table-wrap,details.fold,
+.layerfab,.layersheet,.toc,.ep-nav a,.tonight-actions button,.tonight-actions a,
+.activefilters button,.nettools button{background-color:rgba(255,255,255,.80)}
+.controls input[type=search],.controls select,.back,.chip,#termPop,.reader{
+ background-color:rgba(255,255,255,.86)}
+.facts span,.toc a,.quoted-photo figure{background-color:rgba(250,246,239,.72)}
+.firstbatch{background-color:rgba(255,244,224,.82)}
+.latest{background-color:rgba(238,246,242,.82)}
+.unknowns{background-color:rgba(246,241,230,.82)}
+.netwrap{background-color:rgba(255,255,255,.62)}
+#netSvg{background:rgba(253,250,243,.60);touch-action:none;cursor:grab}
+#netSvg:active{cursor:grabbing}
+#netInfo{background-color:rgba(255,255,255,.88)}
+@media(prefers-color-scheme:dark){
+ :root{--card:rgba(42,33,25,.80)}
+ nav.tabs{background:rgba(36,27,18,.86)}
+ .card,.detail,.controls label,.netwrap,#netInfo,.entry-card,.table-wrap,details.fold,
+ .layerfab,.layersheet,.toc,.ep-nav a,.tonight-actions button,.tonight-actions a,
+ .activefilters button,.nettools button{background-color:rgba(42,33,25,.80)}
+ .controls input[type=search],.controls select,.back,.chip,#termPop,.reader{
+  background-color:rgba(42,33,25,.86);color:var(--ink)}
+ .facts span,.toc a,.quoted-photo figure{background-color:rgba(28,23,18,.72)}
+ .firstbatch{background-color:rgba(58,42,20,.84)}
+ .latest{background-color:rgba(23,53,42,.84)}
+ .unknowns{background-color:rgba(46,37,26,.84)}
+ .netwrap{background-color:rgba(42,33,25,.60)}
+ #netSvg{background:rgba(33,26,19,.58)}
+ #netInfo{background-color:rgba(42,33,25,.90)}
+}
 </style>
 </head>
 <body>
@@ -499,12 +532,12 @@ details.more-text>summary{cursor:pointer;color:var(--accent);font-family:var(--s
       <button id="netZoomIn" aria-label="拡大">＋</button>
       <button id="netZoomOut" aria-label="縮小">−</button>
       <button id="netReset">全体表示</button>
-      <span class="legend" style="margin:0">初期表示はつながりの多い所だけ名前を表示。拡大すると名前が増えます。</span>
+      <span class="legend" style="margin:0">名前は重ならない範囲で表示。拡大すると増えます。ノードはドラッグで動かせます。</span>
     </div>
     <details class="legendfold"><summary>線の種類（凡例）</summary><div class="legend" id="netLegend"></div></details>
     <div class="netwrap">
       <svg id="netSvg" viewBox="0 0 1000 700" role="img" aria-label="つながり図"></svg>
-      <div id="netInfo">丸（ノード）や線をタップすると、関係の説明と出典が出ます。ドラッグで移動、ピンチ／ホイールで拡大できます。</div>
+      <div id="netInfo">丸（ノード）はドラッグで動かせます。タップすると中心に寄り、もう一度タップすると全体表示に戻ります。背景ドラッグで移動、ピンチ／ホイールで拡大できます。</div>
     </div>
   </section>
 
@@ -556,7 +589,7 @@ details.more-text>summary{cursor:pointer;color:var(--accent);font-family:var(--s
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/（読み(?:方)?未確認）/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null, breweryById={}, placeById={}, personById={}, termById={};
 let termRegex=null, termAliasToId={};
 const scrollMem={};
@@ -1369,12 +1402,43 @@ function showDetail(kind,id){
   window.scrollTo(0,0);updateReadMeter();
 }
 
-/* ---------- ネットワーク図 ---------- */
-let netState={mode:null,nodes:[],edges:[],pos:{},homePos:{},view:isMobileNet()?netCenterView(1.55):{x:0,y:0,k:1},focus:null,centerId:null,hops:null,selectedEdge:null,hoverEdge:null,anim:null,suppressClick:false};
+/* ---------- ネットワーク図（力学シミュレーション） ----------
+   d3-force系の考え方（velocity Verlet相当の速度更新＋many-body反発＋linkばね＋
+   collide衝突回避＋中心引力）を、CDN依存なしで実装。98ノード規模では
+   O(n^2)の全ペア計算で十分速く、ドラッグ時はalphaを再加熱して
+   接続ノードが有機的に追随する。ラベルは優先度順の貪欲法で
+   候補位置（上下左右）を試し、重なるものは表示しない。 */
+const NET_W=2400,NET_H=1700,NET_CX=1200,NET_CY=850;
+const NET_FORCE={charge:16000,linkDist:260,link:0.016,collidePad:78,collide:0.05,
+  center:0.0012,decay:0.65,alphaDecay:0.016,alphaMin:0.002};
+let netState={mode:null,nodes:[],edges:[],nodeById:{},view:{x:0,y:0,k:1},
+  centerId:null,hops:null,selectedEdge:null,hoverEdge:null,
+  alpha:0,alphaTarget:0,raf:null,viewAnim:null,els:null,labelStats:null,dragNode:null};
 const PERSON_COLOR={co_founder:'#b35c1e',mentorship:'#6c4a8a',collaboration:'#1f6f5b',worked_at:'#2e5f8a',encounter:'#c2185b',family:'#c9a227',classmate:'#00838f',other:'#8a8378'};
-const CONN_DASH={collaboration:'',guest_tap:'7 4',retail:'2 4',event:'10 4 2 4',contract_brewing:'12 5',direct_store:'',same_operator:'4 3',sns_mention:'1 5',other:'6 6'};
-const PERSON_DASH={co_founder:'',mentorship:'12 5',collaboration:'7 4',worked_at:'10 4 2 4',encounter:'2 4',family:'',classmate:'4 3',other:'6 6'};
+const CONN_DASH={collaboration:'',guest_tap:'14 8',retail:'4 8',event:'20 8 4 8',contract_brewing:'24 10',direct_store:'',same_operator:'8 6',sns_mention:'2 10',other:'12 12'};
+const PERSON_DASH={co_founder:'',mentorship:'24 10',collaboration:'14 8',worked_at:'20 8 4 8',encounter:'4 8',family:'',classmate:'8 6',other:'12 12'};
 const TYPE_SHORT={collaboration:'コラボ',mentorship:'師弟',worked_at:'修行先',contract_brewing:'委託醸造',guest_tap:'ゲストタップ',retail:'取扱い',event:'共同イベント',direct_store:'直営店',same_operator:'同一運営',sns_mention:'SNS言及',co_founder:'共同創業',encounter:'出会い',family:'家族',classmate:'同級生',other:'その他'};
+function isMobileNet(){return window.innerWidth<=760;}
+function netReducedMotion(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+function netInitialView(){
+  const k=isMobileNet()?1.18:0.44;
+  return {x:500-NET_CX*k,y:350-NET_CY*k,k};
+}
+function shortNetName(name){
+  let s=String(name||'').split('／')[0].trim();
+  s=s.replace(/マイクロブルワリー$/,'');
+  if(s.length>17) s=s.slice(0,16)+'…';
+  return s;
+}
+function netTextWidth(s,fontSize){
+  let w=0;
+  for(const ch of String(s)){
+    if(ch===' ') w+=0.35;
+    else if(ch.charCodeAt(0)<128) w+=0.58;
+    else w+=1.0;
+  }
+  return w*fontSize;
+}
 function netData(mode){
   if(mode==='people'){
     const deg={};
@@ -1395,39 +1459,6 @@ function netData(mode){
   const edges=D.connections.map(c=>({a:c.from_id,b:c.to_id,type:c.type,label:c.label,date:c.date,sources:c.sources}));
   return {nodes,edges,types:CONN_TYPE,colors:CONN_COLOR,dashes:CONN_DASH};
 }
-function layoutNet(nodes,edges){
-  const W=1000,H=700,pos={};
-  const sorted=[...nodes].sort((a,b)=>b.deg-a.deg);
-  sorted.forEach((n,i)=>{
-    const r=60+Math.sqrt(i)*38, t=i*2.39996;
-    pos[n.id]={x:W/2+r*Math.cos(t)*1.25,y:H/2+r*Math.sin(t)*0.85,vx:0,vy:0};
-  });
-  for(let iter=0;iter<260;iter++){
-    const alpha=1-iter/260;
-    for(const n of nodes){
-      const p=pos[n.id]; let fx=(W/2-p.x)*0.004, fy=(H/2-p.y)*0.004;
-      for(const m of nodes){
-        if(m===n) continue;
-        const q=pos[m.id]; let dx=p.x-q.x, dy=p.y-q.y;
-        let d2=dx*dx+dy*dy; if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1;}
-        const min=34+Math.sqrt(n.deg)*5+Math.sqrt(m.deg)*5;
-        const f=(min*min)/d2*2.2;
-        fx+=dx/Math.sqrt(d2)*f; fy+=dy/Math.sqrt(d2)*f;
-      }
-      p.vx=(p.vx+fx*alpha)*0.82; p.vy=(p.vy+fy*alpha)*0.82;
-    }
-    for(const e of edges){
-      const p=pos[e.a],q=pos[e.b]; if(!p||!q) continue;
-      const dx=q.x-p.x,dy=q.y-p.y,d=Math.max(Math.hypot(dx,dy),1);
-      const f=(d-130)*0.012*alpha;
-      p.vx+=dx/d*f;p.vy+=dy/d*f;q.vx-=dx/d*f;q.vy-=dy/d*f;
-    }
-    for(const n of nodes){const p=pos[n.id];p.x+=p.vx;p.y+=p.vy;
-      p.x=Math.max(30,Math.min(W-30,p.x));p.y=Math.max(24,Math.min(H-24,p.y));}
-  }
-  return pos;
-}
-function clonePos(pos){const o={};for(const k in pos)o[k]={x:pos[k].x,y:pos[k].y};return o;}
 function prepareEdges(edges){
   const groups={};
   edges.forEach(e=>{const key=[e.a,e.b].sort().join('|');(groups[key]=groups[key]||[]).push(e);});
@@ -1439,15 +1470,105 @@ function prepareEdges(edges){
     });
   }
 }
-/* 二次ベジェ曲線のジオメトリ。法線はid順の正準方向で取るので、平行辺が重ならない */
-function edgeGeom(e,pos){
-  const p=pos[e.a],q=pos[e.b]; if(!p||!q) return null;
+/* 初期配置：決定論的シャッフル＋黄金角フィロタキシスで画面いっぱいに敷き詰める */
+function initNetPositions(nodes){
+  let seed=987654321;
+  const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  const order=[...nodes];
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  order.forEach((n,i)=>{
+    const r=95*Math.sqrt(i+1),t=i*2.39996;
+    n.x=NET_CX+r*Math.cos(t)*1.28;
+    n.y=NET_CY+r*Math.sin(t)*0.82;
+    n.vx=0;n.vy=0;n.fx=null;n.fy=null;
+    n.r=16+Math.sqrt(n.deg)*7;
+    n.label=shortNetName(n.name);
+    n.fontSize=n.deg>=6?33:29;
+    n.labelW=netTextWidth(n.label,n.fontSize);
+  });
+}
+/* 力学シミュレーション1ステップ */
+function tickNet(){
+  const {nodes,edges,nodeById,centerId,hops}=netState;
+  const F=NET_FORCE;
+  if(netState.alphaTarget>0) netState.alpha+=(netState.alphaTarget-netState.alpha)*0.06;
+  else netState.alpha*=(1-F.alphaDecay);
+  const alpha=Math.max(netState.alpha,0.004);
+  /* 中心化時のリング半径（密集させないよう隣接数で広げる） */
+  let ring1=360,ring2=680;
+  if(centerId&&hops){
+    let c1=0,c2=0;
+    for(const n of nodes){if(hops[n.id]===1)c1++;else if(hops[n.id]===2)c2++;}
+    ring1=Math.min(430,Math.max(330,c1*30));
+    ring2=ring1+260;
+  }
+  for(const n of nodes){
+    let fx=(NET_CX-n.x)*F.center, fy=(NET_CY-n.y)*F.center;
+    if(centerId&&hops){
+      const hop=hops[n.id]===undefined?99:hops[n.id];
+      if(hop===0){fx+=(NET_CX-n.x)*0.035;fy+=(NET_CY-n.y)*0.035;}
+      else if(hop===1||hop===2){
+        const dx=n.x-NET_CX,dy=n.y-NET_CY,d=Math.max(Math.hypot(dx,dy),1);
+        const target=hop===1?ring1:ring2;
+        const pull=(d-target)*(hop===1?0.012:0.004);
+        fx-=dx/d*pull;fy-=dy/d*pull;
+      }
+    }
+    for(const m of nodes){
+      if(m===n) continue;
+      let dx=n.x-m.x,dy=n.y-m.y;
+      let d2=dx*dx+dy*dy+40;
+      const d=Math.sqrt(d2);
+      const f=F.charge/d2;
+      fx+=dx/d*f;fy+=dy/d*f;
+      const min=n.r+m.r+F.collidePad;
+      if(d<min){const push=(min-d)*F.collide;fx+=dx/d*push;fy+=dy/d*push;}
+    }
+    n._fx=fx;n._fy=fy;
+  }
+  for(const n of nodes){
+    n.vx=(n.vx+n._fx*alpha)*F.decay;
+    n.vy=(n.vy+n._fy*alpha)*F.decay;
+  }
+  for(const e of edges){
+    const p=nodeById[e.a],q=nodeById[e.b]; if(!p||!q) continue;
+    const dx=q.x-p.x,dy=q.y-p.y,d=Math.max(Math.hypot(dx,dy),1);
+    const boost=(netState.dragNode&&(e.a===netState.dragNode||e.b===netState.dragNode))?4:1;
+    const f=(d-F.linkDist)*F.link*boost*alpha;
+    p.vx+=dx/d*f;p.vy+=dy/d*f;q.vx-=dx/d*f;q.vy-=dy/d*f;
+  }
+  for(const n of nodes){
+    if(n.fx!=null){n.x=n.fx;n.y=n.fy;n.vx=0;n.vy=0;continue;}
+    n.x+=n.vx;n.y+=n.vy;
+    if(n.x<60){n.x=60;n.vx*=-0.4;} if(n.x>NET_W-60){n.x=NET_W-60;n.vx*=-0.4;}
+    if(n.y<60){n.y=60;n.vy*=-0.4;} if(n.y>NET_H-60){n.y=NET_H-60;n.vy*=-0.4;}
+  }
+}
+function startNetSim(){
+  if(netState.raf||netReducedMotion()) {updateNet();return;}
+  const step=()=>{
+    netState.raf=null;
+    tickNet();updateNet();
+    if(netState.alpha>NET_FORCE.alphaMin||netState.alphaTarget>0||netState.dragNode){
+      netState.raf=requestAnimationFrame(step);
+    }
+  };
+  netState.raf=requestAnimationFrame(step);
+}
+function reheatNet(alpha){
+  netState.alpha=Math.max(netState.alpha,alpha);
+  startNetSim();
+}
+/* 二次ベジェ曲線のジオメトリ。法線はid順の正準方向で取るので平行辺が重ならない */
+function edgeGeom(e){
+  const p=netState.nodeById[e.a],q=netState.nodeById[e.b];
+  if(!p||!q) return null;
   const dx=q.x-p.x,dy=q.y-p.y,dist=Math.max(Math.hypot(dx,dy),1);
   const sgn=e.a<e.b?1:-1;
-  const nx=-dy/dist*sgn, ny=dx/dist*sgn;
-  const lenScale=dist<120?1.5:dist>340?0.65:1;
-  const off=Math.max(-120,Math.min(120,dist*(e._curve||0.1)*lenScale));
-  const cx=(p.x+q.x)/2+nx*off, cy=(p.y+q.y)/2+ny*off;
+  const nx=-dy/dist*sgn,ny=dx/dist*sgn;
+  const lenScale=dist<240?1.4:dist>700?0.65:1;
+  const off=Math.max(-220,Math.min(220,dist*(e._curve||0.1)*lenScale));
+  const cx=(p.x+q.x)/2+nx*off,cy=(p.y+q.y)/2+ny*off;
   const at=t=>({x:(1-t)*(1-t)*p.x+2*(1-t)*t*cx+t*t*q.x,
                 y:(1-t)*(1-t)*p.y+2*(1-t)*t*cy+t*t*q.y});
   return {p,q,cx,cy,nx,ny,dist,at,
@@ -1458,7 +1579,7 @@ function edgeLabelText(e){
   const label=String(e.label||'');
   const m=label.match(/「([^」]{1,34})」/);
   let concrete=m?m[1]:label.replace(/（[^）]*）/g,'').split(/[、。・／/]/)[0].trim();
-  if(concrete.length>20) concrete=concrete.slice(0,19)+'…';
+  if(concrete.length>13) concrete=concrete.slice(0,12)+'…';
   return {type,concrete};
 }
 function bfsHops(centerId){
@@ -1467,80 +1588,14 @@ function bfsHops(centerId){
     (adj[e.a]=adj[e.a]||[]).push(e.b);
     (adj[e.b]=adj[e.b]||[]).push(e.a);
   });
-  const hops={[centerId]:0},parent={},queue=[centerId];
+  const hops={[centerId]:0},queue=[centerId];
   while(queue.length){
     const cur=queue.shift();
     for(const nb of (adj[cur]||[])){
-      if(hops[nb]===undefined){hops[nb]=hops[cur]+1;parent[nb]=cur;queue.push(nb);}
+      if(hops[nb]===undefined){hops[nb]=hops[cur]+1;queue.push(nb);}
     }
   }
-  return {hops,parent};
-}
-/* 中心ノードからのホップ数で同心円（楕円）状に配置し直す */
-function concentricLayout(centerId,hops,parent){
-  const CX=500,CY=350,target={[centerId]:{x:CX,y:CY}};
-  const home=netState.homePos,centerHome=home[centerId]||{x:CX,y:CY};
-  const homeAngle=id=>Math.atan2((home[id].y-centerHome.y)/0.9,(home[id].x-centerHome.x)/1.32);
-  const rings={};
-  let maxHop=0;
-  for(const n of netState.nodes){
-    if(n.id===centerId) continue;
-    const h=hops[n.id];
-    if(h===undefined){(rings.unreach=rings.unreach||[]).push(n);}
-    else{maxHop=Math.max(maxHop,h);(rings[h]=rings[h]||[]).push(n);}
-  }
-  const ringKeys=Object.keys(rings).filter(k=>k!=='unreach').map(Number).sort((a,b)=>a-b);
-  if(rings.unreach) ringKeys.push('unreach');
-  const radii={};
-  ringKeys.forEach((k,idx)=>{
-    const count=rings[k].length;
-    const base=108+idx*84;
-    const need=count*6.4;
-    radii[k]=Math.max(base,need);
-  });
-  const maxR=Math.max(...Object.values(radii),1);
-  const scale=maxR>350?350/maxR:1;
-  const guides=[];
-  for(const k of ringKeys){
-    const r=radii[k]*scale, rx=r*1.32, ry=r*0.9;
-    guides.push({rx,ry,label:k==='unreach'?'その他':k+'ホップ'});
-    const arr=rings[k].slice().sort((a,b)=>{
-      const pa=parent[a.id]&&parent[a.id]!==centerId?homeAngle(parent[a.id]):homeAngle(a.id);
-      const pb=parent[b.id]&&parent[b.id]!==centerId?homeAngle(parent[b.id]):homeAngle(b.id);
-      return pa-pb||homeAngle(a.id)-homeAngle(b.id)||b.deg-a.deg;
-    });
-    const start=arr.length?homeAngle(arr[0].id):0;
-    arr.forEach((n,i)=>{
-      const t=start+(i/Math.max(arr.length,1))*Math.PI*2;
-      target[n.id]={x:CX+rx*Math.cos(t),y:CY+ry*Math.sin(t)};
-    });
-  }
-  return {target,guides};
-}
-function cancelNetAnim(){if(netState.anim){cancelAnimationFrame(netState.anim);netState.anim=null;}}
-function animateNetTo(targetPos,targetView){
-  cancelNetAnim();
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const startPos=clonePos(netState.pos),startView={...netState.view};
-  if(reduced){
-    netState.pos=clonePos(targetPos);netState.view={...targetView};drawNet();return;
-  }
-  const dur=620,t0=performance.now();
-  const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  const step=now=>{
-    const t=Math.min(1,(now-t0)/dur),k=ease(t);
-    for(const id in targetPos){
-      const s=startPos[id]||targetPos[id];
-      netState.pos[id]={x:s.x+(targetPos[id].x-s.x)*k,y:s.y+(targetPos[id].y-s.y)*k};
-    }
-    netState.view={x:startView.x+(targetView.x-startView.x)*k,
-                   y:startView.y+(targetView.y-startView.y)*k,
-                   k:startView.k+(targetView.k-startView.k)*k};
-    drawNet();
-    if(t<1) netState.anim=requestAnimationFrame(step);
-    else netState.anim=null;
-  };
-  netState.anim=requestAnimationFrame(step);
+  return hops;
 }
 function showNodeInfo(n){
   const {edges,types,colors}=netState;
@@ -1553,196 +1608,383 @@ function showNodeInfo(n){
         '</span> '+esc(nameOf(other))+(e.date?'（'+esc(e.date)+'）':'')+'<br>'+esc(e.label)+'</li>';
     }).join('')+'</ul>';
 }
+function animateNetView(targetView){
+  if(netState.viewAnim) cancelAnimationFrame(netState.viewAnim);
+  if(netReducedMotion()){netState.view={...targetView};updateNet();return;}
+  const start={...netState.view},t0=performance.now(),dur=560;
+  const ease=t=>1-Math.pow(1-t,3);
+  const step=now=>{
+    const t=Math.min(1,(now-t0)/dur),k=ease(t);
+    netState.view={x:start.x+(targetView.x-start.x)*k,
+      y:start.y+(targetView.y-start.y)*k,
+      k:start.k+(targetView.k-start.k)*k};
+    updateNet();
+    netState.viewAnim=t<1?requestAnimationFrame(step):null;
+  };
+  netState.viewAnim=requestAnimationFrame(step);
+}
 function centerOnNode(id){
-  const {hops,parent}=bfsHops(id);
-  netState.centerId=id;netState.focus=id;netState.hops=hops;netState.selectedEdge=null;
-  const {target,guides}=concentricLayout(id,hops,parent);
-  netState.guides=guides;
-  animateNetTo(target,isMobileNet()?netCenterView(1.35):{x:0,y:0,k:1});
+  const prev=netState.centerId&&netState.nodeById[netState.centerId];
+  if(prev&&prev.id!==id){prev.fx=null;prev.fy=null;}
+  netState.centerId=id;
+  const cnode=netState.nodeById[id];
+  if(cnode){cnode.fx=NET_CX;cnode.fy=NET_CY;}
+  netState.hops=bfsHops(id);
+  netState.selectedEdge=null;
+  const k=isMobileNet()?1.5:0.95;
+  animateNetView({x:500-NET_CX*k,y:350-NET_CY*k,k});
+  reheatNet(0.55);
 }
 function resetNetLayout(){
-  netState.centerId=null;netState.focus=null;netState.hops=null;netState.guides=null;netState.selectedEdge=null;
-  animateNetTo(clonePos(netState.homePos),isMobileNet()?netCenterView(1.55):{x:0,y:0,k:1});
+  const prev=netState.centerId&&netState.nodeById[netState.centerId];
+  if(prev){prev.fx=null;prev.fy=null;}
+  netState.centerId=null;netState.hops=null;netState.selectedEdge=null;
+  animateNetView(netInitialView());
+  reheatNet(0.22);
 }
-function isMobileNet(){return window.innerWidth<=760;}
-function netCenterView(k){return {x:500-500*k,y:350-350*k,k};}
+window.__netState=()=>netState;
 function renderNetwork(){
   const mode=document.querySelector('input[name=netMode]:checked').value;
-  if(netState.mode===mode && netState.nodes.length){drawNet();return;}
-  cancelNetAnim();
+  if(netState.mode===mode&&netState.nodes.length){updateNet();startNetSim();return;}
+  if(netState.raf) cancelAnimationFrame(netState.raf);
+  if(netState.viewAnim) cancelAnimationFrame(netState.viewAnim);
   const {nodes,edges,types,colors,dashes}=netData(mode);
   prepareEdges(edges);
-  const homePos=layoutNet(nodes,edges);
-  netState={mode,nodes,edges,types,colors,dashes,pos:clonePos(homePos),homePos,
-    view:isMobileNet()?netCenterView(1.55):{x:0,y:0,k:1},focus:null,centerId:null,hops:null,guides:null,selectedEdge:null,hoverEdge:null,anim:null,suppressClick:false};
+  initNetPositions(nodes);
+  netState={mode,nodes,edges,types,colors,dashes,
+    nodeById:Object.fromEntries(nodes.map(n=>[n.id,n])),
+    view:netInitialView(),centerId:null,hops:null,selectedEdge:null,hoverEdge:null,
+    alpha:1,alphaTarget:0,raf:null,viewAnim:null,els:null,labelStats:null,dragNode:null};
+  /* 初期配置を落ち着かせる（同期で事前計算） */
+  for(let i=0;i<520;i++) tickNet();
+  netState.alpha=0.02;
   $('#netLegend').innerHTML=Object.entries(types).filter(([k])=>edges.some(e=>e.type===k))
     .map(([k,v])=>{
       const dash=(dashes&&dashes[k])||'';
-      const style=dash?(dash.split(' ').some(x=>+x<=2)?'dotted':'dashed'):'solid';
+      const style=dash?(dash.split(' ').some(x=>+x<=4)?'dotted':'dashed'):'solid';
       return '<span><span style="display:inline-block;width:24px;vertical-align:middle;margin-right:5px;border-top:3px '+style+' '+(colors[k]||'#888')+'"></span>'+esc(v)+'</span>';
     }).join('')+
     '<span>ノード '+nodes.length+'・線 '+edges.length+'本</span>'+
-    '<span>ノードをタップすると中心に寄り、関係のラベルが出ます。もう一度タップ／全体表示で戻ります。</span>';
-  drawNet();
+    '<span>ノードはドラッグで動かせます。タップで中心化、もう一度タップ／全体表示で戻ります。</span>';
+  buildNetDom();
+  updateNet();
 }
-function drawNet(){
-  const svg=$('#netSvg'), {nodes,edges,pos,view,types,colors,dashes,centerId,hops,selectedEdge}=netState;
-  const nodeById=Object.fromEntries(nodes.map(n=>[n.id,n]));
-  const hopOf=id=>centerId?(hops[id]===undefined?99:hops[id]):null;
-  let h='<g transform="translate('+view.x+','+view.y+') scale('+view.k+')">';
-  if(centerId&&netState.guides){
-    for(const g of netState.guides){
-      h+='<ellipse cx="500" cy="350" rx="'+g.rx.toFixed(1)+'" ry="'+g.ry.toFixed(1)+
-        '" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 5" opacity="0.8"/>'+
-        '<text x="500" y="'+(350-g.ry-4).toFixed(1)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+esc(g.label)+'</text>';
-    }
-  }
-  /* 中心に接続する辺は、角度順にラベル位置(t)をずらして重なりを避ける */
-  const incidentSlot={};
-  if(centerId){
-    const inc=edges.map((e,i)=>({e,i})).filter(({e})=>e.a===centerId||e.b===centerId);
-    inc.sort((x,y)=>{
-      const ox=x.e.a===centerId?x.e.b:x.e.a, oy=y.e.a===centerId?y.e.b:y.e.a;
-      return Math.atan2(pos[ox].y-350,pos[ox].x-500)-Math.atan2(pos[oy].y-350,pos[oy].x-500);
-    });
-    inc.forEach(({i},j)=>{incidentSlot[i]=[0.5,0.36,0.64][j%3];});
-  }
-  const labelHtml=[];
+function buildNetDom(){
+  const svg=$('#netSvg');
+  const {nodes,edges,colors,dashes}=netState;
+  let h='<g id="netViewport">';
   edges.forEach((e,i)=>{
-    const g=edgeGeom(e,pos); if(!g) return;
-    const incident=centerId&&(e.a===centerId||e.b===centerId);
-    const selected=selectedEdge===i;
-    let width=1.6,opacity=0.5;
-    if(centerId){
-      if(incident){width=3.4;opacity=0.92;}
-      else if(hopOf(e.a)<=2&&hopOf(e.b)<=2){width=1.4;opacity=0.32;}
-      else{width=1.1;opacity=0.07;}
-    }
-    if(selected){width=4;opacity=1;}
     const dash=(dashes&&dashes[e.type])?' stroke-dasharray="'+dashes[e.type]+'"':'';
-    h+='<path data-edge-line="'+i+'" d="'+g.d+'" fill="none" stroke="'+(colors[e.type]||'#999')+
-      '" stroke-width="'+width+'" stroke-opacity="'+opacity+'"'+dash+' stroke-linecap="round"/>'+
-      '<path data-edge="'+i+'" d="'+g.d+'" fill="none" stroke="transparent" stroke-width="16" style="cursor:pointer;pointer-events:stroke"><title>'+esc(e.label)+'</title></path>';
-    const t=incidentSlot[i]!==undefined?incidentSlot[i]:0.5;
-    const mp=g.at(t);
-    const off=13+((e._parIdx||0)*7);
-    const lx=mp.x+g.nx*off, ly=mp.y+g.ny*off;
-    const lt=edgeLabelText(e);
-    const visible=incident||selected;
-    labelHtml.push('<g class="edge-label" data-edge-label="'+i+'" opacity="'+(visible?1:0)+'" style="pointer-events:none">'+
-      '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="'+(isMobileNet()?13:10.5)+'" '+
-      'style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round">'+
-      '<tspan x="'+lx.toFixed(1)+'" dy="-2" font-weight="700" fill="'+(colors[e.type]||'#888')+'">'+esc(lt.type)+'</tspan>'+
-      (lt.concrete?'<tspan x="'+lx.toFixed(1)+'" dy="12" fill="var(--ink)">'+esc(lt.concrete)+'</tspan>':'')+
-      '</text></g>');
+    h+='<path data-edge-line="'+i+'" fill="none" stroke="'+(colors[e.type]||'#999')+
+      '" stroke-linecap="round"'+dash+'/>';
+  });
+  edges.forEach((e,i)=>{
+    h+='<path data-edge="'+i+'" fill="none" stroke="transparent" stroke-width="34" style="cursor:pointer;pointer-events:stroke"><title>'+esc(e.label)+'</title></path>';
   });
   for(const n of nodes){
-    const p=pos[n.id];
-    const hop=hopOf(n.id);
-    let r=(isMobileNet()?8:6)+Math.sqrt(n.deg)*3.2,opacity=1;
-    if(centerId){
-      if(hop===0){r+=4.5;}
-      else if(hop===1){r+=1.2;}
-      else if(hop===2){opacity=0.78;}
-      else if(hop===3){opacity=0.45;}
-      else{opacity=0.2;}
-    }
-    const mob=isMobileNet();
-    const showLabel=centerId?(hop<=1||(hop===2&&n.deg>=(view.k>=1.4?3:5)))
-      :(n.deg>=(mob?(view.k>=2.6?2:view.k>=1.9?3:5):(view.k>=2.2?1:view.k>=1.5?2:view.k>=1.1?3:4)));
-    h+='<g data-node="'+esc(n.id)+'" style="cursor:pointer" opacity="'+opacity+'"><title>'+esc(n.name)+'</title>'+
-      (hop===0?'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(r+6)+'" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="4 3"/>':'')+
-      '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+Math.max(r,17)+'" fill="transparent"/>'+
-      '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+n.color+'" stroke="#fff" stroke-width="2"/>'+
-      (showLabel?'<text x="'+p.x+'" y="'+(p.y-r-3)+'" text-anchor="middle" font-size="'+(hop===0?15:n.deg>=4?13:11)+
-      '" font-weight="'+(hop===0?'700':'400')+'" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">'+esc(n.name)+'</text>':'')+'</g>';
+    h+='<g data-node="'+esc(n.id)+'" style="cursor:grab"><title>'+esc(n.name)+'</title>'+
+      '<circle class="net-ring" r="'+(n.r+11)+'" fill="none" stroke="var(--amber)" stroke-width="4" stroke-dasharray="7 6" style="display:none"/>'+
+      '<circle class="net-hit" r="'+Math.max(42,n.r+18)+'" fill="transparent"/>'+
+      '<circle class="net-dot" r="'+n.r.toFixed(1)+'" fill="'+n.color+'" stroke="#fff" stroke-width="3.5"/>'+
+      '<text class="net-label" text-anchor="middle" font-size="'+n.fontSize+
+      '" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round;pointer-events:none">'+esc(n.label)+'</text></g>';
   }
-  h+=labelHtml.join('');
-  svg.innerHTML=h+'</g>';
-  const setLabelVisible=(i,on)=>{
-    const el=svg.querySelector('[data-edge-label="'+i+'"]');
-    if(el) el.setAttribute('opacity',on?'1':'0');
-    const line=svg.querySelector('[data-edge-line="'+i+'"]');
-    if(line&&on){line.dataset.w0=line.getAttribute('stroke-width');line.dataset.o0=line.getAttribute('stroke-opacity');
-      line.setAttribute('stroke-width','4');line.setAttribute('stroke-opacity','1');}
-    else if(line&&line.dataset.w0){line.setAttribute('stroke-width',line.dataset.w0);line.setAttribute('stroke-opacity',line.dataset.o0);}
-  };
-  svg.querySelectorAll('[data-node]').forEach(g=>g.addEventListener('click',ev=>{
-    ev.stopPropagation();
-    if(netState.suppressClick) return;
-    const n=nodeById[g.dataset.node];
-    showNodeInfo(n);
-    if(netState.centerId===n.id) resetNetLayout();
-    else centerOnNode(n.id);
-  }));
-  svg.querySelectorAll('[data-edge]').forEach(l=>l.addEventListener('click',ev=>{
-    ev.stopPropagation();
-    if(netState.suppressClick) return;
-    const i=+l.dataset.edge, e=edges[i];
-    netState.selectedEdge=i;
-    const src=(e.sources||[]).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+
-      esc(s.publisher||'')+'「'+esc(s.title||'')+'」</a>').join(' ／ ');
-    $('#netInfo').innerHTML='<strong>'+esc(nameOf(e.a))+' × '+esc(nameOf(e.b))+'</strong> '+
-      '<span class="badge" style="background:'+(colors[e.type]||'#888')+'">'+esc(types[e.type]||e.type)+'</span>'+
-      (e.date?' '+esc(e.date):'')+'<br>'+esc(e.label)+(src?'<br><span style="font-size:.85rem">出典：'+src+'</span>':'');
-    drawNet();
-  }));
-  svg.querySelectorAll('[data-edge]').forEach(l=>{
-    const i=+l.dataset.edge;
-    l.addEventListener('mouseenter',()=>{netState.hoverEdge=i;setLabelVisible(i,true);});
-    l.addEventListener('mouseleave',()=>{
-      netState.hoverEdge=null;
-      const e=edges[i];
-      const keep=netState.selectedEdge===i||(netState.centerId&&(e.a===netState.centerId||e.b===netState.centerId));
-      setLabelVisible(i,keep);
-    });
+  edges.forEach((e,i)=>{
+    const lt=edgeLabelText(e);
+    h+='<g class="edge-label" data-edge-label="'+i+'" opacity="0" style="pointer-events:none">'+
+      '<text text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round">'+
+      '<tspan class="el-type" font-size="23" font-weight="700" fill="'+(colors[e.type]||'#888')+'">'+esc(lt.type)+'</tspan>'+
+      (lt.concrete?'<tspan class="el-concrete" font-size="22" fill="var(--ink)">'+esc(lt.concrete)+'</tspan>':'')+
+      '</text></g>';
   });
+  svg.innerHTML=h+'</g>';
+  netState.els={
+    viewport:svg.querySelector('#netViewport'),
+    edgeLines:[...svg.querySelectorAll('[data-edge-line]')],
+    edgeHits:[...svg.querySelectorAll('[data-edge]')],
+    edgeLabels:[...svg.querySelectorAll('[data-edge-label]')],
+    nodeEls:Object.fromEntries([...svg.querySelectorAll('[data-node]')].map(g=>[g.dataset.node,{
+      g,ring:g.querySelector('.net-ring'),dot:g.querySelector('.net-dot'),label:g.querySelector('.net-label')
+    }]))
+  };
 }
-(function initNetPanZoom(){
-  const svg=$('#netSvg'); let drag=null,pinch=null;
+function boxesOverlap(a,b,pad){
+  return a.x1-pad<b.x2&&a.x2+pad>b.x1&&a.y1-pad<b.y2&&a.y2+pad>b.y1;
+}
+/* ラベル配置：優先度順に候補位置を試し、重なるラベルは表示しない */
+function layoutNetLabels(){
+  const {nodes,edges,view,centerId,hops,selectedEdge,hoverEdge}=netState;
+  const hopOf=id=>centerId?(hops[id]===undefined?99:hops[id]):null;
+  const vis={x1:-view.x/view.k,x2:(1000-view.x)/view.k,y1:-view.y/view.k,y2:(700-view.y)/view.k};
+  const placed=[];
+  let shown=0,overlaps=0;
+  const candidates=nodes.map(n=>{
+    const hop=hopOf(n.id);
+    let priority=n.deg*10,eligible;
+    if(centerId){
+      if(hop===0){priority+=10000;eligible=true;}
+      else if(hop===1){priority+=5000;eligible=true;}
+      else if(hop===2){priority+=1000;eligible=n.deg>=2||view.k>=1.1;}
+      else eligible=n.deg>=6&&view.k>=1.3;
+    }else{
+      const minDeg=view.k<0.55?5:view.k<0.9?4:view.k<1.35?3:view.k<1.9?2:1;
+      eligible=n.deg>=minDeg;
+    }
+    if(n.id===netState.dragNode) {priority+=8000;eligible=true;}
+    return {n,hop,priority,eligible};
+  }).filter(c=>c.eligible).sort((a,b)=>b.priority-a.priority);
+  const labelPos={};
+  const placeNodes=list=>{for(const {n,hop} of list){
+    const fs=hop===0?38:n.fontSize;
+    const w=netTextWidth(n.label,fs),hh=fs*1.15;
+    const spots=[
+      {x:n.x,y:n.y-n.r-12,anchor:'middle'},
+      {x:n.x,y:n.y+n.r+fs+4,anchor:'middle'},
+      {x:n.x+n.r+10,y:n.y+fs*0.35,anchor:'start'},
+      {x:n.x-n.r-10,y:n.y+fs*0.35,anchor:'end'}
+    ];
+    let chosen=null;
+    for(const s of spots){
+      const x1=s.anchor==='middle'?s.x-w/2:s.anchor==='start'?s.x:s.x-w;
+      const box={x1,x2:x1+w,y1:s.y-fs,y2:s.y+fs*0.25};
+      if(box.x2<vis.x1||box.x1>vis.x2||box.y2<vis.y1||box.y1>vis.y2) continue;
+      if(placed.some(p=>boxesOverlap(box,p,7))) continue;
+      /* 他ノードの丸にラベルが被る位置も避ける（中心・隣接は緩める） */
+      const nodeHit=nodes.some(m=>m!==n&&
+        m.x>box.x1-6&&m.x<box.x2+6&&m.y>box.y1-6&&m.y<box.y2+6);
+      if(nodeHit&&!(centerId&&hop<=1)) continue;
+      chosen={...s,box,fs};break;
+    }
+    if(chosen){placed.push(chosen.box);labelPos[n.id]=chosen;shown++;}
+  }};
+  /* 中心・隣接ノード名を先に置き、次に関係ラベル、最後にその他 */
+  placeNodes(candidates.filter(c=>c.priority>=5000));
+  /* 関係ラベル：中心接続・選択・ホバーのみ、ノードラベルと重ならない位置に */
+  const edgeLabelPos={};
+  const edgeCandidates=edges.map((e,i)=>{
+    const incident=centerId&&(e.a===centerId||e.b===centerId);
+    const priority=selectedEdge===i?300:hoverEdge===i?200:incident?100:-1;
+    return {e,i,priority};
+  }).filter(c=>c.priority>=0).sort((a,b)=>b.priority-a.priority);
+  for(const {e,i} of edgeCandidates){
+    const g=edgeGeom(e); if(!g) continue;
+    const lt=edgeLabelText(e);
+    const w=netTextWidth(lt.type,23)+(lt.concrete?netTextWidth(lt.concrete,22)+14:0);
+    const hh=32;
+    let chosen=null;
+    for(const t of [0.5,0.38,0.62,0.28,0.72,0.18,0.82]){
+      for(const off of [26,-26,54,-54,86,-86]){
+        const mp=g.at(t);
+        const x=mp.x+g.nx*off,y=mp.y+g.ny*off;
+        const box={x1:x-w/2,x2:x+w/2,y1:y-hh/2,y2:y+hh/2};
+        if(box.x2<vis.x1||box.x1>vis.x2||box.y2<vis.y1||box.y1>vis.y2) continue;
+        if(placed.some(p=>boxesOverlap(box,p,7))) continue;
+        chosen={x,y,box};break;
+      }
+      if(chosen) break;
+    }
+    if(chosen){placed.push(chosen.box);edgeLabelPos[i]=chosen;}
+    else if(selectedEdge===i){
+      const mp=g.at(0.5);
+      edgeLabelPos[i]={x:mp.x,y:mp.y,box:null};
+      overlaps++;
+    }
+  }
+  placeNodes(candidates.filter(c=>c.priority<5000));
+  netState.labelStats={shown,overlaps,placed:placed.length};
+  return {labelPos,edgeLabelPos};
+}
+function updateNet(){
+  const svg=$('#netSvg');
+  if(!netState.els||!svg) return;
+  const {nodes,edges,view,centerId,hops,selectedEdge,hoverEdge,els}=netState;
+  const hopOf=id=>centerId?(hops[id]===undefined?99:hops[id]):null;
+  els.viewport.setAttribute('transform','translate('+view.x+','+view.y+') scale('+view.k+')');
+  const {labelPos,edgeLabelPos}=layoutNetLabels();
+  edges.forEach((e,i)=>{
+    const g=edgeGeom(e); if(!g) return;
+    const incident=centerId&&(e.a===centerId||e.b===centerId);
+    let width=3,opacity=0.5;
+    if(centerId){
+      if(incident){width=6.5;opacity=0.95;}
+      else if(hopOf(e.a)<=2&&hopOf(e.b)<=2){width=2.6;opacity=0.3;}
+      else{width=2;opacity=0.07;}
+    }
+    if(selectedEdge===i||hoverEdge===i){width=7.5;opacity=1;}
+    const line=els.edgeLines[i];
+    line.setAttribute('d',g.d);
+    line.setAttribute('stroke-width',width);
+    line.setAttribute('stroke-opacity',opacity);
+    els.edgeHits[i].setAttribute('d',g.d);
+    const lp=edgeLabelPos[i],el=els.edgeLabels[i];
+    if(lp){
+      el.setAttribute('opacity','1');
+      const text=el.querySelector('text');
+      text.setAttribute('x',lp.x);text.setAttribute('y',lp.y);
+      const t1=el.querySelector('.el-type'),t2=el.querySelector('.el-concrete');
+      const lt=edgeLabelText(e);
+      const totalW=netTextWidth(lt.type,23)+(t2?netTextWidth(lt.concrete,22)+14:0);
+      t1.setAttribute('x',lp.x-totalW/2);t1.setAttribute('dy','8');
+      t1.setAttribute('text-anchor','start');
+      if(t2){t2.removeAttribute('x');t2.setAttribute('dx','14');t2.setAttribute('dy','0');}
+    }else el.setAttribute('opacity','0');
+  });
+  for(const n of nodes){
+    const hop=hopOf(n.id);
+    let opacity=1;
+    if(centerId){
+      if(hop===2)opacity=0.8;
+      else if(hop===3)opacity=0.48;
+      else if(hop>3)opacity=0.22;
+    }
+    const el=els.nodeEls[n.id];
+    el.g.setAttribute('transform','translate('+n.x.toFixed(1)+','+n.y.toFixed(1)+')');
+    el.g.setAttribute('opacity',opacity);
+    el.ring.style.display=hop===0?'':'none';
+    const lp=labelPos[n.id];
+    if(lp){
+      el.label.style.display='';
+      el.label.setAttribute('x',(lp.x-n.x).toFixed(1));
+      el.label.setAttribute('y',(lp.y-n.y).toFixed(1));
+      el.label.setAttribute('text-anchor',lp.anchor);
+      el.label.setAttribute('font-size',lp.fs);
+      el.label.setAttribute('font-weight',hop===0?'700':'400');
+    }else el.label.style.display='none';
+  }
+}
+function selectNetEdge(i){
+  const e=netState.edges[i];
+  netState.selectedEdge=i;
+  const src=(e.sources||[]).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+
+    esc(s.publisher||'')+'「'+esc(s.title||'')+'」</a>').join(' ／ ');
+  $('#netInfo').innerHTML='<strong>'+esc(nameOf(e.a))+' × '+esc(nameOf(e.b))+'</strong> '+
+    '<span class="badge" style="background:'+(netState.colors[e.type]||'#888')+'">'+esc(netState.types[e.type]||e.type)+'</span>'+
+    (e.date?' '+esc(e.date):'')+'<br>'+esc(e.label)+(src?'<br><span style="font-size:.85rem">出典：'+src+'</span>':'');
+  updateNet();
+}
+(function initNetInteraction(){
+  const svg=$('#netSvg');
+  const pointers=new Map();
+  let gesture=null,pinchDist=0;
+  const toViewBox=e=>{
+    const rect=svg.getBoundingClientRect();
+    return {x:(e.clientX-rect.left)/rect.width*1000,y:(e.clientY-rect.top)/rect.height*700};
+  };
+  const toWorld=e=>{
+    const v=toViewBox(e);
+    return {x:(v.x-netState.view.x)/netState.view.k,y:(v.y-netState.view.y)/netState.view.k};
+  };
+  const zoomAt=(vx,vy,factor)=>{
+    const view=netState.view;
+    const k=Math.max(0.28,Math.min(3.2,view.k*factor));
+    const wx=(vx-view.x)/view.k,wy=(vy-view.y)/view.k;
+    view.k=k;view.x=vx-wx*k;view.y=vy-wy*k;
+    updateNet();
+  };
   svg.addEventListener('pointerdown',e=>{
-    cancelNetAnim();
-    drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};
+    if(netState.viewAnim) cancelAnimationFrame(netState.viewAnim);
     try{svg.setPointerCapture(e.pointerId);}catch(_){}
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){
+      const pts=[...pointers.values()];
+      pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(gesture&&gesture.node){
+        const n=netState.nodeById[gesture.node];
+        if(n){n.fx=null;n.fy=null;}
+        netState.dragNode=null;netState.alphaTarget=0;
+      }
+      gesture={type:'pinch',moved:true};
+      return;
+    }
+    const nodeEl=e.target.closest?e.target.closest('[data-node]'):null;
+    const edgeEl=e.target.closest?e.target.closest('[data-edge]'):null;
+    gesture={type:nodeEl?'node':edgeEl?'edge':'pan',
+      node:nodeEl?nodeEl.dataset.node:null,
+      edge:edgeEl?+edgeEl.dataset.edge:null,
+      sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:false};
   });
   svg.addEventListener('pointermove',e=>{
-    if(!drag) return;
-    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6) drag.moved=true;
-    if(!drag.moved) return;
-    const rect=svg.getBoundingClientRect(), sx=1000/rect.width, sy=700/rect.height;
-    netState.view.x+=(e.clientX-drag.x)*sx; netState.view.y+=(e.clientY-drag.y)*sy;
-    drag.x=e.clientX;drag.y=e.clientY; drawNet();
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2&&gesture&&gesture.type==='pinch'){
+      const pts=[...pointers.values()];
+      const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(pinchDist>0){
+        const mid={clientX:(pts[0].x+pts[1].x)/2,clientY:(pts[0].y+pts[1].y)/2};
+        const v=toViewBox(mid);
+        zoomAt(v.x,v.y,d/pinchDist);
+      }
+      pinchDist=d;
+      return;
+    }
+    if(!gesture) return;
+    const dx=e.clientX-gesture.sx,dy=e.clientY-gesture.sy;
+    if(Math.hypot(dx,dy)>7) gesture.moved=true;
+    if(!gesture.moved) return;
+    if(gesture.type==='node'&&gesture.node){
+      const n=netState.nodeById[gesture.node];
+      const w=toWorld(e);
+      n.fx=Math.max(40,Math.min(NET_W-40,w.x));
+      n.fy=Math.max(40,Math.min(NET_H-40,w.y));
+      netState.dragNode=n.id;
+      netState.alphaTarget=0.45;
+      reheatNet(0.45);
+      if(netReducedMotion()){for(let i=0;i<6;i++)tickNet();updateNet();}
+    }else if(gesture.type==='pan'||gesture.type==='edge'){
+      const rect=svg.getBoundingClientRect();
+      netState.view.x+=(e.clientX-gesture.lx)*1000/rect.width;
+      netState.view.y+=(e.clientY-gesture.ly)*700/rect.height;
+      updateNet();
+    }
+    gesture.lx=e.clientX;gesture.ly=e.clientY;
   });
-  const endDrag=()=>{
-    if(drag&&drag.moved){
-      netState.suppressClick=true;
-      setTimeout(()=>{netState.suppressClick=false;},80);
+  const endPointer=e=>{
+    pointers.delete(e.pointerId);
+    if(pointers.size>0) return;
+    if(!gesture) return;
+    const g=gesture;gesture=null;
+    if(g.type==='node'&&g.node){
+      const n=netState.nodeById[g.node];
+      if(g.moved){
+        if(n.id===netState.centerId){n.fx=NET_CX;n.fy=NET_CY;}
+        else{n.fx=null;n.fy=null;}
+        netState.dragNode=null;netState.alphaTarget=0;
+        reheatNet(0.18);
+      }else{
+        showNodeInfo(n);
+        if(netState.centerId===n.id) resetNetLayout();
+        else centerOnNode(n.id);
+      }
+    }else if(g.type==='edge'&&!g.moved&&g.edge!=null){
+      selectNetEdge(g.edge);
     }
-    drag=null;
   };
-  svg.addEventListener('pointerup',endDrag);
-  svg.addEventListener('pointercancel',endDrag);
+  svg.addEventListener('pointerup',endPointer);
+  svg.addEventListener('pointercancel',endPointer);
   svg.addEventListener('wheel',e=>{
-    e.preventDefault();cancelNetAnim();
-    netState.view.k=Math.max(0.4,Math.min(4,netState.view.k*(e.deltaY<0?1.12:0.89)));
-    drawNet();
+    e.preventDefault();
+    if(netState.viewAnim) cancelAnimationFrame(netState.viewAnim);
+    const v=toViewBox(e);
+    zoomAt(v.x,v.y,e.deltaY<0?1.14:0.88);
   },{passive:false});
-  svg.addEventListener('touchmove',e=>{
-    if(e.touches.length===2){
-      cancelNetAnim();
-      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      if(pinch) netState.view.k=Math.max(0.4,Math.min(4,netState.view.k*d/pinch));
-      pinch=d; drawNet();
+  svg.addEventListener('pointerover',e=>{
+    const edgeEl=e.target.closest?e.target.closest('[data-edge]'):null;
+    if(edgeEl&&netState.hoverEdge!==+edgeEl.dataset.edge){
+      netState.hoverEdge=+edgeEl.dataset.edge;updateNet();
     }
-  },{passive:true});
-  svg.addEventListener('touchend',()=>pinch=null);
+  });
+  svg.addEventListener('pointerout',e=>{
+    const edgeEl=e.target.closest?e.target.closest('[data-edge]'):null;
+    if(edgeEl&&netState.hoverEdge===+edgeEl.dataset.edge){
+      netState.hoverEdge=null;updateNet();
+    }
+  });
   $$('input[name=netMode]').forEach(r=>r.addEventListener('change',renderNetwork));
-  const zoomBy=f=>{cancelNetAnim();netState.view.k=Math.max(0.4,Math.min(4,netState.view.k*f));drawNet();};
-  $('#netZoomIn').addEventListener('click',()=>zoomBy(1.3));
-  $('#netZoomOut').addEventListener('click',()=>zoomBy(0.77));
+  $('#netZoomIn').addEventListener('click',()=>zoomAt(500,350,1.35));
+  $('#netZoomOut').addEventListener('click',()=>zoomAt(500,350,0.74));
   $('#netReset').addEventListener('click',()=>{
     resetNetLayout();
-    $('#netInfo').innerHTML='丸（ノード）や線をタップすると、関係の説明と出典が出ます。ノードをタップすると中心に寄り、もう一度タップすると全体表示に戻ります。ドラッグで移動、ピンチ／ホイールで拡大できます。';
+    $('#netInfo').innerHTML='丸（ノード）はドラッグで動かせます。タップすると中心に寄り、もう一度タップすると全体表示に戻ります。背景ドラッグで移動、ピンチ／ホイールで拡大できます。';
   });
   $('#netSearch').addEventListener('input',e=>{
     const q=e.target.value.trim(); if(!q) return;
