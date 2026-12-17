@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>埼玉クラフトビール物語</title>
 <meta name="description" content="埼玉県のブルワリー、クラフトビールを飲める店・買える店、県外コラボ相手、つながりとエピソード、キーパーソン、用語集を地図とネットワーク図で紹介するサイト。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="埼玉クラフトビール物語">
+<meta property="og:title" content="埼玉クラフトビール物語">
+<meta property="og:description" content="彩の国さいたまのブルワリーと、クラフトビールを飲める店・買える店。つながりとエピソード、用語集を地図と相関図で紹介するサイト。">
+<meta property="og:url" content="https://otkzh.github.io/saitama-craft-beer-story/">
+<meta property="og:image" content="https://otkzh.github.io/saitama-craft-beer-story/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="埼玉クラフトビール物語">
+<meta name="twitter:description" content="彩の国さいたまのブルワリーと、クラフトビールを飲める店・買える店。つながりとエピソード、用語集を地図と相関図で紹介するサイト。">
+<meta name="twitter:image" content="https://otkzh.github.io/saitama-craft-beer-story/ogp.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 <style>
@@ -370,13 +385,16 @@ header,nav.tabs,main,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#ambientBubbles{display:none}}
 /* 読了メータ：上部固定・一行 */
 #readMeter{position:fixed;top:0;left:0;right:0;z-index:1600;display:none;align-items:center;gap:10px;
- height:30px;padding:0 12px;background:rgba(46,28,12,.94);color:#f7ecd7;
+ height:calc(30px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:rgba(46,28,12,.94);color:#f7ecd7;
  font-family:var(--sans);font-size:.75rem;letter-spacing:.08em;white-space:nowrap}
 #readMeter.on{display:flex}
-#readMeter .rm-label{flex:0 0 auto}
+#readMeter .rm-icon{flex:0 0 auto;display:inline-flex;align-items:center;line-height:0}
+#readMeter .rm-title{flex:0 1 auto;min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif);font-size:.85rem}
 #readMeter .rm-track{flex:1 1 auto;height:4px;background:rgba(247,236,215,.28);overflow:hidden}
 #readMeter .rm-track i{display:block;height:100%;width:0;background:var(--amber)}
 #readMeter .rm-pct{flex:0 0 auto;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+/* デスクトップではタブ（sticky）をメーターの下にずらし、重ならないようにする */
+@media(min-width:761px){body.rm-on nav.tabs{top:calc(30px + env(safe-area-inset-top,0px))}}
 /* 文章：改行多め・行間広め */
 .prose p,.detail p{margin:0 0 1.15em;line-height:2.0}
 .reader .essay p{margin:0 0 1.25em;text-indent:0;line-height:2.1}
@@ -485,7 +503,7 @@ table.beers thead th{background:var(--theadbg,#f3e8d5);color:var(--theadink,#5a4
 <body>
 <div id="ambientBubbles" aria-hidden="true"></div>
 <div id="beerWord" aria-hidden="true"></div>
-<div id="readMeter" aria-hidden="true"><span class="rm-label">読了</span><span class="rm-track"><i id="readMeterBar"></i></span><span class="rm-pct" id="readMeterPct">0%</span></div>
+<div id="readMeter" role="progressbar" aria-label="読了メーター" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rm-icon" aria-hidden="true"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 1.5h10v15l-5-3.6-5 3.6z"/></svg></span><span class="rm-title" id="readMeterTitle"></span><span class="rm-track"><i id="readMeterBar"></i></span><span class="rm-pct" id="readMeterPct">0%</span></div>
 <div id="splash" role="button" aria-label="タップして本編へ">
   <div class="s-bubbles" aria-hidden="true"></div>
   <div class="s-title">埼玉クラフトビール物語</div>
@@ -763,7 +781,7 @@ function switchView(name, push=true){
   $$('#tabs button').forEach(b=>{const on=b.dataset.view===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
   if(name==='map' && map) setTimeout(()=>map.invalidateSize(),50);
   if(name==='network') renderNetwork();
-  setReadMeter(name==='about');
+  setReadMeter(name==='about','このサイトについて');
   window.scrollTo(0, scrollMem[name]||0);
   if(push && !location.hash.startsWith('#/')) history.replaceState(null,'','#'+name);
 }
@@ -1407,26 +1425,35 @@ function bindReader(){
 let readMeterOn=false;
 function updateReadMeter(){
   const meter=$('#readMeter'); if(!meter) return;
-  if(!readMeterOn){meter.classList.remove('on');return;}
+  if(!readMeterOn){meter.classList.remove('on');document.body.classList.remove('rm-on');return;}
   const max=document.documentElement.scrollHeight-window.innerHeight;
   const ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-  meter.classList.toggle('on',window.scrollY>120);
+  /* 長いコンテンツではスクロール中も上部に張り付いて残る。短いページでは出さない。 */
+  const show=max>window.innerHeight*0.5;
+  meter.classList.toggle('on',show);
+  document.body.classList.toggle('rm-on',show);
+  meter.setAttribute('aria-valuenow',String(Math.round(ratio*100)));
   const bar=$('#readMeterBar'),pct=$('#readMeterPct');
   if(bar) bar.style.width=(ratio*100)+'%';
   if(pct) pct.textContent=Math.round(ratio*100)+'%';
 }
 window.addEventListener('scroll',updateReadMeter,{passive:true});
 window.addEventListener('resize',updateReadMeter);
-function setReadMeter(on){readMeterOn=!!on;updateReadMeter();}
+function setReadMeter(on,title){
+  readMeterOn=!!on;
+  const t=$('#readMeterTitle');
+  if(t){t.textContent=title||'';t.title=title||'';}
+  updateReadMeter();
+}
 function showDetail(kind,id){
   scrollMem[currentView]=window.scrollY;
-  let html='';
-  if(kind==='brewery'&&breweryById[id]) html=breweryDetail(breweryById[id]);
-  else if(kind==='place'&&placeById[id]) html=placeDetail(placeById[id]);
-  else if(kind==='person'&&personById[id]) html=personDetail(personById[id]);
+  let html='',rmTitle='';
+  if(kind==='brewery'&&breweryById[id]){html=breweryDetail(breweryById[id]);rmTitle=breweryById[id].name;}
+  else if(kind==='place'&&placeById[id]){html=placeDetail(placeById[id]);rmTitle=placeById[id].name;}
+  else if(kind==='person'&&personById[id]){html=personDetail(personById[id]);rmTitle=personById[id].name;}
   else if(kind==='episode'){
     const e=D.episodes.find(x=>x.id===id);
-    if(e) html=episodeDetail(e);
+    if(e){html=episodeDetail(e);rmTitle=e.title;}
   }
   if(!html) html='<div class="detail"><p>見つかりませんでした。</p></div>';
   $('#detailBox').innerHTML=html;
@@ -1437,7 +1464,7 @@ function showDetail(kind,id){
   });
   $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-detail'));
   currentView='detail';
-  setReadMeter(true);
+  setReadMeter(true,rmTitle);
   window.scrollTo(0,0);updateReadMeter();
 }
 

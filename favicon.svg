@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>埼玉クラフトビール物語</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2c12"/>
+      <stop offset="1" stop-color="#26180c"/>
+    </linearGradient>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b24a"/>
+      <stop offset="1" stop-color="#a85c16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#bg)"/>
+  <g fill="none" stroke="#f7ecd7" stroke-opacity=".35">
+    <circle cx="8" cy="14" r="2.4"/>
+    <circle cx="56" cy="10" r="1.8"/>
+    <circle cx="7" cy="42" r="3"/>
+    <circle cx="57" cy="48" r="2.2"/>
+  </g>
+  <!-- グラスと琥珀色のビール -->
+  <path d="M16 20 L20 56 L44 56 L48 20 Z" fill="url(#beer)"/>
+  <g fill="#ffe6af">
+    <circle cx="26" cy="34" r="1.4"/><circle cx="36" cy="30" r="1.1"/>
+    <circle cx="31" cy="42" r="1.5"/><circle cx="40" cy="46" r="1.2"/>
+    <circle cx="25" cy="50" r="1"/><circle cx="38" cy="38" r="0.9"/>
+  </g>
+  <path d="M16 20 L20 56 L44 56 L48 20" fill="none" stroke="#f7ecd7" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- 泡の帽子 -->
+  <g fill="#fcf6e6">
+    <circle cx="18" cy="17" r="5.5"/>
+    <circle cx="27" cy="12.5" r="7"/>
+    <circle cx="38" cy="11.5" r="7.5"/>
+    <circle cx="47" cy="16" r="5.5"/>
+    <rect x="14.5" y="15" width="35" height="7" rx="3.5"/>
+    <rect x="42.5" y="20" width="4" height="9" rx="2"/>
+    <rect x="19" y="20" width="3.6" height="6.5" rx="1.8"/>
+  </g>
+  <g fill="#eedebe">
+    <circle cx="28" cy="13" r="2"/><circle cx="39" cy="12" r="2.4"/><circle cx="46" cy="16.5" r="1.6"/>
+  </g>
+  <!-- けやきの葉 -->
+  <g id="keyaki">
+    <path d="M44 14 L52 4 L53 8 L58 5 L57 10 L62 9 L58 13 L62 14 L56 17 L58 20 L50 18 L46 20 Z" fill="#609654"/>
+    <path d="M44 14 L60 8" stroke="#2e542c" stroke-width="1"/>
+  </g>
+</svg>
