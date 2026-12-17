@@ -115,7 +115,7 @@ nav.tabs button{flex:1 0 auto;white-space:nowrap;padding:11px 16px}
 .leaflet-popup-content{font-family:inherit;line-height:1.55;margin:12px 16px}
 .leaflet-popup-content a{color:var(--accent);font-weight:700}
 a.card{display:block;text-decoration:none;color:inherit;overflow:hidden;padding:0}
-.card .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#e8dcc4,#d9c39a)}
+.card .thumb{position:relative;aspect-ratio:21/9;background:linear-gradient(135deg,#e8dcc4,#d9c39a)}
 .card .thumb .badge{position:absolute;left:10px;bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .card .body{padding:12px 15px 14px}
 .card .more{color:var(--accent);font-weight:700;font-size:.88rem;margin-top:8px;display:inline-block}
@@ -215,7 +215,7 @@ footer{padding-bottom:96px;line-height:1.8}
 .ep-nav a small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted);letter-spacing:.1em}
 .tonight{display:block;width:100%;text-align:center;background:linear-gradient(135deg,#3a2410,#7a3f14);color:#f7ecd7;
  border:none;border-radius:8px;padding:16px;min-height:56px;font-family:var(--serif);font-size:1.05rem;letter-spacing:.14em;cursor:pointer;margin:10px 0}
-.card.epcover .thumb{aspect-ratio:4/3}
+.card.epcover .thumb{aspect-ratio:21/9}
 .card.epcover p{font-family:var(--serif)}
 /* 用語の具体例 */
 .term-examples{margin:10px 0;padding-left:1.2em}
@@ -258,7 +258,9 @@ footer{padding-bottom:96px;line-height:1.8}
 .home-sec>.sec-lead{color:var(--muted);font-size:.92rem;margin:8px 0 14px}
 .home-sec .more-link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-decoration:none;font-family:var(--sans);font-size:.92rem}
 .tonight-card{display:block;text-decoration:none;color:inherit;background:linear-gradient(150deg,#3a2410,#6d3a12 60%,#7a3f14);
- color:#f7ecd7;border-radius:10px;padding:22px 20px;box-shadow:0 6px 22px rgba(58,36,16,.25)}
+ color:#f7ecd7;border-radius:10px;padding:0;overflow:hidden;box-shadow:0 6px 22px rgba(58,36,16,.25)}
+.tonight-card .tonight-art{position:relative;overflow:hidden;aspect-ratio:21/9;background:#3a2410}
+.tonight-card .tonight-body{display:block;padding:18px 20px 20px}
 .tonight-card .kicker{font-family:var(--sans);font-size:.75rem;letter-spacing:.24em;color:#f5c877;font-weight:700;margin:0 0 10px}
 .tonight-card h4{font-family:var(--serif);font-size:clamp(1.3rem,5.5vw,1.8rem);line-height:1.55;letter-spacing:.05em;margin:0 0 10px;font-weight:600}
 .tonight-card p{margin:0;line-height:1.9;opacity:.94}
@@ -318,7 +320,7 @@ table.beers td.note{min-width:220px}
  nav.tabs button{font-size:.78rem;padding:10px 1px}
 }
 
-/* ===== 著作権配慮：装飾写真を廃止し、自作タイポグラフィと本文後の引用写真のみ ===== */
+/* ===== 著作権配慮：第三者写真は表示せず、自作タイポグラフィと元記事への写真リンクのみ ===== */
 .card .thumb.typo-cover{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
  padding:18px;color:#fff8ec;isolation:isolate}
 .card .thumb.typo-cover::before,.card .thumb.typo-cover::after{content:"";position:absolute;border:1.5px solid rgba(255,248,236,.42);
@@ -331,32 +333,26 @@ table.beers td.note{min-width:220px}
 .cover-3{background:linear-gradient(145deg,#46305f,#6c4a8a)}
 .cover-4{background:linear-gradient(145deg,#5c2d20,#a14a2a)}
 .cover-5{background:linear-gradient(145deg,#4a3b2a,#8a6d3b)}
-.cover-kicker{font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.24em;opacity:.86}
-.cover-title{font-family:var(--serif);font-size:clamp(1.25rem,4.8vw,1.65rem);font-weight:600;line-height:1.45;letter-spacing:.05em;
- display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:92%}
-.cover-mark{position:absolute;right:14px;top:34px;font-family:var(--serif);font-size:4.6rem;line-height:1;opacity:.16;z-index:-1}
 .card .thumb.typo-cover .badge{position:static;align-self:flex-start;box-shadow:none}
 .detail-hero{position:relative;overflow:hidden;border-radius:8px;padding:28px 24px 22px;margin:0 0 18px;color:#fff8ec;isolation:isolate}
 .detail-hero::before,.detail-hero::after{content:"";position:absolute;border:1.5px solid rgba(255,248,236,.4);border-radius:50%;z-index:-1}
 .detail-hero::before{width:230px;height:230px;right:-82px;top:-112px}
 .detail-hero::after{width:126px;height:126px;right:54px;bottom:-72px}
-.detail-hero .cover-kicker{display:block;margin-bottom:14px}
 .detail-hero h2{margin:0;font-size:clamp(1.7rem,7vw,2.45rem);line-height:1.45;color:#fff8ec}
 .detail-hero .lead{font-size:1.02rem;line-height:1.9;margin:14px 0 0;max-width:640px}
 .detail-hero .facts{border-color:rgba(255,248,236,.45);background:rgba(0,0,0,.14);margin:18px 0 0}
 .detail-hero .facts span{box-shadow:inset 0 -1px 0 rgba(255,248,236,.35),inset -1px 0 0 rgba(255,248,236,.35);color:#fff8ec}
-.quoted-photo{margin:28px 0 10px}
-.quoted-photo h3{margin-top:0}
-.quoted-photo figure{border:1px solid var(--line);background:var(--bg);padding:12px;border-radius:8px;text-align:center}
-.quoted-photo .quote-label{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.18em;
- color:var(--accent);border:1px solid var(--amber);border-radius:999px;padding:2px 10px;margin:0 0 10px;background:var(--card)}
-.quoted-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:560px;object-fit:contain;margin:0 auto;background:#fff}
-.quoted-photo figcaption{text-align:left}
-.quoted-photo .photo-source{font-family:var(--sans);font-size:.82rem}
+.photo-links{margin:28px 0 10px}
+.photo-links h3{margin-top:0}
+.photo-links ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--bg)}
+.photo-links li{padding:10px 12px;border-bottom:1px solid var(--line)}
+.photo-links li:last-child{border-bottom:none}
+.photo-links .photo-caption{display:block}
+.photo-links .photo-source{font-family:var(--sans);font-size:.82rem;color:var(--muted)}
 @media(max-width:640px){
  .card .thumb.typo-cover{padding:16px}
  .detail-hero{padding:24px 18px 18px}
- .quoted-photo figure{padding:9px}
+ .photo-links li{padding:9px 10px}
 }
 
 /* ===== 2026-12-17 フィードバック：すっきり直線・泡・読了メータ・用語シート・相関図スマホ ===== */
@@ -366,7 +362,7 @@ button,.chip,.badge,.card,.detail,.counts a,.counts summary,.counts span,.contro
 details.fold,.activefilters .af,.activefilters button,.skel,.nettools button,.netwrap,
 #map,.firstbatch,.latest,.unknowns,#termPop,#termPop .rel button,.ep-nav a,.tonight,
 .tonight-card,.tonight-actions button,.tonight-actions a,.entry-card,.facts,.table-wrap,
-table.beers tbody tr,.quoted-photo figure,.quoted-photo .quote-label,.detail-hero,
+table.beers tbody tr,.detail-hero,
 .leaflet-popup-content-wrapper,.read-progress{border-radius:0!important}
 :focus-visible{border-radius:0!important}
 /* 常時表示の泡：暗め・ランダム・ビールの泡感 */
@@ -383,8 +379,10 @@ table.beers tbody tr,.quoted-photo figure,.quoted-photo .quote-label,.detail-her
  100%{transform:translate3d(calc(var(--sway,14px)*-.6),-112vh,0) scale(1.05);opacity:0}}
 header,nav.tabs,main,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){#ambientBubbles{display:none}}
-/* 読了メータ：上部固定・一行 */
-#readMeter{position:fixed;top:0;left:0;right:0;z-index:1600;display:none;align-items:center;gap:10px;
+/* 読了メータ：最初はコンテンツ直上（ヘッダー・タブの下）に置き、
+   スクロールすると上部に張り付く sticky・一行表示 */
+#readMeter{position:sticky;top:0;z-index:1300;display:none;align-items:center;gap:10px;
+ margin:-14px -14px 14px;
  height:calc(30px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:rgba(46,28,12,.94);color:#f7ecd7;
  font-family:var(--sans);font-size:.75rem;letter-spacing:.08em;white-space:nowrap}
 #readMeter.on{display:flex}
@@ -393,8 +391,16 @@ header,nav.tabs,main,footer{position:relative;z-index:1}
 #readMeter .rm-track{flex:1 1 auto;height:4px;background:rgba(247,236,215,.28);overflow:hidden}
 #readMeter .rm-track i{display:block;height:100%;width:0;background:var(--amber)}
 #readMeter .rm-pct{flex:0 0 auto;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
-/* デスクトップではタブ（sticky）をメーターの下にずらし、重ならないようにする */
-@media(min-width:761px){body.rm-on nav.tabs{top:calc(30px + env(safe-area-inset-top,0px))}}
+/* デスクトップではタブ（sticky top:0）の直下に張り付き、重ならないようにする。
+   ページ内目次（toc）はメーターの下に張り付く。 */
+@media(min-width:761px){
+ #readMeter{top:50px}
+ body.rm-on .toc{top:80px}
+}
+@media(max-width:760px){
+ #readMeter{margin:-12px -12px 12px}
+ body.rm-on .toc{top:calc(30px + env(safe-area-inset-top,0px))}
+}
 /* 文章：改行多め・行間広め */
 .prose p,.detail p{margin:0 0 1.15em;line-height:2.0}
 .reader .essay p{margin:0 0 1.25em;text-indent:0;line-height:2.1}
@@ -433,6 +439,42 @@ details.more-text>summary{cursor:pointer;color:var(--accent);font-family:var(--s
  #termPop.at-top{top:40px}
 }
 
+
+/* ===== 生成カバー：自作SVGイラスト（第三者写真不使用） ===== */
+.card .thumb.art-cover{padding:0;display:block}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* カバーは横長の絵だけ。タイトル・バッジ等の文字はカバーの下の見出し側に一本化し、重ねない */
+.cover-banner{position:relative;overflow:hidden;aspect-ratio:21/9;margin:14px 0 18px;background:#3a2410}
+.detail-hero{padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.detail-hero::before,.detail-hero::after{display:none}
+.detail-hero .hero-art{position:relative;overflow:hidden;aspect-ratio:21/9;background:#3a2410}
+.detail-hero .hero-body{padding:20px 24px 18px}
+.detail-hero h2{color:var(--ink)}
+.detail-hero .lead{max-width:640px}
+.detail-hero .facts{border-color:var(--line);background:var(--tint3)}
+.detail-hero .facts span{color:var(--ink);box-shadow:none}
+@media(max-width:640px){
+ .detail-hero{padding:0}
+ .detail-hero .hero-body{padding:16px 18px 14px}
+}
+/* 用語集：入口・図解 */
+.gl-entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:12px 0}
+.gl-entry{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;text-align:left;cursor:pointer;min-height:76px}
+.gl-entry strong{font-family:var(--serif);display:block;font-size:1rem;letter-spacing:.05em}
+.gl-entry span{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.gl-entry.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.gl-diagrams{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:16px 0}
+.gl-diagram{border:1px solid var(--line);background:var(--card);padding:14px}
+.gl-diagram h3{font-family:var(--serif);margin:0 0 10px;letter-spacing:.06em}
+.gl-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gl-flow button,.gl-color button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;cursor:pointer;min-height:44px;font-family:var(--sans)}
+.gl-flow i{font-style:normal;color:var(--muted)}
+.gl-glasses{display:flex;gap:14px;align-items:flex-end;justify-content:space-around;text-align:center;font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.gl-glasses svg{width:58px;height:92px;display:block;margin:0 auto 4px}
+.gl-colors{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gl-color{height:52px;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:4px;font-family:var(--sans);font-size:.68rem;color:#fff8ec;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.card.term-card .thumb{aspect-ratio:21/9}
+
 /* ===== 相関図の力学配置＋泡が透ける背景 ===== */
 :root{--card:rgba(255,255,255,.80)}
 nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
@@ -441,7 +483,7 @@ nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
 .activefilters button,.nettools button{background-color:rgba(255,255,255,.80)}
 .controls input[type=search],.controls select,.back,.chip,#termPop,.reader{
  background-color:rgba(255,255,255,.86)}
-.facts span,.toc a,.quoted-photo figure{background-color:rgba(250,246,239,.72)}
+.facts span,.toc a,.photo-links ul{background-color:rgba(250,246,239,.72)}
 .firstbatch{background-color:rgba(255,244,224,.82)}
 .latest{background-color:rgba(238,246,242,.82)}
 .unknowns{background-color:rgba(246,241,230,.82)}
@@ -457,7 +499,7 @@ nav.tabs{background:rgba(255,248,236,.86);backdrop-filter:blur(3px)}
  .activefilters button,.nettools button{background-color:rgba(42,33,25,.80)}
  .controls input[type=search],.controls select,.back,.chip,#termPop,.reader{
   background-color:rgba(42,33,25,.86);color:var(--ink)}
- .facts span,.toc a,.quoted-photo figure{background-color:rgba(28,23,18,.72)}
+ .facts span,.toc a,.photo-links ul{background-color:rgba(28,23,18,.72)}
  .firstbatch{background-color:rgba(58,42,20,.84)}
  .latest{background-color:rgba(23,53,42,.84)}
  .unknowns{background-color:rgba(46,37,26,.84)}
@@ -474,7 +516,7 @@ nav.tabs{background:var(--tabbg)}
 .layerfab,.layersheet,.toc,.ep-nav a,.tonight-actions button,.tonight-actions a,
 .activefilters button,.nettools button{background-color:var(--card)}
 .controls input[type=search],.controls select,.back,.chip,#termPop,.reader{background-color:var(--card);color:var(--ink)}
-.facts span,.toc a,.quoted-photo figure{background-color:var(--tint3)}
+.facts span,.toc a,.photo-links ul{background-color:var(--tint3)}
 .firstbatch{background-color:var(--tint1)}
 .latest{background-color:var(--tint2)}
 .unknowns{background-color:var(--tint3);color:var(--muted)}
@@ -498,12 +540,55 @@ table.beers thead th{background:var(--theadbg,#f3e8d5);color:var(--theadink,#5a4
 .activefilters .af{background:var(--tint1)}
 .card .thumb{background:linear-gradient(135deg,var(--head2),var(--head1))}
 .tonight-card{background:linear-gradient(150deg,var(--head1),var(--head2))}
+
+/* ===== 2026-12-18 フィードバック：メーター確実に固定／カバー小型化＋タイトル・タグ内包 ===== */
+/* 読了メーター：初期位置はコンテンツ直上。スクロールで上部に来たら
+   JSが .stuck を付けて fixed で固定する（stickyが効かない表示環境対策）。
+   固定中はスペーサーが元の高さを保ち、本文が跳ねない。 */
+#readMeterSpacer{display:none;height:0}
+#readMeter.stuck{position:fixed;top:0;left:0;right:0;margin:0;z-index:1400;
+ box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media(min-width:761px){#readMeter.stuck{top:50px}}
+/* カバー：高さを抑えた帯。左にタイトル・タグ、右に絵。
+   文字の下は濃いグラデーションで、図案に被っても読める。 */
+/* 長いタイトルでも切れないよう、固定高ではなくmin-heightで帯が伸びる */
+.card .thumb,.card.epcover .thumb,.card.term-card .thumb{aspect-ratio:auto;min-height:104px}
+.cover-banner{aspect-ratio:auto;min-height:152px;margin:12px 0 16px}
+.detail-hero .hero-art{aspect-ratio:auto;min-height:168px}
+.tonight-card .tonight-art{aspect-ratio:auto;min-height:152px}
+.cover-copy{position:relative;z-index:2;display:flex;flex-direction:column;
+ justify-content:center;gap:5px;padding:12px 16px;color:#fff8ec;min-height:inherit;
+ background:linear-gradient(90deg,rgba(38,22,8,.94) 0%,rgba(38,22,8,.90) 52%,rgba(38,22,8,.68) 76%,rgba(38,22,8,.42) 92%,rgba(38,22,8,.30) 100%)}
+.cover-copy .cc-title{font-family:var(--serif);font-weight:600;letter-spacing:.04em;
+ line-height:1.4;margin:0;color:#fff8ec;overflow-wrap:anywhere;word-break:break-word;
+ text-shadow:0 1px 3px rgba(20,10,2,.85),0 0 12px rgba(20,10,2,.55)}
+.card .cover-copy .cc-title{font-size:1.06rem}
+.detail-hero .cover-copy .cc-title,.cover-banner .cover-copy .cc-title{font-size:clamp(1.35rem,5.5vw,2rem);max-width:72%}
+.tonight-card .cover-copy .cc-title{font-size:clamp(1.2rem,5vw,1.6rem);max-width:74%}
+.cover-copy .cc-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+ font-family:var(--sans);font-size:.76rem;color:rgba(255,248,236,.95);
+ text-shadow:0 1px 3px rgba(20,10,2,.85),0 0 10px rgba(20,10,2,.55)}
+.cover-copy .cc-tags .badge{position:static;box-shadow:none;text-shadow:none}
+.cover-copy .cc-kicker{font-family:var(--sans);font-size:.72rem;font-weight:700;
+ letter-spacing:.24em;color:#f5c877;margin:0;
+ text-shadow:0 1px 3px rgba(20,10,2,.85),0 0 10px rgba(20,10,2,.55)}
+.card .body{padding:10px 15px 12px}
+.detail-hero .hero-body{padding:14px 20px 14px}
+.tonight-card .tonight-body{padding:14px 18px 16px}
+@media(max-width:640px){
+ .card .thumb,.card.epcover .thumb,.card.term-card .thumb{min-height:96px}
+ .cover-banner{min-height:138px}
+ .detail-hero .hero-art{min-height:150px}
+ .tonight-card .tonight-art{min-height:138px}
+ .cover-copy{padding:10px 13px;background:linear-gradient(90deg,rgba(38,22,8,.95) 0%,rgba(38,22,8,.92) 58%,rgba(38,22,8,.72) 82%,rgba(38,22,8,.48) 96%,rgba(38,22,8,.38) 100%)}
+ .detail-hero .cover-copy .cc-title,.cover-banner .cover-copy .cc-title,
+ .tonight-card .cover-copy .cc-title{max-width:82%}
+}
 </style>
 </head>
 <body>
 <div id="ambientBubbles" aria-hidden="true"></div>
 <div id="beerWord" aria-hidden="true"></div>
-<div id="readMeter" role="progressbar" aria-label="読了メーター" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rm-icon" aria-hidden="true"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 1.5h10v15l-5-3.6-5 3.6z"/></svg></span><span class="rm-title" id="readMeterTitle"></span><span class="rm-track"><i id="readMeterBar"></i></span><span class="rm-pct" id="readMeterPct">0%</span></div>
 <div id="splash" role="button" aria-label="タップして本編へ">
   <div class="s-bubbles" aria-hidden="true"></div>
   <div class="s-title">埼玉クラフトビール物語</div>
@@ -533,6 +618,8 @@ table.beers thead th{background:var(--theadbg,#f3e8d5);color:var(--theadink,#5a4
   <button data-view="glossary" role="tab" aria-selected="false">用語集</button>
 </nav>
 <main>
+<div id="readMeterSpacer" aria-hidden="true"></div>
+<div id="readMeter" role="progressbar" aria-label="読了メーター" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rm-icon" aria-hidden="true"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 1.5h10v15l-5-3.6-5 3.6z"/></svg></span><span class="rm-title" id="readMeterTitle"></span><span class="rm-track"><i id="readMeterBar"></i></span><span class="rm-pct" id="readMeterPct">0%</span></div>
   <section class="view active" id="view-home"><div id="homeBox"><div class="skel"></div></div></section>
 
   <section class="view" id="view-map">
@@ -629,15 +716,24 @@ table.beers thead th{background:var(--theadbg,#f3e8d5);color:var(--theadink,#5a4
         <option value="process">工程</option><option value="equipment">設備</option>
         <option value="culture">文化・店</option><option value="law">法律・制度</option><option value="other">その他</option>
       </select>
+      <select id="glSort" aria-label="用語の並び替え">
+        <option value="">並び替え：カテゴリ順</option>
+        <option value="reading">読み順</option>
+        <option value="examples">具体例が多い順</option>
+        <option value="detail">解説が長い順</option>
+      </select>
     </div>
-    <p class="legend">本文中の点線の下線が付いた用語は、タップすると解説が出ます。</p>
+    <p class="legend">本文中の点線の下線が付いた用語は、タップすると解説が出ます。カテゴリの入口と図解からも辿れます。</p>
+    <div id="glEntries" class="gl-entries"></div>
+    <div id="glDiagrams"></div>
+    <p id="glCount" class="legend"></p>
     <div class="grid" id="glGrid"></div>
   </section>
 
   <section class="view" id="view-about"><div class="detail" id="aboutBox"></div></section>
   <section class="view" id="view-detail"><div id="detailBox"></div></section>
 </main>
-<footer><a href="#about">このサイトについて（ライセンスと引用）</a> ／ 埼玉クラフトビール物語 ／ データ更新日：<span id="updatedAt"></span> ／ 本サイト作成の文章・編集データは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>（写真引用・第三者素材は対象外） ／ 営業時間・取扱い銘柄は変わります。来店前に公式情報を確認してください。</footer>
+<footer><a href="#about">このサイトについて（ライセンスと引用）</a> ／ 埼玉クラフトビール物語 ／ データ更新日：<span id="updatedAt"></span> ／ 本サイト作成の文章・編集データは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>（写真リンク先・第三者素材は対象外） ／ 営業時間・取扱い銘柄は変わります。来店前に公式情報を確認してください。</footer>
 <div id="termPop" role="dialog" aria-modal="false"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -738,11 +834,14 @@ function showTerm(id,tapY){
   const g=termById[id]; if(!g) return;
   const rel=(g.related||[]).filter(r=>termById[r]).map(r=>'<button data-term="'+r+'">'+esc(termById[r].term)+'</button>').join('');
   const src=(g.sources||[]).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.publisher)+'「'+esc(s.title)+'」</a>').join(' ／ ');
-  const ex=(g.examples||[]).slice(0,4).map(x=>{
+  const exItem=x=>{
     const link=x.brewery_id?'<a href="#/brewery/'+encodeURIComponent(x.brewery_id)+'" data-ex-link>このブルワリーへ ›</a>'
       :(x.episode_id?'<a href="#/episode/'+encodeURIComponent(x.episode_id)+'" data-ex-link>このエピソードへ ›</a>':'');
     return '<li>'+linkify(x.text||'')+(link?' '+link:'')+'</li>';
-  }).join('');
+  };
+  const exAll=g.examples||[];
+  const ex=exAll.slice(0,4).map(exItem).join('')+
+    (exAll.length>4?'<li style="list-style:none;margin-left:-1.2em"><details><summary style="cursor:pointer;color:var(--accent);font-weight:700;min-height:44px;display:flex;align-items:center">具体例をすべて見る（残り'+(exAll.length-4)+'例）</summary><ul class="term-examples">'+exAll.slice(4).map(exItem).join('')+'</ul></details></li>':'');
   const pop=$('#termPop');
   pop.innerHTML='<div class="term-head"><h4><span class="cat">'+esc(GL_CAT[g.category]||g.category)+'</span>'+
     esc(g.term)+(g.reading?' <small>（'+esc(g.reading)+'）</small>':'')+'</h4>'+
@@ -990,6 +1089,159 @@ function initMap(){
   apply();
 }
 
+
+/* ---------- 生成カバー（自作SVG） ----------
+   第三者写真を使わず、種類・地域・スタイル・IDのシードから
+   風景・モチーフ・泡・配色を決定的に生成する。同じコンテンツは常に同じ絵になる。
+   カバーは横長の絵だけで、文字は重ねない（タイトルは下の見出しに一本化）。 */
+const COVER_PALETTES=[
+ {sky:'#f3d9a4',sky2:'#c97b2d',hill:'#6d3a12',hill2:'#3a2410',liquid:'#e8a33d',accent:'#fff3d6',leaf:'#3f6b35'},
+ {sky:'#dfe8c8',sky2:'#7d9b57',hill:'#40543a',hill2:'#22301f',liquid:'#d99a35',accent:'#fff8ec',leaf:'#2f5d33'},
+ {sky:'#d8e2ea',sky2:'#6f8fae',hill:'#38506b',hill2:'#1d2f42',liquid:'#e0a83e',accent:'#ffffff',leaf:'#416b4a'},
+ {sky:'#e8d5c4',sky2:'#a15c48',hill:'#6b3a2e',hill2:'#38201a',liquid:'#b35c1e',accent:'#fff3e0',leaf:'#5d6b35'},
+ {sky:'#e6ddc8',sky2:'#9a7b4f',hill:'#5c4a2e',hill2:'#2e2415',liquid:'#c98a2d',accent:'#fff8ec',leaf:'#6b7a3a'},
+ {sky:'#d9e6dd',sky2:'#4f7d6b',hill:'#2e4f42',hill2:'#16281f',liquid:'#e8b84b',accent:'#ffffff',leaf:'#2f6b4f'},
+ {sky:'#f0dcc0',sky2:'#b87a3a',hill:'#7a4a1e',hill2:'#40260e',liquid:'#8a4b16',accent:'#fff3d6',leaf:'#7a8a3a'},
+ {sky:'#e2d8ea',sky2:'#7a6396',hill:'#4a3a63',hill2:'#241a33',liquid:'#d99a35',accent:'#ffffff',leaf:'#4a6b4a'},
+ {sky:'#f5e3b8',sky2:'#d9a441',hill:'#8a6420',hill2:'#4a3410',liquid:'#f0c75e',accent:'#fffdf4',leaf:'#5d7a35'},
+ {sky:'#d8d3c8',sky2:'#6b6257',hill:'#453d33',hill2:'#211c16',liquid:'#5c3a1e',accent:'#f7ecd7',leaf:'#556b45'}
+];
+function coverPalette(seed,opts){
+  const key=String((opts&&opts.paletteKey)||seed||'');
+  return COVER_PALETTES[hashStr(key)%COVER_PALETTES.length];
+}
+function coverBubbles(rand,p,n){
+  let h='';
+  for(let i=0;i<n;i++){
+    const x=40+rand()*720,y=90+rand()*320,r=4+rand()*22;
+    h+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+r.toFixed(0)+'" fill="none" stroke="'+p.accent+'" stroke-opacity="'+(0.18+rand()*0.35).toFixed(2)+'" stroke-width="2"/>';
+  }
+  return h;
+}
+function coverLandscape(rand,p,opts){
+  const region=(opts&&opts.region)||'';
+  let h='<rect width="800" height="500" fill="'+p.sky+'"/>';
+  h+='<circle cx="'+(620+rand()*90)+'" cy="'+(78+rand()*40)+'" r="46" fill="'+p.accent+'" fill-opacity=".55"/>';
+  if(/秩父|西部|比企|入間/.test(region)){
+    h+='<path d="M0 500 L170 230 L300 350 L430 200 L560 340 L680 180 L800 340 L800 500 Z" fill="'+p.hill+'" fill-opacity=".72"/>';
+    h+='<path d="M0 500 L180 330 L330 420 L500 285 L620 390 L800 300 L800 500 Z" fill="'+p.hill2+'" fill-opacity=".82"/>';
+  }else if(/南部|県外|海外/.test(region)||(opts&&opts.city)){
+    let x=16;
+    while(x<800){const w=42+rand()*54,hh=130+rand()*210;
+      h+='<rect x="'+x.toFixed(0)+'" y="'+(500-hh).toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+hh.toFixed(0)+'" fill="'+p.hill+'" fill-opacity="'+(0.5+rand()*0.35).toFixed(2)+'"/>';
+      for(let wy=500-hh+22;wy<470;wy+=34)for(let wx=x+10;wx<x+w-10;wx+=22)
+        if(rand()>.45)h+='<rect x="'+wx.toFixed(0)+'" y="'+wy.toFixed(0)+'" width="8" height="11" fill="'+p.accent+'" fill-opacity=".75"/>';
+      x+=w+8;}
+  }else if(/東部/.test(region)){
+    h+='<path d="M0 500 C180 400 300 440 450 350 C580 275 700 300 800 250 L800 500 Z" fill="'+p.sky2+'" fill-opacity=".55"/>';
+    h+='<path d="M0 480 C220 400 420 430 800 320" fill="none" stroke="'+p.accent+'" stroke-opacity=".55" stroke-width="10"/>';
+    h+='<path d="M0 500 L800 500 L800 430 C600 470 300 430 0 465 Z" fill="'+p.hill+'" fill-opacity=".8"/>';
+  }else{
+    h+='<path d="M0 500 L800 500 L800 350 C640 300 500 380 330 340 C200 312 80 330 0 360 Z" fill="'+p.hill+'" fill-opacity=".68"/>';
+    for(let i=0;i<7;i++){const y=385+i*16;
+      h+='<path d="M0 '+y+' C260 '+(y-24)+' 540 '+(y+18)+' 800 '+(y-12)+'" fill="none" stroke="'+p.accent+'" stroke-opacity=".28" stroke-width="3"/>';}
+  }
+  /* 埼玉県の輪郭を思わせる抽象ライン（正確な境界線ではない） */
+  h+='<path d="M492 118 L548 86 L612 104 L660 76 L716 112 L700 176 L742 214 L690 268 L612 246 L560 286 L508 238 L452 252 L466 178 Z" fill="none" stroke="'+p.accent+'" stroke-opacity=".34" stroke-width="3" stroke-linejoin="round"/>';
+  return h;
+}
+function coverGlass(p,x,y,scale,liquid){
+  return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+
+   '<path d="M-52 -92 L52 -92 L40 92 Q38 112 16 112 L-16 112 Q-38 112 -40 92 Z" fill="rgba(255,255,255,.20)" stroke="'+p.accent+'" stroke-width="5"/>'+
+   '<path d="M-47 -48 L47 -48 L39 88 Q37 103 16 103 L-16 103 Q-37 103 -39 88 Z" fill="'+(liquid||p.liquid)+'"/>'+
+   '<path d="M-54 -92 Q-38 -124 -12 -108 Q2 -132 24 -112 Q48 -124 54 -92 Q30 -78 0 -86 Q-32 -76 -54 -92 Z" fill="#fff8ec"/>'+
+   '<circle cx="-18" cy="18" r="7" fill="#fff8ec" fill-opacity=".65"/><circle cx="14" cy="48" r="5" fill="#fff8ec" fill-opacity=".6"/><circle cx="4" cy="-12" r="4" fill="#fff8ec" fill-opacity=".55"/></g>';
+}
+function coverHop(p,x,y,scale){
+  let h='<g transform="translate('+x+' '+y+') scale('+scale+')"><path d="M0 -118 C18 -88 18 -60 0 -42 C-18 -60 -18 -88 0 -118Z" fill="'+p.leaf+'"/>';
+  for(let r=0;r<4;r++)for(let c=-1;c<=1;c++){
+    const cx=c*(34-r*4),cy=-44+r*38;
+    h+='<path d="M'+cx+' '+(cy-34)+' C'+(cx+30)+' '+(cy-8)+' '+(cx+24)+' '+(cy+28)+' '+cx+' '+(cy+42)+' C'+(cx-24)+' '+(cy+28)+' '+(cx-30)+' '+(cy-8)+' '+cx+' '+(cy-34)+'Z" fill="'+p.leaf+'" fill-opacity="'+(0.72+((r+c+2)%3)*0.1)+'"/>';
+  }
+  return h+'<path d="M0 -118 C6 -142 24 -156 44 -160" fill="none" stroke="'+p.leaf+'" stroke-width="7"/></g>';
+}
+function coverWheat(p,x,y,scale){
+  let h='<g transform="translate('+x+' '+y+') scale('+scale+')" stroke="'+p.liquid+'" stroke-width="6" fill="'+p.liquid+'">';
+  for(const dx of[-38,0,38]){
+    h+='<path d="M'+dx+' 118 C'+(dx-6)+' 40 '+(dx+4)+' -40 '+dx+' -118" fill="none"/>';
+    for(let i=0;i<5;i++){const yy=-92+i*34;
+      h+='<ellipse cx="'+(dx-17)+'" cy="'+yy+'" rx="13" ry="24" transform="rotate(-28 '+(dx-17)+' '+yy+')"/>';
+      h+='<ellipse cx="'+(dx+17)+'" cy="'+yy+'" rx="13" ry="24" transform="rotate(28 '+(dx+17)+' '+yy+')"/>';}
+  }
+  return h+'</g>';
+}
+function coverMotif(rand,p,opts){
+  const kind=(opts&&opts.kind)||'brewery', sub=(opts&&opts.sub)||'';
+  const x=628,y=292;
+  if(kind==='place'){
+    if(/retail|bottle/.test(sub)){
+      let h='<g transform="translate(628 300)"><rect x="-112" y="-96" width="224" height="14" fill="'+p.hill2+'"/><rect x="-112" y="8" width="224" height="14" fill="'+p.hill2+'"/>';
+      for(let i=0;i<5;i++){const bx=-86+i*43,bh=62+((i*37)%28);
+        h+='<path d="M'+(bx-13)+' -82 L'+(bx-7)+' -112 L'+(bx+7)+' -112 L'+(bx+13)+' -82 L'+(bx+15)+' -12 L'+(bx-15)+' -12 Z" fill="'+[p.liquid,p.leaf,p.hill,p.sky2,'#7a3f14'][i]+'"/><rect x="'+(bx-10)+'" y="-58" width="20" height="28" fill="#fff8ec" fill-opacity=".9"/>';}
+      for(let i=0;i<4;i++){const bx=-72+i*48;
+        h+='<rect x="'+(bx-17)+'" y="34" width="34" height="76" fill="'+[p.sky2,p.liquid,p.leaf,p.hill][i]+'"/><rect x="'+(bx-17)+'" y="58" width="34" height="24" fill="#fff8ec" fill-opacity=".9"/>';}
+      return h+'</g>';
+    }
+    return '<g transform="translate(628 300)"><path d="M-128 -72 L128 -72 L104 -122 L-104 -122 Z" fill="'+p.hill2+'"/>'+
+     '<path d="M-128 -72 Q-96 -38 -64 -72 Q-32 -38 0 -72 Q32 -38 64 -72 Q96 -38 128 -72 L128 -52 L-128 -52 Z" fill="'+p.accent+'"/>'+
+     '<rect x="-104" y="-44" width="208" height="154" fill="'+p.hill+'" fill-opacity=".88"/>'+
+     '<rect x="-78" y="-18" width="62" height="76" fill="'+p.liquid+'" fill-opacity=".9"/><rect x="22" y="-18" width="56" height="128" fill="'+p.hill2+'"/></g>'+coverGlass(p,700,392,.48);
+  }
+  if(kind==='episode'){
+    if(sub==='collaboration') return coverGlass(p,566,300,.92)+coverGlass(p,694,300,.92,p.sky2)+'<path d="M586 190 C620 158 646 158 676 190" fill="none" stroke="'+p.accent+'" stroke-width="7" stroke-linecap="round"/>';
+    if(sub==='encounter'||sub==='mentorship') return '<g transform="translate(628 300)"><circle cx="-58" cy="-72" r="34" fill="'+p.accent+'"/><circle cx="58" cy="-72" r="34" fill="'+p.liquid+'"/><path d="M-104 112 C-96 8 -30 -18 0 34 C30 -18 96 8 104 112 Z" fill="'+p.hill2+'" fill-opacity=".9"/></g>'+coverGlass(p,628,402,.52);
+    if(sub==='event') return '<g transform="translate(628 250)"><path d="M-150 -110 C-60 -70 60 -70 150 -110" fill="none" stroke="'+p.accent+'" stroke-width="5"/>';
+    if(sub==='first_batch') return coverGlass(p,x,y,1.18)+coverHop(p,512,318,.72);
+    if(sub==='founding') return '<g transform="translate(628 316)"><path d="M-118 104 L-118 -34 L0 -104 L118 -34 L118 104 Z" fill="'+p.hill2+'" fill-opacity=".92"/><rect x="-34" y="8" width="68" height="96" fill="'+p.liquid+'"/><rect x="48" y="-128" width="26" height="92" fill="'+p.hill+'"/></g>'+coverBubbles(rand,p,7);
+    return coverGlass(p,x,y,1.05)+coverWheat(p,516,330,.72);
+  }
+  if(kind==='person'){
+    return '<g transform="translate(628 292)"><circle cx="0" cy="-86" r="48" fill="'+p.accent+'"/><path d="M-92 128 C-82 12 -38 -18 0 -18 C38 -18 82 12 92 128 Z" fill="'+p.hill2+'" fill-opacity=".92"/></g>'+coverGlass(p,716,392,.58)+coverHop(p,524,330,.62);
+  }
+  if(kind==='glossary'){
+    if(sub==='ingredient') return coverHop(p,592,300,.95)+coverWheat(p,700,322,.78);
+    if(sub==='process') return '<g transform="translate(628 300)"><rect x="-86" y="-112" width="172" height="190" fill="'+p.hill+'" fill-opacity=".92"/><path d="M-86 78 L86 78 L34 138 L-34 138 Z" fill="'+p.hill2+'"/><rect x="-58" y="-142" width="116" height="30" fill="'+p.accent+'"/></g>'+coverBubbles(rand,p,10);
+    if(sub==='equipment') return '<g transform="translate(628 304)"><rect x="-58" y="-118" width="116" height="226" fill="'+p.hill2+'"/><path d="M-58 -70 L58 -70 M-58 58 L58 58" stroke="'+p.accent+'" stroke-width="8"/><rect x="58" y="-44" width="76" height="22" fill="'+p.accent+'"/><path d="M122 -22 L122 34" stroke="'+p.liquid+'" stroke-width="12"/></g>';
+    if(sub==='law') return '<g transform="translate(628 300)"><rect x="-82" y="-126" width="164" height="244" fill="#fff8ec"/><path d="M-52 -76 L52 -76 M-52 -34 L52 -34 M-52 8 L34 8" stroke="'+p.hill+'" stroke-width="10"/><circle cx="42" cy="76" r="34" fill="none" stroke="'+p.liquid+'" stroke-width="9"/></g>';
+    if(sub==='culture') return coverGlass(p,566,300,.9)+coverGlass(p,694,300,.9,p.sky2);
+    return coverGlass(p,x,y,1.12)+coverHop(p,516,326,.68);
+  }
+  /* brewery：スタイルで液色、状態でモチーフを変える */
+  const style=String((opts&&opts.style)||'');
+  let liquid=p.liquid;
+  if(/スタウト|ポーター|シュバルツ|ブラック|Dark/i.test(style)) liquid='#2b1a10';
+  else if(/ヘイジー|Hazy|ヴァイツェン|ホワイト|Wheat/i.test(style)) liquid='#e8b84b';
+  else if(/サワー|ゴーゼ|Sour|Gose/i.test(style)) liquid='#d96b4a';
+  else if(/アンバー|ブラウン|Amber|Brown/i.test(style)) liquid='#9a4a16';
+  if(sub==='preparing') return '<g transform="translate(628 316)"><path d="M-122 104 L-122 -28 L0 -104 L122 -28 L122 104 Z" fill="none" stroke="'+p.accent+'" stroke-width="8"/><path d="M-70 104 L-70 6 L70 6 L70 104" fill="none" stroke="'+p.liquid+'" stroke-width="7"/></g>'+coverHop(p,628,300,.62);
+  if(sub==='contract') return '<g transform="translate(566 304)"><rect x="-44" y="-104" width="88" height="208" fill="'+p.liquid+'"/><rect x="-44" y="-38" width="88" height="72" fill="#fff8ec"/></g><path d="M626 252 L676 252 M656 232 L676 252 L656 272" fill="none" stroke="'+p.accent+'" stroke-width="8"/>'+coverGlass(p,724,316,.72,liquid);
+  if(sub==='closed') return coverGlass(p,x,y,1.0,'#6b6257')+'<path d="M500 410 C590 372 680 372 764 410" fill="none" stroke="'+p.accent+'" stroke-opacity=".6" stroke-width="5"/>';
+  const variant=hashStr(String((opts&&opts.seed)||''))%3;
+  if(variant===0) return coverGlass(p,x,y,1.16,liquid)+coverHop(p,512,330,.7);
+  if(variant===1) return '<g transform="translate(610 304)"><rect x="-72" y="-122" width="144" height="198" fill="'+p.hill+'" fill-opacity=".94"/><path d="M-72 76 L72 76 L28 136 L-28 136 Z" fill="'+p.hill2+'"/><rect x="-46" y="-154" width="92" height="32" fill="'+p.accent+'"/></g>'+coverGlass(p,724,356,.62,liquid);
+  return coverWheat(p,526,330,.76)+coverGlass(p,650,300,1.05,liquid);
+}
+function coverArt(seed,opts){
+  opts=Object.assign({},opts||{},{seed:seed});
+  const rand=seededRand(hashStr(String(seed||'')+'|'+(opts.kind||'')+'|'+(opts.sub||'')));
+  const p=coverPalette(seed,opts);
+  let eventFlags='';
+  if(opts.kind==='episode'&&opts.sub==='event'){
+    eventFlags='<path d="M478 140 C580 190 690 190 792 140" fill="none" stroke="'+p.accent+'" stroke-width="5"/>';
+    const cols=[p.liquid,p.leaf,p.accent,p.sky2,p.hill];
+    for(let i=0;i<7;i++){const fx=500+i*44,fy=158+Math.sin(i/6*Math.PI)*22;
+      eventFlags+='<path d="M'+fx+' '+fy.toFixed(0)+' L'+(fx+34)+' '+(fy+4).toFixed(0)+' L'+(fx+16)+' '+(fy+42).toFixed(0)+' Z" fill="'+cols[i%cols.length]+'"/>';}
+  }
+  return '<svg class="cover-art" viewBox="0 70 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
+    '<defs><linearGradient id="cg'+hashStr(String(seed))+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.sky+'"/><stop offset="1" stop-color="'+p.sky2+'"/></linearGradient></defs>'+
+    '<rect width="800" height="500" fill="url(#cg'+hashStr(String(seed))+')"/>'+
+    coverLandscape(rand,p,opts)+eventFlags+coverMotif(rand,p,opts)+coverBubbles(rand,p,14)+'</svg>';
+}
+function coverOptsForBrewery(b){return {kind:'brewery',sub:b.status,region:b.area||b.prefecture||'',city:!b.in_saitama,
+  style:((b.representative_beers||[])[0]||{}).style||((b.beers||[])[0]||{}).style||'',paletteKey:(b.area||'')+'|'+b.id};}
+function coverOptsForPlace(p){return {kind:'place',sub:p.kind,region:p.municipality||'',city:true,paletteKey:(p.municipality||'')+'|'+p.id};}
+function coverOptsForEpisode(e){return {kind:'episode',sub:e.kind,region:epRegion(e),paletteKey:e.kind+'|'+e.id};}
+
 /* ---------- 一覧 ---------- */
 function allItems(){
   const items=[];
@@ -998,29 +1250,31 @@ function allItems(){
     styles:[...new Set([...(b.representative_beers||[]),...(b.beers||[])].map(x=>x.style).filter(Boolean))],
     text:[b.name,b.name_en,b.municipality,b.prefecture,b.story,
       ...[...(b.representative_beers||[]),...(b.beers||[])].flatMap(x=>[x.name,x.style])].join(' '),
-    badge:badgeBrewery(b),cover:b.id,founded:b.founded_year||b.brewing_since||9999,sub:[b.prefecture,b.municipality].filter(Boolean).join(' '),
+    badge:badgeBrewery(b),cover:b.id,coverOpts:coverOptsForBrewery(b),founded:b.founded_year||b.brewing_since||9999,sub:[b.prefecture,b.municipality].filter(Boolean).join(' '),
     desc:(b.latest?b.latest.title+'。':'')+(b.story||'')});
   for(const p of D.places){
     if(p.external_node) continue;
     items.push({kind:'place',id:p.id,name:p.name,group:'place',muni:p.municipality||'',
       styles:[],text:[p.name,p.municipality,p.note,KIND[p.kind]].join(' '),
-      badge:badgePlace(p),cover:p.id,founded:9999,sub:[p.municipality,p.tap_count?p.tap_count+'タップ':null,
+      badge:badgePlace(p),cover:p.id,coverOpts:coverOptsForPlace(p),founded:9999,sub:[p.municipality,p.tap_count?p.tap_count+'タップ':null,
         p.serves_on_tap?'樽生あり':null,p.sells_cans_bottles?'缶瓶販売あり':null].filter(Boolean).join('・'),
       desc:p.note||''});
   }
   return items;
 }
 function typoCoverClass(seed){ return 'cover-'+(hashStr(String(seed||''))%6); }
-function cardHtml(href,coverSeed,badge,title,meta,desc,more,cls){
-  /* 一覧・表紙では第三者写真を使わず、自作のタイポグラフィカバーを表示する。 */
-  const mark=String(title||'').trim().charAt(0);
-  const thumb='<div class="thumb typo-cover '+typoCoverClass(coverSeed||title)+'" aria-hidden="true">'+
-    '<span class="cover-kicker">埼玉クラフトビール物語</span>'+
-    (mark?'<span class="cover-mark">'+esc(mark)+'</span>':'')+
-    '<span class="cover-title">'+esc(title)+'</span>'+badge+'</div>';
+function coverCopyHtml(title,badge,meta,kicker){
+  return '<div class="cover-copy">'+(kicker?'<p class="cc-kicker">'+esc(kicker)+'</p>':'')+
+    '<h3 class="cc-title">'+esc(title)+'</h3>'+
+    ((badge||meta)?'<div class="cc-tags">'+(badge||'')+(meta?'<span>'+esc(meta)+'</span>':'')+'</div>':'')+
+    '</div>';
+}
+function cardHtml(href,coverSeed,badge,title,meta,desc,more,cls,coverOpts){
+  /* カバー帯の中にタイトル・タグを入れ、下の本文と重複させない。 */
+  const thumb='<div class="thumb typo-cover art-cover '+typoCoverClass(coverSeed||title)+'">'+
+    coverArt(coverSeed||title,coverOpts)+coverCopyHtml(title,badge,meta)+'</div>';
   return '<a class="card'+(cls?' '+cls:'')+'" href="'+href+'">'+thumb+
-    '<div class="body"><h3>'+esc(title)+'</h3>'+
-    '<div class="meta">'+esc(meta||'')+'</div><p>'+esc(desc||'')+'</p>'+
+    '<div class="body"><p>'+esc(desc||'')+'</p>'+
     '<span class="more">'+esc(more||'読む ›')+'</span></div></a>';
 }
 let ITEMS=[];
@@ -1047,7 +1301,7 @@ function initList(){
     if(cf) cf.onclick=()=>{['searchBox','kindFilter','muniFilter','styleFilter','sortFilter'].forEach(id=>$('#'+id).value='');render();};
     $('#listCount').textContent=hit.length+'件';
     $('#listGrid').innerHTML=hit.map(i=>cardHtml('#/'+i.kind+'/'+encodeURIComponent(i.id),i.cover,i.badge,i.name,i.sub,i.desc,
-      i.kind==='brewery'?'物語を読む ›':'詳細を見る ›')).join('')||'<p>該当なし</p>';
+      i.kind==='brewery'?'物語を読む ›':'詳細を見る ›','',i.coverOpts)).join('')||'<p>該当なし</p>';
   };
   ['searchBox','kindFilter','muniFilter','styleFilter','sortFilter'].forEach(id=>{
     $('#'+id).addEventListener('input',render);$('#'+id).addEventListener('change',render);
@@ -1056,20 +1310,23 @@ function initList(){
 }
 
 /* ---------- 詳細 ---------- */
-function quotedPhotoHtml(images){
-  /* 第三者写真は、本文の後に置く引用写真1枚だけ。ロゴは表示せず、トリミングもしない。 */
-  const im=(images||[]).find(x=>x&&x.url&&x.kind!=='logo');
-  if(!im) return '';
-  const sourceUrl=im.source_url||im.url;
-  return '<section class="quoted-photo" aria-label="引用写真"><h3>引用写真</h3><figure>'+
-    '<span class="quote-label">引用</span>'+
-    '<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">'+
-    '<img loading="lazy" src="'+esc(im.url)+'" alt="'+esc(im.caption||'引用写真')+'" '+
-    'onerror="this.closest(\'.quoted-photo\').remove()"></a>'+
-    '<figcaption>'+(im.caption?esc(im.caption)+'<br>':'')+
-    '<span class="photo-source">出所：'+esc(im.credit||'出典ページ')+' ／ '+
-    '<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">元記事・出典ページを見る</a></span>'+
-    '</figcaption></figure></section>';
+function photoLinksHtml(images){
+  /* 第三者写真は表示しない。ロゴを除き、元記事・出典ページへのリンクだけを示す。 */
+  const seen=new Set(), list=[];
+  for(const im of (images||[])){
+    if(!im||!im.url||im.kind==='logo') continue;
+    const sourceUrl=im.source_url||im.url;
+    const key=sourceUrl+'|'+(im.caption||'');
+    if(seen.has(key)) continue;
+    seen.add(key); list.push({im,sourceUrl});
+  }
+  if(!list.length) return '';
+  return '<section class="photo-links" aria-label="写真リンク"><h3>写真</h3><ul>'+
+    list.map(({im,sourceUrl})=>'<li>'+
+      (im.caption?'<span class="photo-caption">'+esc(im.caption)+'</span>':'')+
+      '<span class="photo-source">出所：'+esc(im.credit||'出典ページ')+' ／ '+
+      '<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener">元記事で写真を見る</a></span></li>').join('')+
+    '</ul></section>';
 }
 function sourcesHtml(sources){
   if(!sources||!sources.length) return '';
@@ -1172,7 +1429,7 @@ function episodesHtml(filterFn,title){
   if(!eps.length) return '';
   return '<h3 id="sec-episodes">'+esc(title||'エピソード')+'（'+eps.length+'件）</h3>'+eps.map(e=>
     '<div style="margin:8px 0">'+cardHtml('#/episode/'+encodeURIComponent(e.id),e.id,
-      epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover')+'</div>').join('');
+      epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover',coverOptsForEpisode(e))+'</div>').join('');
 }
 function bindEpisodeCards(root){
   root.querySelectorAll('[data-ep]').forEach(c=>c.onclick=()=>location.hash='/episode/'+encodeURIComponent(c.dataset.ep));
@@ -1246,15 +1503,16 @@ function openDataHtml(x){
   return '<h3>オープンデータで確認できること</h3><ul class="src">'+rows.join('')+'</ul>';
 }
 
-function heroHtml(x,badge,lead,facts){
-  /* ヒーローでは第三者写真・ロゴを使わず、自作のタイポグラフィで構成する。 */
+function heroHtml(x,badge,lead,facts,coverOpts){
+  /* ヒーローでは第三者写真・ロゴを使わず、自作SVGイラストで構成する。 */
   let h='<section class="detail-hero '+typoCoverClass(x.id||x.name)+'">'+
-    '<span class="cover-kicker">埼玉クラフトビール物語</span>'+
-    '<h2>'+esc(x.name)+' '+badge+'</h2>';
+    '<div class="hero-art">'+coverArt(x.id||x.name,coverOpts)+
+    coverCopyHtml(x.name,badge,[x.prefecture,x.municipality].filter(Boolean).join(' '))+'</div>'+
+    '<div class="hero-body">';
   if(lead) h+='<p class="lead">'+linkify(lead)+'</p>';
   const f=facts.filter(Boolean);
   if(f.length) h+='<div class="facts">'+f.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>';
-  return h+'</section>';
+  return h+'</div></section>';
 }
 function tocHtml(items){
   const it=items.filter(Boolean);
@@ -1272,7 +1530,7 @@ function breweryDetail(b){
     (b.sites&&b.sites[0]&&b.sites[0].address)||null,
     st0?'最寄り '+st0.name+'駅・徒歩約'+st0.walk_min+'分':null,
     b.founded_year?'創業 '+b.founded_year:null,
-    b.brewing_since?'醸造開始 '+b.brewing_since:null]);
+    b.brewing_since?'醸造開始 '+b.brewing_since:null],coverOptsForBrewery(b));
   h+=tocHtml([['sec-story','ストーリー'],['sec-first','ファーストバッチ'],['sec-beers','銘柄'],
     ['sec-episodes','エピソード'],['sec-people','キーパーソン'],['sec-sources','出典']]);
   if(b.story) h+='<h3 id="sec-story">ストーリー</h3>'+paras(b.story);
@@ -1305,7 +1563,7 @@ function breweryDetail(b){
   h+=peopleChips(b.id,null);
   h+=episodesHtml(e=>(e.brewery_ids||[]).includes(b.id));
   h+=connectionsHtml(b.id);
-  h+=quotedPhotoHtml(b.images);
+  h+=photoLinksHtml(b.images);
   h+=unknownsHtml(b.unknowns);
   h+=sourcesHtml(b.sources);
   return h+'</div>';
@@ -1318,7 +1576,7 @@ function placeDetail(p){
     [p.prefecture,p.municipality].filter(Boolean).join(' '),p.address,
     pst?'最寄り '+pst.name+'駅・徒歩約'+pst.walk_min+'分':null,
     p.tap_count?p.tap_count+'タップ':null,
-    p.last_confirmed?'最終確認 '+p.last_confirmed:null]);
+    p.last_confirmed?'最終確認 '+p.last_confirmed:null],coverOptsForPlace(p));
   h+=tocHtml([['sec-episodes','エピソード'],['sec-people','キーパーソン'],['sec-sources','出典']]);
   const facts=[p.address,p.tap_count?p.tap_count+'タップ':null,
     p.serves_on_tap===true?'樽生（タップ）あり':(p.serves_on_tap===false?'樽生なし':null),
@@ -1337,7 +1595,7 @@ function placeDetail(p){
   h+=peopleChips(null,p.id);
   h+=episodesHtml(e=>(e.place_ids||[]).includes(p.id));
   h+=connectionsHtml(p.id);
-  h+=quotedPhotoHtml(p.images);
+  h+=photoLinksHtml(p.images);
   h+=unknownsHtml(p.unknowns);
   h+=sourcesHtml(p.sources);
   return h+'</div>';
@@ -1345,8 +1603,8 @@ function placeDetail(p){
 
 function personDetail(person){
   let h='<button class="back" onclick="history.back()">← 戻る</button><div class="detail" style="margin-top:10px">';
-  h+='<h2>'+esc(person.name)+'</h2><div class="meta" style="color:var(--muted)">'+
-    esc([person.name_en,person.role].filter(Boolean).join(' ／ '))+'</div>';
+  h+='<div class="cover-banner">'+coverArt(person.id,{kind:'person',sub:person.role||'',paletteKey:person.id})+
+    coverCopyHtml(person.name,'',[person.name_en,person.role].filter(Boolean).join(' ／ '))+'</div>';
   h+='<h3>プロフィール</h3>'+paras(person.profile);
   const rel=[...(person.brewery_ids||[]).map(id=>linkTo('brewery',id)),
              ...(person.place_ids||[]).map(id=>linkTo('place',id))];
@@ -1375,7 +1633,7 @@ function episodeDetail(e){
   const rel=[...(e.brewery_ids||[]).map(id=>linkTo('brewery',id)),
              ...(e.place_ids||[]).map(id=>linkTo('place',id))];
   if(rel.length) meta+='<h3>関係するブルワリー・店</h3><p>'+rel.join('、')+'</p>';
-  meta+=quotedPhotoHtml(e.images);
+  meta+=photoLinksHtml(e.images);
   meta+=sourcesHtml(e.sources);
   const relScore=x=>
     (x.brewery_ids||[]).filter(id=>(e.brewery_ids||[]).includes(id)).length*3+
@@ -1391,9 +1649,9 @@ function episodeDetail(e){
     ? farCandidates[hashStr(e.id+'far')%farCandidates.length] : null;
   const navLink=(ep,label)=>ep?'<a href="#/episode/'+encodeURIComponent(ep.id)+'"><small>'+label+'</small>'+esc(ep.title)+'</a>':'';
   let h='<button class="back" onclick="history.back()">← 戻る</button><div class="detail" style="margin-top:10px">';
-  h+='<h2>'+esc(e.title)+'</h2><div class="meta" style="color:var(--muted)">'+
-    epBadge(e)+' '+esc(e.date||'')+' ／ 読了約'+epReadMin(e)+'分'+
-    (e.people&&e.people.length?' ／ '+esc(e.people.join('、')):'')+'</div>';
+  h+='<div class="cover-banner">'+coverArt(e.id,coverOptsForEpisode(e))+
+    coverCopyHtml(e.title,epBadge(e),[e.date,'読了約'+epReadMin(e)+'分',
+      (e.people&&e.people.length)?e.people.join('、'):null].filter(Boolean).join(' ／ '))+'</div>';
   h+='<div class="reader horizontal" id="epReader"><div class="essay">'+
      essayParas(essay)+
      '<p style="text-indent:0;text-align:center;color:var(--muted)">― 了 ―</p></div>'+
@@ -1405,7 +1663,7 @@ function episodeDetail(e){
   if(related.length){
     h+='<h3>関連するエピソード</h3>'+related.map(x=>
       '<div style="margin:8px 0">'+cardHtml('#/episode/'+encodeURIComponent(x.id),x.id,
-        epBadge(x),x.title,epMeta(x),epFirstSentence(x),'エピソードを読む ›','epcover')+'</div>').join('');
+        epBadge(x),x.title,epMeta(x),epFirstSentence(x),'エピソードを読む ›','epcover',coverOptsForEpisode(x))+'</div>').join('');
   }
   return h+'</div>';
 }
@@ -1421,17 +1679,47 @@ function bindReader(){
     if(ep) location.hash='/episode/'+encodeURIComponent(ep.id);
   };
 }
-/* 読了メータ：長いコンテンツで上部固定・一行表示 */
-let readMeterOn=false;
+/* 読了メータ：長いコンテンツで、最初はコンテンツ直上に置き、スクロールで上部に張り付く（sticky）・一行表示 */
+let readMeterOn=false,meterNaturalTop=null;
+function meterStickTop(){return window.innerWidth>760?50:0;}
+function unstickMeter(meter){
+  meter.classList.remove('stuck');
+  meter.style.left='';meter.style.width='';meter.style.right='';
+  const sp=$('#readMeterSpacer');
+  if(sp){sp.style.display='none';sp.style.height='0';}
+}
 function updateReadMeter(){
   const meter=$('#readMeter'); if(!meter) return;
-  if(!readMeterOn){meter.classList.remove('on');document.body.classList.remove('rm-on');return;}
+  if(!readMeterOn){meter.classList.remove('on');unstickMeter(meter);
+    document.body.classList.remove('rm-on');meterNaturalTop=null;return;}
   const max=document.documentElement.scrollHeight-window.innerHeight;
   const ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-  /* 長いコンテンツではスクロール中も上部に張り付いて残る。短いページでは出さない。 */
+  /* 長いコンテンツでのみ出す（短いページでは出さない）。 */
   const show=max>window.innerHeight*0.5;
   meter.classList.toggle('on',show);
   document.body.classList.toggle('rm-on',show);
+  if(!show){unstickMeter(meter);meterNaturalTop=null;}
+  else{
+    /* 初期位置（コンテンツ直上）を記録し、上部に来たら fixed で固定する。
+       sticky 任せにしないので、表示環境によらず張り付く。 */
+    if(!meter.classList.contains('stuck'))
+      meterNaturalTop=meter.getBoundingClientRect().top+window.scrollY;
+    const stickTop=meterStickTop();
+    if(meterNaturalTop!=null&&window.scrollY>=meterNaturalTop-stickTop){
+      if(!meter.classList.contains('stuck')){
+        const sp=$('#readMeterSpacer');
+        if(sp){sp.style.display='block';
+          sp.style.height=(meter.offsetHeight+14)+'px';}
+        meter.classList.add('stuck');
+      }
+      const main=document.querySelector('main');
+      if(main){const r=main.getBoundingClientRect();
+        meter.style.left=r.left+'px';meter.style.width=r.width+'px';meter.style.right='auto';}
+    }else if(meter.classList.contains('stuck')){
+      unstickMeter(meter);
+      meterNaturalTop=meter.getBoundingClientRect().top+window.scrollY;
+    }
+  }
   meter.setAttribute('aria-valuenow',String(Math.round(ratio*100)));
   const bar=$('#readMeterBar'),pct=$('#readMeterPct');
   if(bar) bar.style.width=(ratio*100)+'%';
@@ -2128,7 +2416,7 @@ function initHome(){
     .sort((a,b)=>String(b.latest.date).localeCompare(String(a.latest.date)))
     .slice(0,4);
   const epCard=e=>cardHtml('#/episode/'+encodeURIComponent(e.id),e.id,
-    epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover');
+    epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover',coverOptsForEpisode(e));
   const entry=(href,icon,title,desc)=>'<a class="entry-card" href="'+href+'"><div class="e-icon" aria-hidden="true">'+icon+
     '</div><h4>'+esc(title)+'</h4><p>'+esc(desc)+'</p></a>';
   $('#homeBox').innerHTML=
@@ -2139,12 +2427,12 @@ function initHome(){
 
     '<section class="home-sec"><h3>今夜の一話</h3>'+
     '<p class="sec-lead">今日の日付に合う一話。酒のつまみに、短く読み耽れるエッセイです。</p>'+
-    '<a class="tonight-card" href="#/episode/'+encodeURIComponent(tonight.id)+'">'+
-    '<p class="kicker">今夜の一話</p><h4>'+esc(tonight.title)+'</h4>'+
+    '<a class="tonight-card" href="#/episode/'+encodeURIComponent(tonight.id)+'"><span class="tonight-art" style="display:block">'+coverArt(tonight.id,coverOptsForEpisode(tonight))+
+    coverCopyHtml(tonight.title,epBadge(tonight),'','今夜の一話')+'</span><span class="tonight-body">'+
     '<p>'+esc(epFirstSentence(tonight))+'</p>'+
     '<div class="meta">'+esc(EP_KIND[tonight.kind]||tonight.kind)+(tonight.date?' ／ '+esc(tonight.date):'')+
     ' ／ 読了約'+epReadMin(tonight)+'分</div>'+
-    '<div class="tonight-reason">'+esc(tonightPick.reason)+'</div></a>'+
+    '<div class="tonight-reason">'+esc(tonightPick.reason)+'</div></span></a>'+
     '<div class="tonight-actions"><button type="button" id="homeRandom">ランダムにもう一話</button>'+
     '<a href="#episodes">エピソード一覧へ</a></div></section>'+
 
@@ -2157,7 +2445,7 @@ function initHome(){
     '<p class="sec-lead">最新の醸造情報がある所から。ストーリー、醸造家、銘柄、ファーストバッチが読めます。</p>'+
     '<div class="grid">'+latest.map(b=>cardHtml('#/brewery/'+encodeURIComponent(b.id),b.id,
       badgeBrewery(b),b.name,[b.prefecture,b.municipality].filter(Boolean).join(' '),
-      (b.latest?b.latest.date+' '+b.latest.title+'。':'')+(b.story||''),'物語を読む ›')).join('')+'</div>'+
+      (b.latest?b.latest.date+' '+b.latest.title+'。':'')+(b.story||''),'物語を読む ›','',coverOptsForBrewery(b))).join('')+'</div>'+
     '<a class="more-link" href="#list">ブルワリーと関連店の一覧へ ›</a></section>'+
 
     '<section class="home-sec"><h3>探索の入口</h3>'+
@@ -2195,7 +2483,7 @@ function initEpisodes(){
     $('#epCount').textContent=hit.length+'件（うち閉業・終了 '+hit.filter(e=>e.closed).length+'件）'+
       (!so?' ／ 地域・種類・年代がバラける日替わり順':'');
     $('#epGrid').innerHTML=hit.map(e=>cardHtml('#/episode/'+encodeURIComponent(e.id),e.id,
-      epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover')).join('')||'<p>該当なし</p>';
+      epBadge(e),e.title,epMeta(e),epFirstSentence(e),'エピソードを読む ›','epcover',coverOptsForEpisode(e))).join('')||'<p>該当なし</p>';
   };
   $('#epSearch').addEventListener('input',render);
   $('#epKind').addEventListener('change',render);
@@ -2207,14 +2495,49 @@ function initEpisodes(){
   };
   render();
 }
+function glDiagramHtml(){
+  const flow=[['malt','麦芽'],['mashing','糖化'],['wort','麦汁'],['brewing-process','仕込み'],['fermentation','発酵'],['conditioning','熟成'],['canning','缶・瓶詰め'],['draught','樽生']];
+  const glass=(path,label,sub)=>'<div><svg viewBox="0 0 60 92" aria-hidden="true"><path d="'+path+'" fill="rgba(232,163,61,.75)" stroke="currentColor" stroke-width="2"/></svg>'+label+'<br>'+sub+'</div>';
+  const colors=[['#f3d27a','淡い金','pilsner'],['#e8a33d','金','pale-ale'],['#c97b2d','琥珀','amber-ale'],['#9a4a16','銅','brown-ale'],['#5c3a1e','茶','porter'],['#241610','黒','stout']];
+  return '<div class="gl-diagrams">'+
+   '<section class="gl-diagram"><h3>造り方の流れ</h3><div class="gl-flow">'+
+    flow.map(([id,label],i)=>(i?'<i>→</i>':'')+'<button type="button" data-gl-term="'+id+'">'+label+'</button>').join('')+
+    '</div><p class="legend">原料からグラスまで。用語をタップすると解説が出ます。</p></section>'+
+   '<section class="gl-diagram"><h3>グラスの形</h3><div class="gl-glasses">'+
+    glass('M18 6 L42 6 L38 78 Q37 86 30 86 Q23 86 22 78 Z','ピルスナー','細長く泡を保つ')+
+    glass('M14 8 L46 8 L42 62 Q40 84 30 84 Q20 84 18 62 Z','ヴァイツェン','香りを集める')+
+    glass('M16 10 L44 10 L48 52 Q46 80 30 84 Q14 80 12 52 Z','チューリップ','香りを閉じ込める')+
+    glass('M12 12 L48 12 L42 84 L18 84 Z','パイント','量を楽しむ')+
+    '</div></section>'+
+   '<section class="gl-diagram"><h3>色の目安</h3><div class="gl-colors">'+
+    colors.map(([c,label,id])=>'<button type="button" class="gl-color" style="background:'+c+'" data-gl-term="'+id+'">'+label+'</button>').join('')+
+    '</div><p class="legend">淡い金から黒まで。色は麦芽の焙煎度合いで大きく変わります。色度はEBC／SRMで表します。</p></section>'+
+   '</div>';
+}
 function initGlossary(){
+  const cats=Object.keys(GL_CAT);
+  const counts={}; for(const g of D.glossary) counts[g.category]=(counts[g.category]||0)+1;
+  const catDesc={style:'味わいの型',ingredient:'麦・ホップ・酵母',process:'造り方',equipment:'道具と設備',culture:'店と飲み方',law:'免許と制度',other:'数値とその他'};
+  $('#glEntries').innerHTML='<button type="button" class="gl-entry" data-gl-cat=""><strong>すべて</strong><span>'+D.glossary.length+'語</span></button>'+
+    cats.filter(c=>counts[c]).map(c=>'<button type="button" class="gl-entry" data-gl-cat="'+c+'"><strong>'+esc(GL_CAT[c])+'</strong><span>'+counts[c]+'語 ／ '+esc(catDesc[c]||'')+'</span></button>').join('');
+  $('#glDiagrams').innerHTML=glDiagramHtml();
+  $$('#glEntries [data-gl-cat]').forEach(b=>b.onclick=()=>{$('#glCat').value=b.dataset.glCat;render();});
+  $$('#glDiagrams [data-gl-term]').forEach(b=>b.onclick=ev=>showTerm(b.dataset.glTerm,ev.clientY));
   const render=()=>{
-    const q=$('#glSearch').value.trim().toLowerCase(), c=$('#glCat').value;
-    const hit=D.glossary.filter(g=>(!c||g.category===c)&&(!q||
-      [g.term,g.reading,g.short,...(g.aliases||[]),...(g.examples||[]).map(x=>x.text)].join(' ').toLowerCase().includes(q)));
-    $('#glGrid').innerHTML=hit.map(g=>'<a class="card noimg" href="javascript:void(0)" data-term-card="'+esc(g.id)+'"><div class="body"><h3>'+esc(g.term)+
-      ' <span class="badge b-src">'+esc(GL_CAT[g.category]||g.category)+'</span></h3>'+
-      (g.reading?'<div class="meta">'+esc(g.reading)+'</div>':'')+'<p>'+esc(g.short)+'</p>'+
+    const q=$('#glSearch').value.trim().toLowerCase(), c=$('#glCat').value, so=$('#glSort').value;
+    let hit=D.glossary.filter(g=>(!c||g.category===c)&&(!q||
+      [g.term,g.reading,g.short,g.detail,...(g.aliases||[]),...(g.related||[]).map(r=>(termById[r]||{}).term||''),
+       ...(g.examples||[]).map(x=>x.text)].join(' ').toLowerCase().includes(q)));
+    if(so==='reading') hit=[...hit].sort((a,b)=>(a.reading||a.term).localeCompare(b.reading||b.term,'ja'));
+    else if(so==='examples') hit=[...hit].sort((a,b)=>(b.examples||[]).length-(a.examples||[]).length);
+    else if(so==='detail') hit=[...hit].sort((a,b)=>(b.detail||'').length-(a.detail||'').length);
+    $$('#glEntries [data-gl-cat]').forEach(b=>b.classList.toggle('on',b.dataset.glCat===c));
+    $('#glCount').textContent=hit.length+'語 ／ 具体例 '+hit.reduce((n,g)=>n+(g.examples||[]).length,0)+'例';
+    $('#glGrid').innerHTML=hit.map(g=>'<a class="card term-card" href="javascript:void(0)" data-term-card="'+esc(g.id)+'">'+
+      '<div class="thumb typo-cover art-cover">'+coverArt(g.id,{kind:'glossary',sub:g.category,paletteKey:g.category+'|'+g.id})+
+      coverCopyHtml(g.term,'<span class="badge b-src">'+esc(GL_CAT[g.category]||g.category)+'</span>',
+        [g.reading,'具体例'+(g.examples||[]).length+'例'].filter(Boolean).join(' ／ '))+'</div>'+
+      '<div class="body"><p>'+esc(g.short)+'</p>'+
       ((g.examples&&g.examples.length)?'<div class="gl-example">例：'+esc(g.examples[0].text)+
         (g.examples.length>1?'（ほか'+(g.examples.length-1)+'例）':'')+'</div>':'')+
       '<span class="more">解説と具体例を見る ›</span></div></a>').join('')||'<p>該当なし</p>';
@@ -2222,6 +2545,7 @@ function initGlossary(){
   };
   $('#glSearch').addEventListener('input',render);
   $('#glCat').addEventListener('change',render);
+  $('#glSort').addEventListener('change',render);
   render();
 }
 function initAbout(){
@@ -2231,7 +2555,7 @@ function initAbout(){
     '<ul class="src"><li>県内ブルワリー '+c.breweries_saitama+'件（自社醸造中'+c.brewing+'・委託醸造ブランド'+c.contract+'・開業準備中'+c.preparing+'）</li>'+
     '<li>関連店 '+c.places+'店（クラフトビールを飲める店、缶・瓶を買える店）</li>'+
     '<li>県外・海外のコラボレーション相手 '+c.external_partners+'件</li>'+
-    '<li>銘柄 '+c.beers+'件、つながり '+c.connections+'件、エピソード '+c.episodes+'件、キーパーソン '+c.people+'人（関係'+c.person_connections+'件）、用語 '+c.glossary+'語、写真引用候補 '+c.images+'枚（表示は各詳細の本文後に1枚まで）</li></ul>'+
+    '<li>銘柄 '+c.beers+'件、つながり '+c.connections+'件、エピソード '+c.episodes+'件、キーパーソン '+c.people+'人（関係'+c.person_connections+'件）、用語 '+c.glossary+'語、写真リンク '+c.images+'件（写真そのものは表示せず、元記事へのリンクのみ）</li></ul>'+
     '<h3>情報源の方針</h3>'+paras(D.meta.source_policy)+
     '<h3>掲載していないもの（除外と理由）</h3><ul class="src">'+
     D.meta.excluded.map(x=>'<li><strong>'+esc(x.name)+'</strong>：'+esc(x.reason)+'</li>').join('')+'</ul>'+
@@ -2251,9 +2575,9 @@ function initAbout(){
       '</tbody></table></div></details>':'')+
     '<h3>ライセンスと引用について</h3>'+
     '<p><strong>本サイト作成部分のライセンス：</strong>本サイトのために作成した文章（ブルワリーの物語、エピソードのエッセイ、用語解説と具体例など）、編集・構成、および事実データの編集物は、<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）</a>で提供します。利用の際は、作成者名「埼玉クラフトビール物語」、ライセンス名とリンクを表示し、変更した場合はその旨を明示してください。</p>'+
-    '<p><strong>CC BY 4.0の対象外：</strong>写真（各詳細の本文後に「引用写真」として1件1枚まで表示し、出所と元記事・出典ページへのリンクを明示しています。一覧・表紙・ヒーロー等の装飾には使わず、ロゴ画像も表示しません）、引用文、ブルワリー・店・銘柄の名称やロゴ等の商標、地図タイル、オープンデータ、ライブラリなど第三者の素材は対象外で、それぞれの権利者・提供元の条件に従います。写真は本サイトに複製・再配布せず、出典元のURLを参照して表示する引用の形を取っています。権利者からの申出があった場合は、確認のうえ速やかに表示を取りやめます。</p>'+
+    '<p><strong>CC BY 4.0の対象外：</strong>写真のリンク先（本サイトでは第三者の写真そのものは表示せず、各詳細の本文後に「元記事で写真を見る」リンクだけを示しています。ロゴ画像も表示しません）、引用文、ブルワリー・店・銘柄の名称やロゴ等の商標、地図タイル、オープンデータ、ライブラリ、フォントなど第三者の素材は対象外で、それぞれの権利者・提供元の条件に従います。掲載内容について権利者・関係者からの申出があった場合は、確認のうえ速やかに表示・リンクを取りやめます。連絡先は <a href="https://github.com/otkzh/saitama-craft-beer-story/issues" target="_blank" rel="noopener">GitHub Issues</a> です。</p>'+
     '<p><strong>引用の考え方：</strong>本文は、出典に示した記事・公式情報等で確認した事実を、本サイトの言葉で要約・再構成したものです。発言や文章をそのまま引く場合は「」で区別し、必要最小限の範囲にとどめ、出典を併記します。事実（名称・所在地・日付・数値など）そのものは著作権の対象ではありませんが、出典の表示は事実確認の手がかりとして各件に付けています。</p>'+
-    '<p><strong>地図・データ・ライブラリの帰属：</strong>背景地図は <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> のベクタータイル（<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>、データは © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>、ODbL 1.0）を利用し、地図上にも帰属を表示しています。最寄り駅などの位置情報の一部はOpenStreetMapデータから計算しています。WikidataはCC0、国税庁・埼玉県・川口市等の公共データは各提供元の利用規約（公共データ利用規約第1.0版・CC BY等）に基づき出典を明記して加工・利用しています。ライセンスを確認できていない提供元のデータは、存在確認のみに用い、詳細を再配布していません。地図表示ライブラリは <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>、<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> 等のオープンソースソフトウェアを利用しています。書体は閲覧環境のシステムフォント（明朝体）を指定するのみで、フォントファイルは配布していません。</p>'+
+    '<p><strong>地図・データ・ライブラリの帰属：</strong>背景地図は <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> のベクタータイル（<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>、データは © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>、ODbL 1.0）を利用し、地図上にも帰属を表示しています。OpenStreetMap由来の項目（<code>open_data.osm</code> の地物・タグ（<code>opening_hours</code> 等）、および最寄り駅・距離・徒歩目安などの計算結果）はCC BY 4.0の対象外で、ODbL 1.0に従います。WikidataはCC0、国税庁・埼玉県・川口市等の公共データは各提供元の利用規約（公共データ利用規約第1.0版・CC BY等）に基づき出典を明記して加工・利用しています。ライセンスを確認できていない提供元のデータは、存在確認のみに用い、詳細を再配布していません。地図表示ライブラリは <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>、<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> 等のオープンソースソフトウェアを利用しています。書体は閲覧環境のシステムフォント（明朝体）を指定するのみで、フォントファイルは配布していません。</p>'+
     '<p><strong>商標・人物について：</strong>ブルワリー名、店名、銘柄名等は、事実の記述・紹介のために名称を用いているもので、権利者との提携・推奨を示すものではありません。人物は、公に報じられた活動の範囲で、氏名・役割・経歴の事実を出典付きで紹介しています。</p>'+
     '<h3>データについて</h3><p>データは <code>data/breweries.json</code> に分離されており、更新は原則としてJSONの差し替えで済みます。地図はOpenStreetMapを利用しています。座標が概略の件、確認できていない事項、情報源同士の食い違いは各詳細に明記しています。</p>';
 }
@@ -2372,7 +2696,7 @@ function initBeerColors(){
   }
   function frame(now){
     const pal=beerPalettes(), cycle=TRANS+HOLD;
-    const elapsed=now-start, step=Math.floor(elapsed/cycle), phase=elapsed%cycle;
+    const elapsed=Math.max(0,now-start), step=Math.floor(elapsed/cycle), phase=elapsed%cycle;
     const cur=pal[step%pal.length], nxt=pal[(step+1)%pal.length];
     if(phase<HOLD){
       applyBeerColor(cur);
