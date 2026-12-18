@@ -99,7 +99,7 @@
    "url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
    "creator": "埼玉クラフトビール物語",
    "scope": "本サイトのために作成した文章（物語・エッセイ・用語解説と具体例）、編集・構成、事実データの編集物。利用時は作成者名「埼玉クラフトビール物語」、ライセンス名とリンクを表示し、変更した場合はその旨を明示すること。",
-   "exclusions": "写真のリンク先（本サイトでは第三者の写真そのものは表示せず、元記事へのリンクのみを示す）、引用文、ブルワリー・店・銘柄の名称やロゴ等の商標、地図タイル、オープンデータ、ライブラリ、フォントなど第三者の素材はCC BY 4.0の対象外で、それぞれの権利者・提供元の条件に従う。OpenStreetMap由来の項目（open_data.osm の地物・タグ（opening_hours等）、最寄り駅・距離・徒歩目安などの計算結果）はODbL 1.0に従う。住所検索由来の座標（open_data.gsi およびこれに基づく lat/lng）もCC BY 4.0の対象外で、商用利用・再配布の可否はCSIS参加規約に明示がないため不明。掲載内容への申出・連絡先は https://github.com/otkzh/saitama-craft-beer-story/issues 。"
+   "exclusions": "写真のリンク先（本サイトでは第三者の写真そのものは表示せず、元記事へのリンクのみを示す）、引用文、ブルワリー・店・銘柄の名称やロゴ等の商標、地図タイル、オープンデータ、ライブラリ、フォントなど第三者の素材はCC BY 4.0の対象外で、それぞれの権利者・提供元の条件に従う。OpenStreetMap由来の項目（open_data.osm の地物・タグ（opening_hours等）、最寄り駅・距離・徒歩目安などの計算結果）はODbL 1.0に従う。座標は混在する。全122件（ブルワリー拠点・関連店）のうち73件は「アドレス・ベース・レジストリ」（デジタル庁、公共データ利用規約第1.0版）をもとに作成したもの（59件）とOpenStreetMap由来のもの（14件、open_data.coordinate で source が osm のもの、およびこれに基づく lat/lng。CC BY 4.0の対象外でODbL 1.0に従う）。残り49件は住所検索由来の旧座標（open_data.coordinate で source が csis のもの、およびこれに基づく lat/lng）で、CC BY 4.0の対象外であり、商用利用・再配布の可否はCSIS参加規約に明示がないため不明。掲載内容への申出・連絡先は https://github.com/otkzh/saitama-craft-beer-story/issues 。"
   },
   "open_data_sources": [
    {
@@ -114,14 +114,21 @@
     "publisher": "OpenStreetMap contributors",
     "url": "https://www.openstreetmap.org/",
     "license": "ODbL 1.0",
-    "attribution": "© OpenStreetMap contributors（ODbL 1.0）。open_data.osm の地物・タグ（opening_hours等）と、最寄り駅・距離・徒歩目安などの計算結果はCC BY 4.0の対象外でODbL 1.0に従います。https://www.openstreetmap.org/copyright"
+    "attribution": "© OpenStreetMap contributors（ODbL 1.0）。open_data.osm の地物・タグ（opening_hours等）、OSM由来の座標（open_data.coordinate で source が osm のもの、およびこれに基づく lat/lng）と、最寄り駅・距離・徒歩目安などの計算結果はCC BY 4.0の対象外でODbL 1.0に従います。https://www.openstreetmap.org/copyright"
+   },
+   {
+    "name": "アドレス・ベース・レジストリ",
+    "publisher": "デジタル庁",
+    "url": "https://www.digital.go.jp/policies/base_registry_address",
+    "license": "公共データ利用規約第1.0版（PDL1.0）",
+    "attribution": "出典：「アドレス・ベース・レジストリ」（デジタル庁）（https://www.digital.go.jp/policies/base_registry_address）をもとに作成。全122件の座標のうち59件に利用（地番マスターは不使用）。14件は © OpenStreetMap contributors（ODbL 1.0）で、OSM由来の座標はCC BY 4.0の対象外です。残り49件は住所検索（CSIS）由来の旧座標です。"
    },
    {
     "name": "住所検索（地理院地図／CSISシンプルジオコーディング実験）",
     "publisher": "国土地理院／東京大学空間情報科学研究センター（CSIS）",
     "url": "https://geocode.csis.u-tokyo.ac.jp/",
     "license": "CSIS参加規約（帰属表示）／商用利用・再配布の可否は明示なく不明",
-    "attribution": "住所から座標への変換の一部は、地理院地図の住所検索機能を用いて取得しました。地理院地図の住所検索は、東京大学空間情報科学研究センター（CSIS）のシンプルジオコーディング実験を利用しています。CSISシンプルジオコーディング実験（街区レベル位置参照情報）による。https://geocode.csis.u-tokyo.ac.jp/ 座標（open_data.gsi およびこれに基づく lat/lng）はCC BY 4.0の対象外です。商用利用・再配布の可否は、CSIS参加規約に明示がないため不明です。"
+    "attribution": "住所から座標への変換の一部（全122件中49件）は、地理院地図の住所検索機能を用いて取得しました。地理院地図の住所検索は、東京大学空間情報科学研究センター（CSIS）のシンプルジオコーディング実験を利用しています。CSISシンプルジオコーディング実験（街区レベル位置参照情報）による。https://geocode.csis.u-tokyo.ac.jp/ 座標（open_data.coordinate で source が csis のもの、およびこれに基づく lat/lng）はCC BY 4.0の対象外です。商用利用・再配布の可否は、CSIS参加規約に明示がないため不明です。"
    },
    {
     "name": "酒類等製造免許の新規取得者名等一覧",
@@ -533,10 +540,17 @@
     {
      "address": "埼玉県草加市高砂2-12-12 久野ビル1F",
      "label": "BIATORA bistro＆brewery",
-     "lat": 35.829655,
-     "lng": 139.804703,
+     "lat": 35.8296548,
+     "lng": 139.8047052,
      "role": "restaurant",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.8296548,
+      "lng": 139.8047052,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県草加市高砂2丁目12番12号"
+     }
     }
    ],
    "sources": [
@@ -752,7 +766,7 @@
     "nearest_station": {
      "name": "草加",
      "line": "東武スカイツリーライン",
-     "distance_m": 197,
+     "distance_m": 198,
      "walk_min": 3
     },
     "food_license": {
@@ -761,17 +775,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.829655,
-     "lng": 139.804703,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2026-03-16）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。製造者 株式会社B.GOAT／BIATORA。既存latestの2026-05-28発泡酒免許と一致。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8296548,
+     "lng": 139.8047052,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県草加市高砂2丁目12番12号"
+    }
    }
   },
   {
@@ -825,7 +841,14 @@
      "lat": 35.952404,
      "lng": 139.799774,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.952404,
+      "lng": 139.799774,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県春日部市赤沼704-2"
+     }
     }
    ],
    "sources": [
@@ -1231,11 +1254,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.952404,
-     "lng": 139.799774,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "ちょこたび埼玉（Webページ掲載、データセットではない）",
      "publisher": "一般社団法人埼玉県物産観光協会",
@@ -1247,7 +1265,14 @@
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "許可データの住所は春日部市赤沼704-6（対象データの704-2と末尾が異なる）。越谷市「市内一円」の同名届出は採用していない。",
      "免許: 新規。製造者 株式会社筒屋／MARUKO BREWING。既存の免許取得2023年4月と一致するが、製造場名は現ブランド名AKANUMA ROMAN BREWINGと異なる。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.952404,
+     "lng": 139.799774,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県春日部市赤沼704-2"
+    }
    }
   },
   {
@@ -1298,10 +1323,17 @@
     {
      "address": "埼玉県越谷市弥生町1-1 清水ビル102",
      "label": "NOMENDO BREW STAND",
-     "lat": 35.887867,
-     "lng": 139.788086,
+     "lat": 35.8878673,
+     "lng": 139.7880826,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8878673,
+      "lng": 139.7880826,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県越谷市弥生町1番1号"
+     }
     }
    ],
    "sources": [
@@ -1718,17 +1750,19 @@
      "source": "越谷市 食品関係営業施設一覧（令和8年3月31日現在＋令和8年4～11月分）",
      "source_url": "https://www.city.koshigaya.saitama.jp/kurashi_shisei/fukushi/hokenjo/shokuhin/20160401.html"
     },
-    "gsi": {
-     "lat": 35.887867,
-     "lng": 139.788086,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2024-07-23）。",
      "日付は初回許可（届出）年月日。",
      "免許: 新規。株式会社NOMENDO／NOMENDO BREW STAND。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8878673,
+     "lng": 139.7880826,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県越谷市弥生町1番1号"
+    }
    }
   },
   {
@@ -1767,10 +1801,17 @@
     {
      "address": "埼玉県春日部市粕壁東2-1-33 レーヴビル",
      "label": "UNLOCK Brew BASE",
-     "lat": 35.981895,
-     "lng": 139.756302,
+     "lat": 35.9818956,
+     "lng": 139.7563065,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.9818956,
+      "lng": 139.7563065,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県春日部市粕壁東2丁目1番33号"
+     }
     }
    ],
    "sources": [
@@ -2134,11 +2175,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.981895,
-     "lng": 139.756302,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "すぽったま！（埼玉県公式観光サイト、Webページ掲載）",
      "publisher": "埼玉県",
@@ -2149,7 +2185,14 @@
      "同一施設の他業種: 酒類製造業（2025-09-26）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社TABANA／UNLOCK Brew BASE。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9818956,
+     "lng": 139.7563065,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県春日部市粕壁東2丁目1番33号"
+    }
    }
   },
   {
@@ -2194,10 +2237,17 @@
     {
      "address": "埼玉県久喜市久喜中央1-3-14",
      "label": "WILLIAMS BROOKLYN RESTAURANT",
-     "lat": 36.067528,
-     "lng": 139.67688,
+     "lat": 36.0675265,
+     "lng": 139.6768742,
      "role": "restaurant",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.0675265,
+      "lng": 139.6768742,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県久喜市久喜中央1丁目3番14号"
+     }
     }
    ],
    "sources": [
@@ -2543,17 +2593,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.067528,
-     "lng": 139.67688,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2022-02-04）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社WILLIAMS。既存founded 2018／brewing_since 2022と整合（自社醸造免許は2022）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.0675265,
+     "lng": 139.6768742,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県久喜市久喜中央1丁目3番14号"
+    }
    }
   },
   {
@@ -2595,7 +2647,14 @@
      "lat": 36.011349,
      "lng": 139.662537,
      "role": "brewery",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 36.011349,
+      "lng": 139.662537,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県白岡市小久喜66番地3"
+     }
     }
    ],
    "sources": [
@@ -2781,16 +2840,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.011349,
-     "lng": 139.662537,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。木村太郎／白岡ビール。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.011349,
+     "lng": 139.662537,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県白岡市小久喜66番地3"
+    }
    }
   },
   {
@@ -2841,10 +2902,17 @@
     {
      "address": "埼玉県加須市騎西362-1",
      "label": "加須麦酒",
-     "lat": 36.104755,
-     "lng": 139.571823,
+     "lat": 36.1050151,
+     "lng": 139.571182,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.1050151,
+      "lng": 139.571182,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "加須麦酒, 騎西中央通り, 騎西, 加須市, 埼玉県, 347-0105, 日本"
+     }
     }
    ],
    "sources": [
@@ -3163,7 +3231,7 @@
     "nearest_station": {
      "name": "加須",
      "line": "伊勢崎線",
-     "distance_m": 2951,
+     "distance_m": 2973,
      "walk_min": 48
     },
     "food_license": {
@@ -3172,18 +3240,20 @@
      "source": "埼玉県 食品営業施設 旧法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2681"
     },
-    "gsi": {
-     "lat": 36.104755,
-     "lng": 139.571823,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2021-04-06）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "OSM突合: 名称完全一致（加須麦酒）、craft=brewery",
      "免許: 新規。加須麦酒株式会社。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.1050151,
+     "lng": 139.571182,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "加須麦酒, 騎西中央通り, 騎西, 加須市, 埼玉県, 347-0105, 日本"
+    }
    }
   },
   {
@@ -3209,10 +3279,17 @@
     {
      "address": "埼玉県草加市谷塚1-4-30",
      "label": "Cubby Brewing",
-     "lat": 35.812481,
-     "lng": 139.801758,
+     "lat": 35.8124817,
+     "lng": 139.8017582,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8124817,
+      "lng": 139.8017582,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県草加市谷塚1丁目4番30号"
+     }
     }
    ],
    "sources": [
@@ -3322,7 +3399,7 @@
     "nearest_station": {
      "name": "谷塚",
      "line": "東武スカイツリーライン",
-     "distance_m": 201,
+     "distance_m": 200,
      "walk_min": 3
     },
     "food_license": {
@@ -3331,15 +3408,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.812481,
-     "lng": 139.801758,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8124817,
+     "lng": 139.8017582,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県草加市谷塚1丁目4番30号"
+    }
    }
   },
   {
@@ -3387,7 +3466,14 @@
      "lat": 35.82782,
      "lng": 139.77829,
      "role": "brewery",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.82782,
+      "lng": 139.77829,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県川口市大字榛松1950番地"
+     }
     }
    ],
    "sources": [
@@ -3746,16 +3832,18 @@
      "walk_min": 27
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.82782,
-     "lng": 139.77829,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同名の届出はさいたま市緑区美園の別住所のみで、川口市の所在地の許可は確認できなかった。未確認は無許可を意味しない。",
      "免許: 新規。星野茂／星野製作所。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.82782,
+     "lng": 139.77829,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川口市大字榛松1950番地"
+    }
    }
   },
   {
@@ -3800,10 +3888,17 @@
     {
      "address": "埼玉県川口市幸町2-2-16 フジマルシェビル103",
      "label": "川口ブルワリー",
-     "lat": 35.805233,
-     "lng": 139.719757,
+     "lat": 35.8052326,
+     "lng": 139.7197611,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8052326,
+      "lng": 139.7197611,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県川口市幸町2丁目2番16号"
+     }
     }
    ],
    "sources": [
@@ -4157,11 +4252,6 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.805233,
-     "lng": 139.719757,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "ちょこたび埼玉（Webページ掲載、データセットではない）",
      "publisher": "一般社団法人埼玉県物産観光協会",
@@ -4172,7 +4262,14 @@
      "同一施設の他業種: 酒類製造業（2021-10-05）、その他の食料・飲料販売業（2021-06-01）。",
      "日付は初回許可（届出）年月日。",
      "免許: 新井商店株式会社による新規（ビール・発泡酒）。先行して株式会社アライが2016-01-01に発泡酒新規（同住所）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8052326,
+     "lng": 139.7197611,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市幸町2丁目2番16号"
+    }
    }
   },
   {
@@ -4217,10 +4314,17 @@
     {
      "address": "埼玉県川口市川口6-9-5 滝沢コーポ102",
      "label": "ぬとりブルーイング／びぃる食堂ぬとり",
-     "lat": 35.803276,
-     "lng": 139.707962,
+     "lat": 35.8032766,
+     "lng": 139.7079633,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8032766,
+      "lng": 139.7079633,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県川口市川口6丁目9番5号"
+     }
     }
    ],
    "sources": [
@@ -4597,16 +4701,18 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.803276,
-     "lng": 139.707962,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は初回許可（届出）年月日。",
      "免許: 新規（山田泰一／ぬとりブルーイング）。2022-04-01に合同会社ぬとりへ法人成り等。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8032766,
+     "lng": 139.7079633,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市川口6丁目9番5号"
+    }
    }
   },
   {
@@ -4651,10 +4757,17 @@
     {
      "address": "埼玉県川口市西川口1-25-8 近藤ビル1F",
      "label": "GROW BREW HOUSE",
-     "lat": 35.814049,
-     "lng": 139.703979,
+     "lat": 35.8140477,
+     "lng": 139.7039743,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8140477,
+      "lng": 139.7039743,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県川口市西川口1丁目25番8号"
+     }
     }
    ],
    "sources": [
@@ -5035,17 +5148,19 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.814049,
-     "lng": 139.703979,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2024-12-18）。",
      "日付は初回許可（届出）年月日。",
      "免許: 新規。ネイバー＆ブラザーズ株式会社／GROW BREW HOUSE。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8140477,
+     "lng": 139.7039743,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市西川口1丁目25番8号"
+    }
    }
   },
   {
@@ -5093,15 +5208,29 @@
      "lat": 35.909988,
      "lng": 139.62941,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.909988,
+      "lng": 139.62941,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県さいたま市大宮区高鼻町1-36-1"
+     }
     },
     {
      "address": "埼玉県さいたま市岩槻区本町5-12-5",
      "label": "岩槻醸造所",
-     "lat": 35.955494,
-     "lng": 139.700165,
+     "lat": 35.9554935,
+     "lng": 139.7001638,
      "role": "brewery",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.9554935,
+      "lng": 139.7001638,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県さいたま市岩槻区本町5丁目12番5号"
+     }
     }
    ],
    "sources": [
@@ -5469,11 +5598,6 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.909988,
-     "lng": 139.62941,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "ちょこたび埼玉（Webページ掲載、データセットではない）",
      "publisher": "一般社団法人埼玉県物産観光協会",
@@ -5484,7 +5608,14 @@
      "OSM突合: 拠点名「BAR氷川の杜」とOSM「パブ氷川の杜」が一致、microbrewery=yes",
      "免許: 岩槻醸造所の発泡酒新規。株式会社氷川ブリュワリー。大宮（高鼻町1-36-1）は2014年分一覧にリキュール新規（2014-06-25）のみで、ビール／発泡酒の新規取得記録は2014〜2026年一覧になし。ただし酒蔵マップ（令和3年6月現在）にビールジャンルで掲載され免許保有は確認できる。大宮の免許年月・品目は未確認。",
      "Wikidata: 名称・所在地（埼玉県）・業種一致。P571=2015は既存founded_year 2014と1年ずれる。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.909988,
+     "lng": 139.62941,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県さいたま市大宮区高鼻町1-36-1"
+    }
    }
   },
   {
@@ -5529,10 +5660,17 @@
     {
      "address": "埼玉県さいたま市南区南浦和3-3-15 1F",
      "label": "AQUWA brew works",
-     "lat": 35.846695,
-     "lng": 139.672531,
+     "lat": 35.846798,
+     "lng": 139.672893,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.846798,
+      "lng": 139.672893,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県さいたま市南区南浦和3丁目3番"
+     }
     }
    ],
    "sources": [
@@ -5900,22 +6038,24 @@
     "nearest_station": {
      "name": "南浦和",
      "line": "JR京浜東北線・根岸線 / JR武蔵野線",
-     "distance_m": 326,
-     "walk_min": 5
+     "distance_m": 354,
+     "walk_min": 6
     },
     "food_license": {
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.846695,
-     "lng": 139.672531,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "免許: 新規。尾﨑良憲／AQUWA brew works（氏名の漢字は一覧表記）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.846798,
+     "lng": 139.672893,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県さいたま市南区南浦和3丁目3番"
+    }
    }
   },
   {
@@ -5960,10 +6100,17 @@
     {
      "address": "埼玉県さいたま市浦和区高砂2-1-19 ホテルグローバルビュー浦和1F",
      "label": "U.B.P BREWERY",
-     "lat": 35.857182,
-     "lng": 139.654266,
+     "lat": 35.8571798,
+     "lng": 139.6542631,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8571798,
+      "lng": 139.6542631,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県さいたま市浦和区高砂2丁目1番19号"
+     }
     }
    ],
    "sources": [
@@ -6396,22 +6543,24 @@
     "nearest_station": {
      "name": "浦和",
      "line": "JR京浜東北線・根岸線 / JR宇都宮線 / JR東北本線 / JR高崎線 / 上野東京ライン / 湘南新宿ライン",
-     "distance_m": 331,
+     "distance_m": 332,
      "walk_min": 5
     },
     "food_license": {
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.857182,
-     "lng": 139.654266,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "免許: 新規。株式会社URAWA・BEER・PROJECT／U.B.P Brewery。既存住所のホテル名はグローバルビュー浦和（一覧は旧称ワシントンホテル）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8571798,
+     "lng": 139.6542631,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市浦和区高砂2丁目1番19号"
+    }
    }
   },
   {
@@ -6468,10 +6617,17 @@
     {
      "address": "埼玉県さいたま市浦和区上木崎2-2-15 AOビル1F・2F",
      "label": "GECKO BEER与野醸造所／GECKO TAPROOM",
-     "lat": 35.885742,
-     "lng": 139.640625,
+     "lat": 35.8857432,
+     "lng": 139.6406264,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8857432,
+      "lng": 139.6406264,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県さいたま市浦和区上木崎2丁目2番15号"
+     }
     }
    ],
    "sources": [
@@ -6868,16 +7024,18 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.885742,
-     "lng": 139.640625,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "OSM突合: 拠点名「GECKO TAPROOM」と名称完全一致",
      "免許: 新規。株式会社ムーンショット／GECKO BEER与野醸造所。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8857432,
+     "lng": 139.6406264,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市浦和区上木崎2丁目2番15号"
+    }
    }
   },
   {
@@ -6922,10 +7080,17 @@
     {
      "address": "埼玉県さいたま市桜区田島6-1-20",
      "label": "「団地キッチン」田島",
-     "lat": 35.841713,
-     "lng": 139.629089,
+     "lat": 35.8417118,
+     "lng": 139.629086,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8417118,
+      "lng": 139.629086,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県さいたま市桜区田島6丁目1番20号"
+     }
     }
    ],
    "sources": [
@@ -7321,15 +7486,17 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.841713,
-     "lng": 139.629089,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "免許: 新規。日本総合住生活株式会社／団地キッチン田島。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8417118,
+     "lng": 139.629086,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市桜区田島6丁目1番20号"
+    }
    }
   },
   {
@@ -7358,7 +7525,14 @@
      "lat": 35.869968,
      "lng": 139.629532,
      "role": "taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.869968,
+      "lng": 139.629532,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県さいたま市中央区鈴谷2-622-25"
+     }
     }
    ],
    "sources": [
@@ -7471,15 +7645,17 @@
      "walk_min": 4
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.869968,
-     "lng": 139.629532,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所には別店舗の菓子製造業のみで、当該ブルワリーの許可は確認できなかった（醸造準備中とされる）。未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.869968,
+     "lng": 139.629532,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県さいたま市中央区鈴谷2-622-25"
+    }
    }
   },
   {
@@ -7533,7 +7709,14 @@
      "lat": 35.837849,
      "lng": 139.55246,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.837849,
+      "lng": 139.55246,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県富士見市東みずほ台1-2-8 セルテスみずほ103"
+     }
     }
    ],
    "sources": [
@@ -7890,17 +8073,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.837849,
-     "lng": 139.55246,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2022-06-21）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 移転。株式会社Y.craft。初出は2018-01-11発泡酒新規（志木市上宗岡四丁目6番27号）。移転時にビールも掲載。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.837849,
+     "lng": 139.55246,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県富士見市東みずほ台1-2-8 セルテスみずほ103"
+    }
    }
   },
   {
@@ -7945,10 +8130,17 @@
     {
      "address": "埼玉県富士見市鶴馬2605-10",
      "label": "富士見麦酒醸造所／鶴瀬クラフトダイニング",
-     "lat": 35.845211,
-     "lng": 139.537827,
+     "lat": 35.8452825,
+     "lng": 139.5382417,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8452825,
+      "lng": 139.5382417,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "鶴瀬クラフトダイニング, 鶴瀬駅西通線, 名志久保, 志木市, 富士見市, 埼玉県, 354-0024, 日本"
+     }
     }
    ],
    "sources": [
@@ -8288,8 +8480,8 @@
     "nearest_station": {
      "name": "鶴瀬",
      "line": "東武東上線",
-     "distance_m": 155,
-     "walk_min": 3
+     "distance_m": 118,
+     "walk_min": 2
     },
     "food_license": {
      "date": "2026-12-01",
@@ -8297,18 +8489,20 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.845211,
-     "lng": 139.537827,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "許可データの住所は富士見市鶴瀬西1-68-1で、対象データの住所（鶴馬2605-10）と異なる。移転・新許可の可能性がある。",
      "OSM突合: 拠点名「鶴瀬クラフトダイニング」と名称完全一致、microbrewery=yes",
      "免許: 新規。株式会社リキッド／富士見麦酒醸造所。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8452825,
+     "lng": 139.5382417,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "鶴瀬クラフトダイニング, 鶴瀬駅西通線, 名志久保, 志木市, 富士見市, 埼玉県, 354-0024, 日本"
+    }
    }
   },
   {
@@ -8359,10 +8553,17 @@
     {
      "address": "埼玉県新座市大和田3-4-50",
      "label": "新座クラフト工場（株式会社システムアドバンス内）",
-     "lat": 35.811306,
-     "lng": 139.548096,
+     "lat": 35.8113072,
+     "lng": 139.5480969,
      "role": "factory",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.8113072,
+      "lng": 139.5480969,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県新座市大和田3丁目4番50号"
+     }
     }
    ],
    "sources": [
@@ -8701,16 +8902,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.811306,
-     "lng": 139.548096,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社システムアドバンス／新座クラフト。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8113072,
+     "lng": 139.5480969,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県新座市大和田3丁目4番50号"
+    }
    }
   },
   {
@@ -8755,18 +8958,32 @@
     {
      "address": "埼玉県東松山市大谷1352",
      "label": "COEDOクラフトビール醸造所（東松山・主力醸造所）",
-     "lat": 36.063519,
-     "lng": 139.396088,
+     "lat": 36.0642875,
+     "lng": 139.397043,
      "role": "brewery",
-     "taproom": null
+     "taproom": null,
+     "coordinate": {
+      "lat": 36.0642875,
+      "lng": 139.397043,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "COEDOクラフトビール醸造所, 大谷材木町線, 畑中, 大谷, 東松山市, 埼玉県, 355-0004, 日本"
+     }
     },
     {
      "address": "埼玉県川越市脇田本町8番地1 U_PLACE 1F",
      "label": "COEDO BREWERY THE RESTAURANT（川越）",
-     "lat": 35.905926,
-     "lng": 139.48114,
+     "lat": 35.9058071,
+     "lng": 139.4813036,
      "role": "restaurant",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.9058071,
+      "lng": 139.4813036,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "U_PLACE, 脇田本町, 志木市, 川越市, 埼玉県, 350-1123, 日本"
+     }
     }
    ],
    "sources": [
@@ -9312,19 +9529,14 @@
     "nearest_station": {
      "name": "森林公園",
      "line": "東武東上線",
-     "distance_m": 2785,
-     "walk_min": 45
+     "distance_m": 2906,
+     "walk_min": 47
     },
     "food_license": {
      "date": "2023-09-01",
      "type": "酒類製造業",
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
-    },
-    "gsi": {
-     "lat": 36.063519,
-     "lng": 139.396088,
-     "diff_m": 0.0
     },
     "tourism": {
      "dataset": "観光スポット情報（埼玉県オープンデータポータル dataset 100）",
@@ -9338,7 +9550,14 @@
      "東松山市大谷1352の醸造所の酒類製造業。川越市脇田本町8-1のレストランは飲食店営業2026-08-24、酒類製造業2026-09-03（川越市月別PDF）。",
      "免許: 移転（株式会社協同商事／COEDOクラフトビール醸造所）。川越（脇田本町8番地2 U_PLACE）も2020-07-01移転でビール・発泡酒。原免許（既存データでは1996年発泡酒・1997年ビール）は公表一覧の開始（2014年）より前で未確認。既存sitesの東松山住所「大谷1352」は一覧の1589番地1と異なる。川越も既存「8番地1」に対し一覧は「8番地2」。",
      "Wikidata: コエドブルワリー。P571=1996は既存founded_yearと一致。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.0642875,
+     "lng": 139.397043,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "COEDOクラフトビール醸造所, 大谷材木町線, 畑中, 大谷, 東松山市, 埼玉県, 355-0004, 日本"
+    }
    }
   },
   {
@@ -9386,7 +9605,14 @@
      "lat": 35.803562,
      "lng": 139.48111,
      "role": "factory",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.803562,
+      "lng": 139.48111,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県所沢市北原町866-17"
+     }
     }
    ],
    "sources": [
@@ -9733,11 +9959,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.803562,
-     "lng": 139.48111,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "ちょこたび埼玉（Webページ掲載、データセットではない）",
      "publisher": "一般社団法人埼玉県物産観光協会",
@@ -9748,7 +9969,14 @@
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。所沢ビール株式会社。既存storyの「2013年6月にビール製造免許取得」とは品目・年が食い違う（2019年の新規取得の経緯は一覧からは不明。原免許は2014年より前で一覧対象外）。",
      "Wikidata: 名称・埼玉県・業種一致。P571=2011は既存founded_year 2012／brewing_since 2013より前（委託醸造開始年とみられる）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.803562,
+     "lng": 139.48111,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県所沢市北原町866-17"
+    }
    }
   },
   {
@@ -9794,9 +10022,16 @@
      "address": "埼玉県所沢市日吉町12-1 西武所沢S.C.1階",
      "label": "野老麦酒醸造所（直営タップルーム・西武所沢S.C.）",
      "lat": 35.78648,
-     "lng": 139.472,
+     "lng": 139.472005,
      "role": "taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.78648,
+      "lng": 139.472005,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県所沢市日吉町12番"
+     }
     }
    ],
    "sources": [
@@ -10034,15 +10269,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.78648,
-     "lng": 139.472,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.78648,
+     "lng": 139.472005,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県所沢市日吉町12番"
+    }
    }
   },
   {
@@ -10090,7 +10327,14 @@
      "lat": 35.874996,
      "lng": 139.432724,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.874996,
+      "lng": 139.432724,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県狭山市新狭山2-8-8 瀬戸ビル1F"
+     }
     }
    ],
    "sources": [
@@ -10463,17 +10707,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.874996,
-     "lng": 139.432724,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2023-09-05）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。合同会社hazy labo。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.874996,
+     "lng": 139.432724,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県狭山市新狭山2-8-8 瀬戸ビル1F"
+    }
    }
   },
   {
@@ -10519,9 +10765,16 @@
      "address": "埼玉県狭山市広瀬東1-12-1",
      "label": "koko brew TOKYO 狭山工場",
      "lat": 35.862743,
-     "lng": 139.400131,
+     "lng": 139.400124,
      "role": "factory",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.862743,
+      "lng": 139.400124,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県狭山市広瀬東1丁目12番"
+     }
     }
    ],
    "sources": [
@@ -10859,17 +11112,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.862743,
-     "lng": 139.400131,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所の運営会社「SHIBATAYA Brewery & Distillery」名義。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社SHIBATAYA Brewery＆Distillery／koko brew TOKYO（ビール・発泡酒・リキュール）。同住所では先行して株式会社SAKE-YA JAPAN／SBDが2024-06-28にビール・発泡酒を移転取得。既存unknownsの疑問はこの2026-10-01新規で裏付けられる。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.862743,
+     "lng": 139.400124,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県狭山市広瀬東1丁目12番"
+    }
    }
   },
   {
@@ -10914,10 +11169,17 @@
     {
      "address": "埼玉県飯能市大河原32-1",
      "label": "CARVAAN BREWERY & RESTAURANT 飯能本店",
-     "lat": 35.853916,
-     "lng": 139.309784,
+     "lat": 35.8536601,
+     "lng": 139.3102679,
      "role": "restaurant",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.8536601,
+      "lng": 139.3102679,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "CARVAAN BREWERY AND RESTAURANT, 割岩橋, 大字久下, 飯能市, 埼玉県, 357-0037, 日本"
+     }
     }
    ],
    "sources": [
@@ -11333,8 +11595,8 @@
     "nearest_station": {
      "name": "飯能",
      "line": "西武有楽町・池袋線 / 西武池袋線",
-     "distance_m": 896,
-     "walk_min": 15
+     "distance_m": 846,
+     "walk_min": 14
     },
     "food_license": {
      "date": "2023-08-01",
@@ -11342,17 +11604,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.853916,
-     "lng": 139.309784,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2023-08-01）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社FAR EAST／CARVAAN BREWERY。品目別一覧（平成29年分・発泡酒）で確認。全品目Excel（h29.xlsx）には同日付で試験免許リキュール（藤沢市）行のみがあり発泡酒行が欠けているため、品目別一覧を正とした。2023-02-09にスピリッツ・リキュール新規も取得。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8536601,
+     "lng": 139.3102679,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "CARVAAN BREWERY AND RESTAURANT, 割岩橋, 大字久下, 飯能市, 埼玉県, 357-0037, 日本"
+    }
    }
   },
   {
@@ -11400,7 +11664,14 @@
      "lat": 35.952881,
      "lng": 139.291946,
      "role": "brewery",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.952881,
+      "lng": 139.291946,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県入間郡越生町大字上野2906-1"
+     }
     }
    ],
    "sources": [
@@ -11683,11 +11954,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.952881,
-     "lng": 139.291946,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: その他の食料・飲料販売業（日付なし）。",
@@ -11695,7 +11961,14 @@
      "越生ブリュワリー（越生町上野2906-1）の酒類製造業。毛呂山町の麻原酒造本社分は採用していない。",
      "免許: 酒蔵マップ（令和3年6月現在）に麻原酒造（株）越生ブリュワリーとして掲載（代表銘柄ジャンルはリキュール）。2014〜2026年の新規取得者一覧に同社の記録なし。ビール醸造開始2011年とされ原免許は一覧開始前とみられるが、品目・年月は未確認。",
      "Wikidata: 越生ブリュワリー。P571なし。母体・麻原酒造は別項目Q47653367（P571・公式サイトなし）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.952881,
+     "lng": 139.291946,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県入間郡越生町大字上野2906-1"
+    }
    }
   },
   {
@@ -11722,9 +11995,16 @@
      "address": "埼玉県行田市行田13-22",
      "label": "石蔵ブルワリー源右衛門",
      "lat": 36.140419,
-     "lng": 139.460144,
+     "lng": 139.460139,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.140419,
+      "lng": 139.460139,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県行田市行田13番"
+     }
     }
    ],
    "sources": [
@@ -11942,17 +12222,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.140419,
-     "lng": 139.460144,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2026-07-23）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。本多淳／石蔵ブルワリー源右衛門。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.140419,
+     "lng": 139.460139,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県行田市行田13番"
+    }
    }
   },
   {
@@ -12012,7 +12294,14 @@
      "lat": 35.946812,
      "lng": 139.316757,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.946812,
+      "lng": 139.316757,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県入間郡毛呂山町岩井東2-6-2"
+     }
     }
    ],
    "sources": [
@@ -12241,18 +12530,20 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.946812,
-     "lng": 139.316757,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2026-05-12）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "酒類製造業は毛呂山町岩井東2-6-2、飲食店営業は同2-6-1と住所末尾が異なる。",
      "免許: 新規。ウィンターランドブルワリー合同会社。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.946812,
+     "lng": 139.316757,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県入間郡毛呂山町岩井東2-6-2"
+    }
    }
   },
   {
@@ -12312,7 +12603,14 @@
      "lat": 35.99752,
      "lng": 139.281067,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.99752,
+      "lng": 139.281067,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県比企郡ときがわ町馬場435-1"
+     }
     }
    ],
    "sources": [
@@ -12889,17 +13187,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.99752,
-     "lng": 139.281067,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所の「Teenage Taproom Bekkan」名義。酒類製造業は2023-01-11。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社キルク／Teenage Brewing。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.99752,
+     "lng": 139.281067,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県比企郡ときがわ町馬場435-1"
+    }
    }
   },
   {
@@ -12953,7 +13253,14 @@
      "lat": 36.183075,
      "lng": 139.282242,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.183075,
+      "lng": 139.282242,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県深谷市上野台2395-1"
+     }
     }
    ],
    "sources": [
@@ -13306,11 +13613,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.183075,
-     "lng": 139.282242,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "すぽったま！（埼玉県公式観光サイト、Webページ掲載）",
      "publisher": "埼玉県",
@@ -13321,7 +13623,14 @@
      "同一施設の他業種: その他の食料・飲料販売業（日付なし）、酒類製造業（2023-07-20）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。セイフル株式会社／3 on 3 Fukaya。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.183075,
+     "lng": 139.282242,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県深谷市上野台2395-1"
+    }
    }
   },
   {
@@ -13369,7 +13678,14 @@
      "lat": 36.055531,
      "lng": 139.259842,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.055531,
+      "lng": 139.259842,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県比企郡小川町大塚88-6"
+     }
     }
    ],
    "sources": [
@@ -13816,11 +14132,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.055531,
-     "lng": 139.259842,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "ちょこたび埼玉（Webページ掲載、データセットではない）",
      "publisher": "一般社団法人埼玉県物産観光協会",
@@ -13833,7 +14144,14 @@
      "OSM突合: 名称タグなし。craft=breweryで対象座標から約132mのため麦雑穀工房と推定（同座標のChugはバーであり醸造タグと合わない）",
      "免許: 移転。合同会社麦雑穀工房。原免許（2003/2004年開業）は一覧開始（2014年）より前で未確認。",
      "Wikidata: 麦雑穀工房マイクロブルワリー。P571=2004はメディア報道の創業年と一致し、公式「2003年開業」とは1年ずれる。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.055531,
+     "lng": 139.259842,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県比企郡小川町大塚88-6"
+    }
    }
   },
   {
@@ -13878,10 +14196,17 @@
     {
      "address": "埼玉県本庄市銀座1-9-23",
      "label": "本庄銀座ブルワリー",
-     "lat": 36.239044,
-     "lng": 139.185104,
+     "lat": 36.2393027,
+     "lng": 139.1851477,
      "role": "brewery_taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.2393027,
+      "lng": 139.1851477,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県本庄市銀座1丁目9番"
+     }
     }
    ],
    "sources": [
@@ -14280,8 +14605,8 @@
     "nearest_station": {
      "name": "本庄",
      "line": "JR高崎線 / 湘南新宿ライン",
-     "distance_m": 457,
-     "walk_min": 7
+     "distance_m": 475,
+     "walk_min": 8
     },
     "food_license": {
      "date": "2021-12-10",
@@ -14289,17 +14614,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.239044,
-     "lng": 139.185104,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 酒類製造業（2021-12-10）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。中田翔／本庄銀座ブルワリー。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.2393027,
+     "lng": 139.1851477,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県本庄市銀座1丁目9番"
+    }
    }
   },
   {
@@ -14344,10 +14671,17 @@
     {
      "address": "埼玉県本庄市小島1-13-31",
      "label": "HopGear Brewing醸造所",
-     "lat": 36.246681,
-     "lng": 139.173264,
+     "lat": 36.246682,
+     "lng": 139.173256,
      "role": "brewery",
-     "taproom": null
+     "taproom": null,
+     "coordinate": {
+      "lat": 36.246682,
+      "lng": 139.173256,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "埼玉県本庄市小島1丁目13番"
+     }
     }
    ],
    "sources": [
@@ -14680,7 +15014,7 @@
     "nearest_station": {
      "name": "本庄",
      "line": "JR高崎線 / 湘南新宿ライン",
-     "distance_m": 1813,
+     "distance_m": 1814,
      "walk_min": 29
     },
     "food_license": {
@@ -14689,17 +15023,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.246681,
-     "lng": 139.173264,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所の運営法人名義（屋号は記録しない）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。有限会社堀口アールエム／HopGear Brewing。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.246682,
+     "lng": 139.173256,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県本庄市小島1丁目13番"
+    }
    }
   },
   {
@@ -14753,7 +15089,14 @@
      "lat": 36.120483,
      "lng": 139.203552,
      "role": "factory",
-     "taproom": null
+     "taproom": null,
+     "coordinate": {
+      "lat": 36.120483,
+      "lng": 139.203552,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県大里郡寄居町桜沢414"
+     }
     }
    ],
    "sources": [
@@ -15145,16 +15488,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.120483,
-     "lng": 139.203552,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。ライナ株式会社／ベクターブルーイング寄居工場。発泡酒の行はなし。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.120483,
+     "lng": 139.203552,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県大里郡寄居町桜沢414"
+    }
    }
   },
   {
@@ -15202,7 +15547,14 @@
      "lat": 35.992695,
      "lng": 139.061356,
      "role": "brewery",
-     "taproom": null
+     "taproom": null,
+     "coordinate": {
+      "lat": 35.992695,
+      "lng": 139.061356,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県秩父市別所字久保ノ入1432"
+     }
     }
    ],
    "sources": [
@@ -15511,11 +15863,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.992695,
-     "lng": 139.061356,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "観光スポット情報（埼玉県オープンデータポータル dataset 100）",
      "publisher": "埼玉県",
@@ -15527,7 +15874,14 @@
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "免許: 新規。株式会社矢尾本店／秩父錦酒づくりの森。製造場名にFest365の表記なし。",
      "Wikidata: 母体・株式会社矢尾本店の項目。Fest365自体の項目ではない。P571・P856なし。法人番号（P3225）は免許一覧の矢尾本店と一致。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.992695,
+     "lng": 139.061356,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県秩父市別所字久保ノ入1432"
+    }
    }
   },
   {
@@ -15575,15 +15929,29 @@
      "lat": 36.037281,
      "lng": 139.025421,
      "role": "brewery",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 36.037281,
+      "lng": 139.025421,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県秩父市下吉田3786-1"
+     }
     },
     {
      "address": "埼玉県秩父市番場町17-14 秩父表参道Lab.1階",
      "label": "まほろバル（秩父麦酒オフィシャルタップルーム・別運営）",
-     "lat": 35.994862,
-     "lng": 139.083893,
+     "lat": 35.9948621,
+     "lng": 139.0838928,
      "role": "taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.9948621,
+      "lng": 139.0838928,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県秩父市番場町17番14号"
+     }
     },
     {
      "label": "CRAFT BEER STAND ゆい（秩父麦酒直営常設店）",
@@ -16212,18 +16580,20 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.037281,
-     "lng": 139.025421,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 飲食店営業（2023-05-30）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "醸造所（下吉田）の酒類製造業。タップルーム「まほろバル」（番場町）は飲食店営業2023-05-30。",
      "免許: 新規。合同会社BEAR MEET BEER／秩父麦酒醸造所。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.037281,
+     "lng": 139.025421,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県秩父市下吉田3786-1"
+    }
    }
   },
   {
@@ -16332,7 +16702,14 @@
      "lat": 35.922462,
      "lng": 139.485153,
      "role": "taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.922462,
+      "lng": 139.485153,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県川越市大手町2-3 1F"
+     }
     }
    ],
    "sources": [
@@ -16409,7 +16786,6 @@
     "法人化の時期と株式会社おとなりの設立年月は確認できず（2024年7月の酒類販売管理研修受講時点では販売場が川越市久保町5-7にあった）",
     "ファーストロット（ローズマリー ピルスナー／エール）の委託先とABVは確認できず",
     "生姜HAZY IPA、山葡萄STOUT、ハチミツラガーのABVと委託先は、地域メディア・専門メディアでは確認できず",
-    "座標は国土地理院住所検索APIで「埼玉県川越市大手町2番」までしか特定できなかったため、番地レベルの概略座標である",
     "VILLAGEでの間借り営業は隔週土曜とされるが、具体的な営業日は月ごとのスケジュールで変わるため要確認"
    ],
    "why_founded": "川越でビールを囲む集まりから、委託醸造で自分たちの銘柄を持つ企画が生まれた。ビールをきっかけに、近隣の人同士が顔を合わせる場をつくることが目指すところである。",
@@ -16470,7 +16846,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "本川越",
+     "line": "西武新宿線",
+     "distance_m": 995,
+     "walk_min": 16
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.922462,
+     "lng": 139.485153,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市大手町2-3 1F"
+    }
+   }
   },
   {
    "area": "県南部",
@@ -16558,10 +16954,17 @@
     {
      "address": "埼玉県川口市本町4-5-26 キャメリアタワー101（1階）",
      "label": "白鳥屋酒店（企画・販売拠点）",
-     "lat": 35.800896,
-     "lng": 139.720978,
+     "lat": 35.8008974,
+     "lng": 139.7209708,
      "role": "taproom",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.8008974,
+      "lng": 139.7209708,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県川口市本町4丁目5番26号"
+     }
     }
    ],
    "sources": [
@@ -16618,8 +17021,7 @@
     "founded_year=2010は銘柄の発売年であり、白鳥屋酒店自体の創業年ではない（店舗の創業年は確認できず）。brewing_sinceは自社醸造ではないためnullとした",
     "sites.roleは現行スキーマのenumに小売・酒店の値がないため暫定でtaproomとしたが、実際は酒店の販売拠点でありタップルームではない（taproom=false）。収録時にスキーマ拡張か別枠（関連店）扱いの判断が必要",
     "収録判断の材料：単一銘柄・単一店舗販売の酒販店オリジナル（PB的委託銘柄）であり、独立した醸造ブランドとしての活動（複数銘柄、タップルーム、イベント出店等）は確認できていない。一方で2010年から15年以上販売が続き、川口市観光物産協会推奨みやげ品として地域特産品の位置づけを持ち、発売当時は全国紙・地方紙にも取り上げられたとされる。委託ブランドを網羅する方針なら収録対象、酒販店PBを除く方針なら関連店・別枠が妥当",
-    "発売当時の新聞記事（毎日2010-05-19、埼玉2010-05-20、朝日2010-05-21）の本文は未確認で、店舗側の記録に基づく",
-    "座標は国土地理院住所検索APIで「埼玉県川口市本町四丁目5番26号」として取得した値（139.720978, 35.800896）"
+    "発売当時の新聞記事（毎日2010-05-19、埼玉2010-05-20、朝日2010-05-21）の本文は未確認で、店舗側の記録に基づく"
    ],
    "why_founded": "川口市の伝統野菜「ぼうふう」を知ってもらうため。店舗ブログは「川口の伝統野菜は、ご存じのない方が多いので少しでも知っていただければと思い」とし、川口商工会議所の店舗ページでは「少しでも川口の地域のアピールに貢献出来れば幸いです」と述べている。",
    "beers": [
@@ -16635,7 +17037,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "川口",
+     "line": "JR京浜東北線・根岸線",
+     "distance_m": 331,
+     "walk_min": 5
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.8008974,
+     "lng": 139.7209708,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市本町4丁目5番26号"
+    }
+   }
   },
   {
    "id": "toda-jibakushu",
@@ -16653,9 +17075,16 @@
      "label": "金子米酒店（販売店。企画者の一人・金子秀一氏の店）",
      "role": "taproom",
      "address": "埼玉県戸田市上戸田2-34-12",
-     "lat": 35.815147,
-     "lng": 139.67749,
-     "taproom": false
+     "lat": 35.8151461,
+     "lng": 139.6774866,
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.8151461,
+      "lng": 139.6774866,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "埼玉県戸田市上戸田2丁目34番12号"
+     }
     }
    ],
    "representative_beers": [
@@ -16770,7 +17199,6 @@
     "founded_year=2007は銘柄の販売開始年であり、エコ・とだ・ネットワーク自体の設立年ではない（設立年は確認できず）。brewing_sinceは自社醸造ではないためnullとした",
     "sites.roleは現行スキーマのenumに小売・酒店の値がないため暫定でtaproomとしたが、実際は酒店の販売拠点でありタップルームではない（taproom=false）。収録時にスキーマ拡張か別枠（関連店）扱いの判断が必要",
     "収録判断の材料：単一銘柄の委託ビールで、自社醸造所・タップルームはなく、複数銘柄展開やイベント出店等の独立ブランドとしての活動は確認できていない。一方で2007年から約19年販売が続き、市民グループ企画・仕込み参加という独自の成り立ち、戸田市優良推奨品・戸田ブランドとしての位置づけ、2026年にも地域メディアで戸田の定番として紹介される継続性がある。委託ブランドを網羅する方針なら収録対象、醸造主体のあるブランドに限る方針なら関連店・別枠が妥当。なお「Pale Ale R17」「TODA BEEる」「トダイルミビール」は別企画の戸田限定銘柄であり、本ブランドの銘柄ではない",
-    "座標は国土地理院住所検索APIで「埼玉県戸田市上戸田二丁目34番12号」として取得した値（139.67749, 35.815147）",
     "販売店は金子米酒店以外（戸田市酒類商組合加盟店での販売と記録）について、2025〜2026年時点の取扱店一覧は確認できず"
    ],
    "beers": [
@@ -16786,7 +17214,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "戸田",
+     "line": "JR埼京線",
+     "distance_m": 766,
+     "walk_min": 12
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.8151461,
+     "lng": 139.6774866,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県戸田市上戸田2丁目34番12号"
+    }
+   }
   },
   {
    "area": "県北部",
@@ -16863,7 +17311,14 @@
      "lat": 36.161507,
      "lng": 139.390228,
      "role": "shop",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 36.161507,
+      "lng": 139.390228,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県熊谷市肥塚4丁目7番地"
+     }
     }
    ],
    "sources": [
@@ -16934,8 +17389,7 @@
     "公式の英字表記は確認できず（name_enは音写）",
     "ふるさと納税返礼品ページ（JRE MALL、返礼品コードC564-90449）は本文抽出ができず、現行の製造者・ABV・在庫表示は未確認。販売継続は公式オンラインストア（2026-12-16確認）で裏付けた",
     "「熊谷美人」は古代米・黒米を使ったお酒とだけ説明され、酒類区分（ビール／発泡酒／清酒等）と製造者は確認できず。ビール銘柄として数えていない",
-    "sites.roleの「shop」は現行breweries.schema.jsonのenum（brewery／brewery_taproom／taproom／restaurant／factory）外。収録時にスキーマへshop等を追加するか、roleを省略する必要がある（酒店をtaproomと誤記しないため）",
-    "座標は国土地理院住所検索APIで「埼玉県熊谷市肥塚4丁目7番地」から取得（36.161507, 139.390228）"
+    "sites.roleの「shop」は現行breweries.schema.jsonのenum（brewery／brewery_taproom／taproom／restaurant／factory）外。収録時にスキーマへshop等を追加するか、roleを省略する必要がある（酒店をtaproomと誤記しないため）"
    ],
    "why_founded": "発売の経緯・企画理由を記した一次情報や地域メディア記事は確認できず。公式商品説明では「武州熊谷の歴史と人情が香る、癒しのビール」として、荒川の流れ、源平合戦の武将・熊谷直実、江戸時代に中山道の宿場として栄えた熊谷の歴史を打ち出している。2024年のSDGs宣言では、地ビールなどオリジナル商品の開発を通じた地域との共生が掲げられている。",
    "beers": [
@@ -16951,7 +17405,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "上熊谷",
+     "line": null,
+     "distance_m": 2246,
+     "walk_min": 36
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 36.161507,
+     "lng": 139.390228,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県熊谷市肥塚4丁目7番地"
+    }
+   }
   },
   {
    "area": "県東部",
@@ -17021,7 +17495,14 @@
      "lat": 35.88372,
      "lng": 139.81955,
      "role": "taproom",
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.88372,
+      "lng": 139.81955,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県越谷市レイクタウン2-201（大相模調節池／Sakura Lake河畔、LAKESIDE PARK内）"
+     }
     },
     {
      "address": "埼玉県越谷市東越谷4丁目28-22",
@@ -17029,7 +17510,14 @@
      "lat": 35.900883,
      "lng": 139.796997,
      "role": "office",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.900883,
+      "lng": 139.796997,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県越谷市東越谷4丁目28-22"
+     }
     }
    ],
    "sources": [
@@ -17067,7 +17555,6 @@
    ],
    "unknowns": [
     "2026年開業拠点の名義「越谷麦酒株式会社」とレイクアンドピース株式会社の法人関係は公表資料で確認できていない",
-    "座標は国土地理院住所検索APIで「埼玉県越谷市レイクタウン二丁目」および「東越谷四丁目28番」までしか特定できなかったため、街区レベルの概略座標である",
     "LAKE BREW by 越谷麦酒の正確な営業時間・定休日、樽生の常時提供銘柄数は確認できていない",
     "缶の現在の販売店舗・在庫状況は確認できていない（谷塚屋の通販掲載は確認できたが、現在の在庫は未確認）"
    ],
@@ -17085,7 +17572,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "越谷レイクタウン",
+     "line": "JR武蔵野線",
+     "distance_m": 863,
+     "walk_min": 14
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.88372,
+     "lng": 139.81955,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県越谷市レイクタウン2-201（大相模調節池／Sakura Lake河畔、LAKESIDE PARK内）"
+    }
+   }
   },
   {
    "area": "県東部",
@@ -17155,15 +17662,29 @@
      "lat": 35.953339,
      "lng": 139.800247,
      "role": "office",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.953339,
+      "lng": 139.800247,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県春日部市赤沼1396-1"
+     }
     },
     {
      "address": "埼玉県春日部市下大増新田66-1",
      "label": "かすかべ湯元温泉（販売拠点）",
-     "lat": 35.956543,
-     "lng": 139.742371,
+     "lat": 35.9556726,
+     "lng": 139.7434055,
      "role": "retail",
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.9556726,
+      "lng": 139.7434055,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "かすかべ湯元温泉, 動線1, 下大増新田, 春日部市, 埼玉県, 344-0036, 日本"
+     }
     }
    ],
    "sources": [
@@ -17208,7 +17729,6 @@
    "unknowns": [
     "マルコビールのABVは産経ニュース・公式サイトで確認できていない",
     "2026年の新しいマルコビール（醸造元・さかい河岸ブルワリー）の発売日、銘柄名、スタイル、ABV、川口ブルワリー醸造分との関係（併売か切り替えか）は公式サイトの案内だけでは確認できていない",
-    "座標は国土地理院住所検索APIで「埼玉県春日部市赤沼1396番地」および「下大増新田66番地」までしか特定できなかったため、番地レベルの概略座標である",
     "明治期の創業年は産経ニュースでは明治21年（1888年）とされるが、公式サイトの歩みでは明治中期とされ、正確な創業年・廃業年は史料で確定できていない",
     "かすかべ湯元温泉・高崎屋での現在の在庫状況は確認できていない"
    ],
@@ -17226,7 +17746,27 @@
      "sources": []
     }
    ],
-   "open_data": null
+   "open_data": {
+    "osm": null,
+    "wikidata": null,
+    "license": null,
+    "nearest_station": {
+     "name": "武里",
+     "line": "東武スカイツリーライン",
+     "distance_m": 2710,
+     "walk_min": 44
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.953339,
+     "lng": 139.800247,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県春日部市赤沼1396-1"
+    }
+   }
   },
   {
    "id": "koedo-minamifuruya-nouen",
@@ -17246,7 +17786,14 @@
      "address": "埼玉県川越市久下戸336",
      "lat": 35.901592,
      "lng": 139.532227,
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.901592,
+      "lng": 139.532227,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "埼玉県川越市久下戸336"
+     }
     }
    ],
    "representative_beers": [
@@ -17311,8 +17858,7 @@
     "製造委託先（WILLIAMS BREWERY共同開発説の裏付け未取得）",
     "黒米ビールの正式銘柄名・スタイル・ABV・価格",
     "販売開始年",
-    "2026年時点の黒米ビール販売継続（2026年10月出店は確認、ビール提供明記なし）",
-    "座標は国土地理院住所検索APIによる番地レベルの概略座標。"
+    "2026年時点の黒米ビール販売継続（2026年10月出店は確認、ビール提供明記なし）"
    ],
    "beers": [
     {
@@ -17331,15 +17877,21 @@
     "osm": null,
     "wikidata": null,
     "license": null,
-    "food_license": null,
-    "gsi": null,
-    "tourism": null,
-    "notes": [],
     "nearest_station": {
      "name": "南古谷",
      "line": "JR川越線",
      "distance_m": 1168,
      "walk_min": 19
+    },
+    "food_license": null,
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
+     "lat": 35.901592,
+     "lng": 139.532227,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市久下戸336"
     }
    }
   },
@@ -17492,7 +18044,6 @@
      "walk_min": 102
     },
     "food_license": null,
-    "gsi": null,
     "tourism": null,
     "notes": []
    }
@@ -17510,9 +18061,16 @@
      "label": "OUR BREWING",
      "role": "brewery",
      "address": "福井県福井市中央1-3-5 FUKUMACHI BLOCK 1F MINIE",
-     "lat": 36.061932,
-     "lng": 136.221664,
-     "taproom": true
+     "lat": 36.0619255,
+     "lng": 136.2211602,
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.0619255,
+      "lng": 136.2211602,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "Food Lab Minie Base, 駅前電車通り, 中央一丁目, 中央, 福井市, 福井県, 910-8799, 日本"
+     }
     }
    ],
    "representative_beers": [
@@ -17685,19 +18243,21 @@
     "wikidata": null,
     "license": null,
     "nearest_station": {
-     "name": "福井",
-     "line": "えちぜん鉄道",
-     "distance_m": 0,
-     "walk_min": 0
+     "name": "福井駅",
+     "line": null,
+     "distance_m": 96,
+     "walk_min": 2
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.061932,
-     "lng": 136.221664,
-     "diff_m": 209.8
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 36.0619255,
+     "lng": 136.2211602,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "Food Lab Minie Base, 駅前電車通り, 中央一丁目, 中央, 福井市, 福井県, 910-8799, 日本"
+    }
    }
   },
   {
@@ -17889,7 +18449,6 @@
      "walk_min": 12
     },
     "food_license": null,
-    "gsi": null,
     "tourism": null,
     "notes": []
    }
@@ -18075,7 +18634,6 @@
      "walk_min": 13
     },
     "food_license": null,
-    "gsi": null,
     "tourism": null,
     "notes": [
      "Wikidata: 金色三麥（繁体字）＝SUNMAI。P571・P856なし。"
@@ -18097,7 +18655,14 @@
      "address": "山梨県北杜市高根町蔵原937-1",
      "lat": 35.813141,
      "lng": 138.417999,
-     "taproom": false
+     "taproom": false,
+     "coordinate": {
+      "lat": 35.813141,
+      "lng": 138.417999,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "山梨県北杜市高根町蔵原937-1"
+     }
     }
    ],
    "representative_beers": [
@@ -18272,13 +18837,15 @@
      "walk_min": 57
     },
     "food_license": null,
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.813141,
      "lng": 138.417999,
-     "diff_m": 474.5
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "山梨県北杜市高根町蔵原937-1"
+    }
    }
   },
   {
@@ -18294,9 +18861,16 @@
      "label": "SETOUCHI BEER",
      "role": "brewery",
      "address": "香川県高松市松島町3-5-1",
-     "lat": 34.3388069,
-     "lng": 134.0689509,
-     "taproom": true
+     "lat": 34.3388824,
+     "lng": 134.0688786,
+     "taproom": true,
+     "coordinate": {
+      "lat": 34.3388824,
+      "lng": 134.0688786,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "香川県高松市松島町3丁目5番1号"
+     }
     }
    ],
    "representative_beers": [
@@ -18429,13 +19003,15 @@
      "walk_min": 7
     },
     "food_license": null,
-    "gsi": {
-     "lat": 34.338882,
-     "lng": 134.068878,
-     "diff_m": 10.7
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 34.3388824,
+     "lng": 134.0688786,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "香川県高松市松島町3丁目5番1号"
+    }
    }
   },
   {
@@ -18451,9 +19027,16 @@
      "label": "BrewDog Roppongi",
      "role": "brewery",
      "address": "東京都港区六本木5-3-2 斉藤ビル1F",
-     "lat": 35.6624568,
-     "lng": 139.7334981,
-     "taproom": true
+     "lat": 35.661993,
+     "lng": 139.733455,
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.661993,
+      "lng": 139.733455,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "東京都港区六本木5丁目3番"
+     }
     }
    ],
    "representative_beers": [
@@ -18634,19 +19217,21 @@
     "nearest_station": {
      "name": "六本木",
      "line": "都営地下鉄",
-     "distance_m": 186,
+     "distance_m": 214,
      "walk_min": 3
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.665062,
-     "lng": 139.740799,
-     "diff_m": 720.4
-    },
     "tourism": null,
     "notes": [
      "Wikidata: 親会社BrewDog（スコットランド）の項目。六本木店自体の項目ではない。P571=2007は親会社の設立年。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.661993,
+     "lng": 139.733455,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "東京都港区六本木5丁目3番"
+    }
    }
   },
   {
@@ -18825,7 +19410,6 @@
      "walk_min": 7
     },
     "food_license": null,
-    "gsi": null,
     "tourism": null,
     "notes": []
    }
@@ -18845,7 +19429,14 @@
      "address": "長野県下高井郡山ノ内町平穏1163",
      "lat": 36.732513,
      "lng": 138.432114,
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.732513,
+      "lng": 138.432114,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "長野県下高井郡山ノ内町平穏1163"
+     }
     }
    ],
    "representative_beers": [
@@ -19038,15 +19629,17 @@
      "walk_min": 6
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.732513,
-     "lng": 138.432114,
-     "diff_m": 2192.9
-    },
     "tourism": null,
     "notes": [
      "Wikidata: 志賀高原ビール。所在地は長野県（P131）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.732513,
+     "lng": 138.432114,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "長野県下高井郡山ノ内町平穏1163"
+    }
    }
   },
   {
@@ -19062,9 +19655,16 @@
      "label": "京都醸造",
      "role": "brewery",
      "address": "京都府京都市南区西九条高畠町25-1",
-     "lat": 34.974525,
-     "lng": 135.743637,
-     "taproom": true
+     "lat": 34.9748489,
+     "lng": 135.7440283,
+     "taproom": true,
+     "coordinate": {
+      "lat": 34.9748489,
+      "lng": 135.7440283,
+      "source": "osm",
+      "precision": "施設レベル（OSM POI）",
+      "matched_address": "Kyoto Brewing Company, 十条通, 西九条高畠町, 南区, 京都市, 京都府, 601-8101, 日本"
+     }
     }
    ],
    "representative_beers": [
@@ -19227,21 +19827,23 @@
     },
     "license": null,
     "nearest_station": {
-     "name": "東寺",
+     "name": "十条",
      "line": null,
-     "distance_m": 97,
-     "walk_min": 2
+     "distance_m": 776,
+     "walk_min": 13
     },
     "food_license": null,
-    "gsi": {
-     "lat": 34.974525,
-     "lng": 135.743637,
-     "diff_m": 1095.2
-    },
     "tourism": null,
     "notes": [
      "Wikidata: 京都醸造。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 34.9748489,
+     "lng": 135.7440283,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "Kyoto Brewing Company, 十条通, 西九条高畠町, 南区, 京都市, 京都府, 601-8101, 日本"
+    }
    }
   },
   {
@@ -19257,9 +19859,16 @@
      "label": "HIROSHIMA NEIGHBORLY BREWING",
      "role": "brewery",
      "address": "広島県広島市中区大手町1-5-10",
-     "lat": 34.39407,
-     "lng": 132.455597,
-     "taproom": true
+     "lat": 34.3940707,
+     "lng": 132.4555939,
+     "taproom": true,
+     "coordinate": {
+      "lat": 34.3940707,
+      "lng": 132.4555939,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "広島県広島市中区大手町1丁目5番10号"
+     }
     }
    ],
    "representative_beers": [
@@ -19412,17 +20021,19 @@
     "nearest_station": {
      "name": "本通",
      "line": null,
-     "distance_m": 874,
-     "walk_min": 14
+     "distance_m": 162,
+     "walk_min": 3
     },
     "food_license": null,
-    "gsi": {
-     "lat": 34.39407,
-     "lng": 132.455597,
-     "diff_m": 922.6
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 34.3940707,
+     "lng": 132.4555939,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "広島県広島市中区大手町1丁目5番10号"
+    }
    }
   },
   {
@@ -19438,9 +20049,16 @@
      "label": "BEPPU BREWERY（別府ブルワリー）",
      "role": "brewery",
      "address": "大分県別府市駅前町13-8",
-     "lat": 33.2793334,
-     "lng": 131.5016592,
-     "taproom": true
+     "lat": 33.2792825,
+     "lng": 131.5015082,
+     "taproom": true,
+     "coordinate": {
+      "lat": 33.2792825,
+      "lng": 131.5015082,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "大分県別府市駅前町13番8号"
+     }
     }
    ],
    "representative_beers": [
@@ -19589,17 +20207,19 @@
     "nearest_station": {
      "name": "別府",
      "line": "九州旅客鉄道",
-     "distance_m": 130,
+     "distance_m": 118,
      "walk_min": 2
     },
     "food_license": null,
-    "gsi": {
-     "lat": 33.279282,
-     "lng": 131.501511,
-     "diff_m": 14.9
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 33.2792825,
+     "lng": 131.5015082,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "大分県別府市駅前町13番8号"
+    }
    }
   },
   {
@@ -19617,7 +20237,14 @@
      "address": "奈良県北葛城郡広陵町南4",
      "lat": 34.566483,
      "lng": 135.748657,
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 34.566483,
+      "lng": 135.748657,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "奈良県北葛城郡広陵町南4"
+     }
     }
    ],
    "representative_beers": [
@@ -19772,15 +20399,17 @@
      "walk_min": 39
     },
     "food_license": null,
-    "gsi": {
-     "lat": 34.566483,
-     "lng": 135.748657,
-     "diff_m": 2663.2
-    },
     "tourism": null,
     "notes": [
      "Wikidata: 母体・長龍酒造の項目。P571=1963は酒造会社の設立年で、クラフトビール開始年ではない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 34.566483,
+     "lng": 135.748657,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "奈良県北葛城郡広陵町南4"
+    }
    }
   },
   {
@@ -19798,7 +20427,14 @@
      "address": "和歌山県有田郡有田川町長田546-1",
      "lat": 34.074501,
      "lng": 135.21405,
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 34.074501,
+      "lng": 135.21405,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "和歌山県有田郡有田川町長田546-1"
+     }
     }
    ],
    "representative_beers": [
@@ -19963,13 +20599,15 @@
      "walk_min": 29
     },
     "food_license": null,
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 34.074501,
      "lng": 135.21405,
-     "diff_m": 1838.3
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "和歌山県有田郡有田川町長田546-1"
+    }
    }
   },
   {
@@ -19985,9 +20623,16 @@
      "label": "BLUE MAGIC（宇都宮ブルワリー）",
      "role": "brewery",
      "address": "栃木県宇都宮市池上町3-8 1階",
-     "lat": 36.5611092,
-     "lng": 139.8820201,
-     "taproom": true
+     "lat": 36.560934,
+     "lng": 139.882561,
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.560934,
+      "lng": 139.882561,
+      "source": "abr",
+      "precision": "街区レベル（ABR街区代表点）",
+      "matched_address": "栃木県宇都宮市池上町3番"
+     }
     }
    ],
    "representative_beers": [
@@ -20120,19 +20765,21 @@
     "nearest_station": {
      "name": "東武宇都宮",
      "line": "東武鉄道",
-     "distance_m": 260,
+     "distance_m": 272,
      "walk_min": 4
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.560844,
-     "lng": 139.882629,
-     "diff_m": 61.9
-    },
     "tourism": null,
     "notes": [
      "Wikidata: 宇都宮ブルワリー（BLUE MAGICの運営）。P6375住所は宇都宮市池上町3-8で既存sitesと一致。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.560934,
+     "lng": 139.882561,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "栃木県宇都宮市池上町3番"
+    }
    }
   },
   {
@@ -20150,7 +20797,14 @@
      "address": "栃木県宇都宮市新里町丙254 道の駅うつのみや ろまんちっく村内",
      "lat": 36.632271,
      "lng": 139.828918,
-     "taproom": true
+     "taproom": true,
+     "coordinate": {
+      "lat": 36.632271,
+      "lng": 139.828918,
+      "source": "csis",
+      "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+      "matched_address": "栃木県宇都宮市新里町丙254 道の駅うつのみや ろまんちっく村内"
+     }
     }
    ],
    "representative_beers": [
@@ -20295,15 +20949,17 @@
      "walk_min": 140
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.632271,
-     "lng": 139.828918,
-     "diff_m": 387.9
-    },
     "tourism": null,
     "notes": [
      "Wikidata: ろまんちっく村クラフトブルワリー。P6375住所「栃木県宇都宮市新里町丙254」は既存sitesと一致。P571なし。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.632271,
+     "lng": 139.828918,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "栃木県宇都宮市新里町丙254 道の駅うつのみや ろまんちっく村内"
+    }
    }
   },
   {
@@ -20319,9 +20975,16 @@
      "label": "Whiskey & Co.（Distillery Water Dragon）",
      "role": "distillery",
      "address": "静岡県三島市大社町18-5",
-     "lat": 35.11969,
-     "lng": 138.919449,
-     "taproom": true
+     "lat": 35.1196903,
+     "lng": 138.9194507,
+     "taproom": true,
+     "coordinate": {
+      "lat": 35.1196903,
+      "lng": 138.9194507,
+      "source": "abr",
+      "precision": "住居レベル（ABR住居代表点）",
+      "matched_address": "静岡県三島市大社町18番5号"
+     }
     }
    ],
    "representative_beers": [
@@ -20463,17 +21126,19 @@
     "nearest_station": {
      "name": "三島田町",
      "line": null,
-     "distance_m": 459,
-     "walk_min": 7
+     "distance_m": 389,
+     "walk_min": 6
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.11969,
-     "lng": 138.919449,
-     "diff_m": 120.5
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 35.1196903,
+     "lng": 138.9194507,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "静岡県三島市大社町18番5号"
+    }
    }
   },
   {
@@ -20668,15 +21333,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.140652,
-     "lng": 139.388443,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.140652,
+     "lng": 139.388443,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県熊谷市筑波2-74 小川ビル1-C"
+    }
    }
   },
   {
@@ -20771,16 +21438,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.139919,
-     "lng": 139.391678,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "名称・住所一致（許可データの屋号表記にキリル文字混入あり）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.139919,
+     "lng": 139.391678,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県熊谷市筑波3-156"
+    }
    }
   },
   {
@@ -20871,15 +21540,17 @@
      "walk_min": 12
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.242138,
-     "lng": 139.184753,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.242138,
+     "lng": 139.184753,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県本庄市中央1丁目2番"
+    }
    }
   },
   {
@@ -20888,8 +21559,8 @@
    "kind": "retail",
    "municipality": "本庄市",
    "address": "埼玉県本庄市千代田1-4-27",
-   "lat": 36.24131,
-   "lng": 139.180206,
+   "lat": 36.241313,
+   "lng": 139.180202,
    "serves_on_tap": false,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -20966,8 +21637,8 @@
     "nearest_station": {
      "name": "本庄",
      "line": "JR高崎線 / 湘南新宿ライン",
-     "distance_m": 953,
-     "walk_min": 15
+     "distance_m": 954,
+     "walk_min": 16
     },
     "food_license": {
      "date": null,
@@ -20975,16 +21646,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.24131,
-     "lng": 139.180206,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.241313,
+     "lng": 139.180202,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県本庄市千代田1丁目4番"
+    }
    }
   },
   {
@@ -21086,15 +21759,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.115406,
-     "lng": 139.194214,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.115406,
+     "lng": 139.194214,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県大里郡寄居町寄居962"
+    }
    }
   },
   {
@@ -21231,11 +21906,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.218536,
-     "lng": 139.241379,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "観光スポット情報（埼玉県オープンデータポータル dataset 100）",
      "publisher": "埼玉県",
@@ -21245,7 +21915,14 @@
     "notes": [
      "同一施設の他業種: コンビニエンスストア（日付なし）、その他の食料・飲料販売業（日付なし）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.218536,
+     "lng": 139.241379,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県深谷市岡688-1"
+    }
    }
   },
   {
@@ -21362,11 +22039,6 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.121567,
-     "lng": 139.226746,
-     "diff_m": 0.0
-    },
     "tourism": {
      "dataset": "観光スポット情報（埼玉県オープンデータポータル dataset 100）",
      "publisher": "埼玉県",
@@ -21378,7 +22050,14 @@
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。",
      "道の駅名義の届出業種（日付なし）。飲食店営業2023-05-01は併設ベーカリー名義のため採用していない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.121567,
+     "lng": 139.226746,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県深谷市小前田458-1"
+    }
    }
   },
   {
@@ -21387,8 +22066,8 @@
    "kind": "beer_bar",
    "municipality": "秩父市",
    "address": "埼玉県秩父市野坂町1-16-15",
-   "lat": 35.989964,
-   "lng": 139.084198,
+   "lat": 35.9899647,
+   "lng": 139.0842051,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -21490,15 +22169,17 @@
      "walk_min": 2
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.989964,
-     "lng": 139.084198,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所では「西武秩父駅前温泉 祭の湯」名義の届出業種（日付なし）のみ確認でき、店舗単体の飲食店営業許可は確認できなかった。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9899647,
+     "lng": 139.0842051,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県秩父市野坂町1丁目16番15号"
+    }
    }
   },
   {
@@ -21507,8 +22188,8 @@
    "kind": "beer_bar",
    "municipality": "秩父市",
    "address": "埼玉県秩父市東町16-1",
-   "lat": 35.993675,
-   "lng": 139.081146,
+   "lat": 35.9936734,
+   "lng": 139.0811445,
    "serves_on_tap": true,
    "sells_cans_bottles": null,
    "tap_count": 4,
@@ -21615,15 +22296,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.993675,
-     "lng": 139.081146,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9936734,
+     "lng": 139.0811445,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県秩父市東町16番1号"
+    }
    }
   },
   {
@@ -21632,8 +22315,8 @@
    "kind": "beer_bar",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市浦和区北浦和4-3-7 2F-D",
-   "lat": 35.87178,
-   "lng": 139.644257,
+   "lat": 35.8716025,
+   "lng": 139.644533,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 10,
@@ -21726,22 +22409,24 @@
     "nearest_station": {
      "name": "北浦和",
      "line": "JR京浜東北線・根岸線",
-     "distance_m": 172,
+     "distance_m": 155,
      "walk_min": 3
     },
     "food_license": {
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.87178,
-     "lng": 139.644257,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "OSM突合: 名称完全一致。同名ノードがもう1件（node/7404605669、amenity=pub、約9m）あり重複の可能性"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8716025,
+     "lng": 139.644533,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県さいたま市浦和区北浦和4丁目3番"
+    }
    }
   },
   {
@@ -21750,8 +22435,8 @@
    "kind": "direct_store",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市浦和区東仲町25-5-1 バティマE101",
-   "lat": 35.859894,
-   "lng": 139.658585,
+   "lat": 35.8598953,
+   "lng": 139.6585774,
    "serves_on_tap": true,
    "sells_cans_bottles": null,
    "tap_count": 31,
@@ -21826,13 +22511,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.859894,
-     "lng": 139.658585,
-     "diff_m": 0.0
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 35.8598953,
+     "lng": 139.6585774,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市浦和区東仲町25番5号"
+    }
    }
   },
   {
@@ -21841,8 +22528,8 @@
    "kind": "bottle_shop",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市南区別所7-10-12 グランドール武蔵浦和102",
-   "lat": 35.84676,
-   "lng": 139.646072,
+   "lat": 35.8467614,
+   "lng": 139.6460666,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 8,
@@ -21909,13 +22596,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.84676,
-     "lng": 139.646072,
-     "diff_m": 0.0
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 35.8467614,
+     "lng": 139.6460666,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市南区別所7丁目10番12号"
+    }
    }
   },
   {
@@ -21924,8 +22613,8 @@
    "kind": "bottle_shop",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市大宮区東町2-289-1 グリーンマンション1F",
-   "lat": 35.910934,
-   "lng": 139.631714,
+   "lat": 35.910937,
+   "lng": 139.6317654,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -21994,19 +22683,21 @@
     "nearest_station": {
      "name": "大宮",
      "line": "JR京浜東北線・根岸線 / JR埼京線 / JR宇都宮線 / JR東北本線 / JR高崎線 / 上野東京ライン / 埼玉新都市交通伊奈線 / 川越線 / 東北新幹線 / 東武アーバンパークライン / 湘南新宿ライン",
-     "distance_m": 754,
+     "distance_m": 758,
      "walk_min": 12
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.910934,
-     "lng": 139.631714,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.910937,
+     "lng": 139.6317654,
+     "source": "osm",
+     "precision": "建物レベル（OSM建物）",
+     "matched_address": "グリーンマンション, さいたま春日部線, 東町二丁目, 大宮区, さいたま市, 埼玉県, 330-0841, 日本"
+    }
    }
   },
   {
@@ -22078,13 +22769,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.907112,
      "lng": 139.617737,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県さいたま市大宮区桜木町2-308-6"
+    }
    }
   },
   {
@@ -22154,13 +22847,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.865807,
      "lng": 139.704422,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県さいたま市緑区東浦和5-11-9 榎本ビル2F"
+    }
    }
   },
   {
@@ -22169,8 +22864,8 @@
    "kind": "retail",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市南区根岸5-24-5",
-   "lat": 35.839798,
-   "lng": 139.660202,
+   "lat": 35.8397969,
+   "lng": 139.6602036,
    "serves_on_tap": false,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -22250,15 +22945,17 @@
      "walk_min": 19
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.839798,
-     "lng": 139.660202,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8397969,
+     "lng": 139.6602036,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市南区根岸5丁目24番5号"
+    }
    }
   },
   {
@@ -22267,8 +22964,8 @@
    "kind": "beer_bar",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市南区辻3-1-26",
-   "lat": 35.840172,
-   "lng": 139.659073,
+   "lat": 35.8401711,
+   "lng": 139.6590653,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -22330,20 +23027,22 @@
     "nearest_station": {
      "name": "南浦和",
      "line": "JR京浜東北線・根岸線 / JR武蔵野線",
-     "distance_m": 1237,
+     "distance_m": 1238,
      "walk_min": 20
     },
     "food_license": {
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
-     "lat": 35.840172,
-     "lng": 139.659073,
-     "diff_m": 0.0
-    },
     "tourism": null,
-    "notes": []
+    "notes": [],
+    "coordinate": {
+     "lat": 35.8401711,
+     "lng": 139.6590653,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市南区辻3丁目1番26号"
+    }
    }
   },
   {
@@ -22352,8 +23051,8 @@
    "kind": "retail",
    "municipality": "さいたま市",
    "address": "埼玉県さいたま市浦和区常盤9-32-18",
-   "lat": 35.871677,
-   "lng": 139.642548,
+   "lat": 35.8716787,
+   "lng": 139.6425426,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -22444,16 +23143,18 @@
      "walk_min": 5
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.871677,
-     "lng": 139.642548,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。",
      "OSM突合: 名称完全一致"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8716787,
+     "lng": 139.6425426,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県さいたま市浦和区常盤9丁目32番18号"
+    }
    }
   },
   {
@@ -22462,8 +23163,8 @@
    "kind": "bottle_shop",
    "municipality": "川口市",
    "address": "埼玉県川口市本町4-6-10 スカイスクエア川口1階",
-   "lat": 35.80027,
-   "lng": 139.720642,
+   "lat": 35.8002713,
+   "lng": 139.7206452,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 4,
@@ -22542,17 +23243,19 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.80027,
-     "lng": 139.720642,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: その他の食料・飲料販売業（2026-04-07）。",
      "日付は初回許可（届出）年月日。",
      "OSM突合: OSM「Open Bottle」と一致（地名接尾辞なし）"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8002713,
+     "lng": 139.7206452,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市本町4丁目6番10号"
+    }
    }
   },
   {
@@ -22561,8 +23264,8 @@
    "kind": "beer_bar",
    "municipality": "川口市",
    "address": "埼玉県川口市栄町3-2-26 ライオンズマンション203",
-   "lat": 35.803741,
-   "lng": 139.717529,
+   "lat": 35.8037405,
+   "lng": 139.7175233,
    "serves_on_tap": true,
    "sells_cans_bottles": null,
    "tap_count": null,
@@ -22634,15 +23337,17 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.803741,
-     "lng": 139.717529,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は初回許可（届出）年月日。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8037405,
+     "lng": 139.7175233,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市栄町3丁目2番26号"
+    }
    }
   },
   {
@@ -22651,8 +23356,8 @@
    "kind": "restaurant",
    "municipality": "川口市",
    "address": "埼玉県川口市幸町3-11-1 1階西側",
-   "lat": 35.807545,
-   "lng": 139.716675,
+   "lat": 35.808092,
+   "lng": 139.7170474,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 4,
@@ -22719,8 +23424,8 @@
     "nearest_station": {
      "name": "川口",
      "line": "JR京浜東北線・根岸線",
-     "distance_m": 630,
-     "walk_min": 10
+     "distance_m": 688,
+     "walk_min": 11
     },
     "food_license": {
      "date": "2025-01-14",
@@ -22728,15 +23433,17 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.807545,
-     "lng": 139.716675,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は初回許可（届出）年月日。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.808092,
+     "lng": 139.7170474,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市幸町3丁目11番11号"
+    }
    }
   },
   {
@@ -22745,8 +23452,8 @@
    "kind": "retail",
    "municipality": "川口市",
    "address": "埼玉県川口市幸町2-2-23",
-   "lat": 35.805023,
-   "lng": 139.719162,
+   "lat": 35.8050238,
+   "lng": 139.7191689,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -22829,7 +23536,7 @@
     "nearest_station": {
      "name": "川口",
      "line": "JR京浜東北線・根岸線",
-     "distance_m": 375,
+     "distance_m": 376,
      "walk_min": 6
     },
     "food_license": {
@@ -22838,16 +23545,18 @@
      "source": "川口市 食品等営業許可・届出一覧（R8年3月末データ～R8年10月新規施設）",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.805023,
-     "lng": 139.719162,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: その他の食料・飲料販売業（2021-06-01）。",
      "日付は初回許可（届出）年月日。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8050238,
+     "lng": 139.7191689,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市幸町2丁目2番23号"
+    }
    }
   },
   {
@@ -22856,8 +23565,8 @@
    "kind": "retail",
    "municipality": "川口市",
    "address": "埼玉県川口市小谷場512-3",
-   "lat": 35.845097,
-   "lng": 139.678314,
+   "lat": 35.8449495,
+   "lng": 139.6782869,
    "serves_on_tap": false,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -22945,7 +23654,7 @@
     "nearest_station": {
      "name": "南浦和",
      "line": "JR京浜東北線・根岸線 / JR武蔵野線",
-     "distance_m": 877,
+     "distance_m": 880,
      "walk_min": 14
     },
     "food_license": {
@@ -22954,17 +23663,19 @@
      "source": "川口市 食品等営業許可・届出一覧",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.845097,
-     "lng": 139.678314,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「小宮商店 小谷場店」、同一住所。",
      "日付は初回許可（届出）年月日。",
      "OSM突合: OSM「こみや小谷場店」と一致（住所の小谷場と整合）"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8449495,
+     "lng": 139.6782869,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "こみや小谷場店, 都市計画道路南浦和越谷線, 字岡ノ下, 小谷場, 川口市, 埼玉県, 333-0857, 日本"
+    }
    }
   },
   {
@@ -22973,8 +23684,8 @@
    "kind": "retail",
    "municipality": "川口市",
    "address": "埼玉県川口市並木2-28-5",
-   "lat": 35.815231,
-   "lng": 139.709045,
+   "lat": 35.8152315,
+   "lng": 139.7090464,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -23050,16 +23761,18 @@
      "source": "川口市 食品等営業許可・届出一覧",
      "source_url": "https://www.city.kawaguchi.lg.jp/soshiki/01020/020/5/4512.html"
     },
-    "gsi": {
-     "lat": 35.815231,
-     "lng": 139.709045,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一住所の酒販事業者の届出（屋号は個人名を含むため記録しない）。",
      "日付は初回許可（届出）年月日。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8152315,
+     "lng": 139.7090464,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県川口市並木2丁目28番5号"
+    }
    }
   },
   {
@@ -23068,8 +23781,8 @@
    "kind": "other",
    "municipality": "蕨市",
    "address": "埼玉県蕨市中央5-12-4",
-   "lat": 35.824562,
-   "lng": 139.681076,
+   "lat": 35.8245634,
+   "lng": 139.6810731,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -23152,16 +23865,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.824562,
-     "lng": 139.681076,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: その他の食料・飲料販売業（日付なし）、その他の食料品製造・加工業（日付なし）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8245634,
+     "lng": 139.6810731,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県蕨市中央5丁目12番4号"
+    }
    }
   },
   {
@@ -23264,15 +23979,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.815632,
-     "lng": 139.670303,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.815632,
+     "lng": 139.670303,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県戸田市新曽199-1 ConecToda B区画"
+    }
    }
   },
   {
@@ -23281,8 +23998,8 @@
    "kind": "restaurant",
    "municipality": "戸田市",
    "address": "埼玉県戸田市川岸2-5-30",
-   "lat": 35.806015,
-   "lng": 139.685043,
+   "lat": 35.8060135,
+   "lng": 139.6850499,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -23358,7 +24075,7 @@
     "nearest_station": {
      "name": "戸田公園",
      "line": "JR埼京線",
-     "distance_m": 654,
+     "distance_m": 655,
      "walk_min": 11
     },
     "food_license": {
@@ -23367,16 +24084,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.806015,
-     "lng": 139.685043,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: そうざい製造業（2025-04-04）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8060135,
+     "lng": 139.6850499,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県戸田市川岸2丁目5番30号"
+    }
    }
   },
   {
@@ -23458,16 +24177,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.829926,
-     "lng": 139.802811,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「STANDING CAFE and BAR TARU」、同一住所。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.829926,
+     "lng": 139.802811,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県草加市氷川町2149-20"
+    }
    }
   },
   {
@@ -23476,8 +24197,8 @@
    "kind": "beer_bar",
    "municipality": "越谷市",
    "address": "埼玉県越谷市南越谷1-26-16",
-   "lat": 35.876453,
-   "lng": 139.790512,
+   "lat": 35.876455,
+   "lng": 139.790509,
    "serves_on_tap": true,
    "sells_cans_bottles": null,
    "tap_count": null,
@@ -23548,17 +24269,19 @@
      "source": "越谷市 食品関係営業施設一覧（令和8年3月31日現在＋令和8年4～11月分）",
      "source_url": "https://www.city.koshigaya.saitama.jp/kurashi_shisei/fukushi/hokenjo/shokuhin/20160401.html"
     },
-    "gsi": {
-     "lat": 35.876453,
-     "lng": 139.790512,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: 飲食店営業（2014-01-28）。",
      "日付は初回許可（届出）年月日。",
      "同一住所に旧表記「Bar PROBARE」の飲食店営業2014-01-28もあり、現行屋号の記録を採用した。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.876455,
+     "lng": 139.790509,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県越谷市南越谷1丁目26番"
+    }
    }
   },
   {
@@ -23567,8 +24290,8 @@
    "kind": "retail",
    "municipality": "春日部市",
    "address": "埼玉県春日部市備後東2-15-30",
-   "lat": 35.960392,
-   "lng": 139.773361,
+   "lat": 35.9603922,
+   "lng": 139.7733561,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -23657,16 +24380,18 @@
      "walk_min": 13
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.960392,
-     "lng": 139.773361,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。",
      "OSM突合: OSM「(有)志村酒店」と一致"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9603922,
+     "lng": 139.7733561,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県春日部市備後東2丁目15番30号"
+    }
    }
   },
   {
@@ -23754,16 +24479,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.851128,
-     "lng": 139.856079,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.851128,
+     "lng": 139.856079,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県三郷市彦成3-7-13-104"
+    }
    }
   },
   {
@@ -23772,8 +24499,8 @@
    "kind": "beer_bar",
    "municipality": "久喜市",
    "address": "埼玉県久喜市久喜中央3-9-58",
-   "lat": 36.066982,
-   "lng": 139.673767,
+   "lat": 36.0669838,
+   "lng": 139.6737679,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 7,
@@ -23842,15 +24569,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.066982,
-     "lng": 139.673767,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.0669838,
+     "lng": 139.6737679,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県久喜市久喜中央3丁目9番58号"
+    }
    }
   },
   {
@@ -23859,8 +24588,8 @@
    "kind": "retail",
    "municipality": "加須市",
    "address": "埼玉県加須市中央1-11-41 加須商工会館1階",
-   "lat": 36.125622,
-   "lng": 139.597717,
+   "lat": 36.1256228,
+   "lng": 139.5977162,
    "serves_on_tap": false,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -23939,15 +24668,17 @@
      "walk_min": 6
     },
     "food_license": null,
-    "gsi": {
-     "lat": 36.125622,
-     "lng": 139.597717,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.1256228,
+     "lng": 139.5977162,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県加須市中央1丁目11番41号"
+    }
    }
   },
   {
@@ -24032,13 +24763,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.908264,
      "lng": 139.484985,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市菅原町22-2 第2MSビル2F"
+    }
    }
   },
   {
@@ -24121,13 +24854,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.912479,
      "lng": 139.48233,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市新富町2-7-5 花田ビル2F"
+    }
    }
   },
   {
@@ -24207,13 +24942,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.916927,
      "lng": 139.483765,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市新富町1-9-4"
+    }
    }
   },
   {
@@ -24295,13 +25032,15 @@
      "confirmed": true,
      "note": "食品営業許可・届出の存在を確認（提供元のライセンス未確認のため、日付等の詳細は掲載しない）"
     },
-    "gsi": {
+    "tourism": null,
+    "notes": [],
+    "coordinate": {
      "lat": 35.909225,
      "lng": 139.481613,
-     "diff_m": 0.0
-    },
-    "tourism": null,
-    "notes": []
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県川越市脇田町27-3 PONOビル2階-B"
+    }
    }
   },
   {
@@ -24310,8 +25049,8 @@
    "kind": "direct_store",
    "municipality": "所沢市",
    "address": "埼玉県所沢市東所沢和田3-31-3 ところざわサクラタウン本棟2階",
-   "lat": 35.796692,
-   "lng": 139.506088,
+   "lat": 35.7970293,
+   "lng": 139.5070637,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 15,
@@ -24386,19 +25125,21 @@
     "nearest_station": {
      "name": "東所沢",
      "line": "JR武蔵野線",
-     "distance_m": 787,
-     "walk_min": 13
+     "distance_m": 714,
+     "walk_min": 12
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.796692,
-     "lng": 139.506088,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.7970293,
+     "lng": 139.5070637,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県所沢市東所沢和田3丁目31番"
+    }
    }
   },
   {
@@ -24484,15 +25225,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.787151,
-     "lng": 139.478851,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.787151,
+     "lng": 139.478851,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県所沢市くすのき台3-16-2 坂間ハイツ107"
+    }
    }
   },
   {
@@ -24501,8 +25244,8 @@
    "kind": "retail",
    "municipality": "所沢市",
    "address": "埼玉県所沢市小手指町1-36-5",
-   "lat": 35.805698,
-   "lng": 139.438721,
+   "lat": 35.8056906,
+   "lng": 139.4391253,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -24574,20 +25317,22 @@
     "nearest_station": {
      "name": "小手指",
      "line": "西武有楽町・池袋線 / 西武池袋線",
-     "distance_m": 571,
+     "distance_m": 577,
      "walk_min": 9
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.805698,
-     "lng": 139.438721,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。",
      "OSM突合: 名称完全一致"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8056906,
+     "lng": 139.4391253,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "いそや酒店, 行政道路, 東狭山ヶ丘三丁目, 東狭山ヶ丘, 所沢市, 埼玉県, 359-1101, 日本"
+    }
    }
   },
   {
@@ -24596,8 +25341,8 @@
    "kind": "bottle_shop",
    "municipality": "入間市",
    "address": "埼玉県入間市東町1-6-12 平成ハウス37号W（5446W）",
-   "lat": 35.832283,
-   "lng": 139.398331,
+   "lat": 35.832284,
+   "lng": 139.3983365,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -24664,19 +25409,21 @@
     "nearest_station": {
      "name": "入間市",
      "line": "西武有楽町・池袋線 / 西武池袋線",
-     "distance_m": 1372,
+     "distance_m": 1373,
      "walk_min": 22
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.832283,
-     "lng": 139.398331,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.832284,
+     "lng": 139.3983365,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県入間市東町1丁目6番12号"
+    }
    }
   },
   {
@@ -24685,8 +25432,8 @@
    "kind": "direct_store",
    "municipality": "飯能市",
    "address": "埼玉県飯能市仲町11-21 西武飯能Pepe1階 北口ロータリー",
-   "lat": 35.851208,
-   "lng": 139.320114,
+   "lat": 35.8512066,
+   "lng": 139.320107,
    "serves_on_tap": true,
    "sells_cans_bottles": null,
    "tap_count": 8,
@@ -24761,7 +25508,7 @@
     "nearest_station": {
      "name": "飯能",
      "line": "西武有楽町・池袋線 / 西武池袋線",
-     "distance_m": 98,
+     "distance_m": 97,
      "walk_min": 2
     },
     "food_license": {
@@ -24770,15 +25517,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.851208,
-     "lng": 139.320114,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8512066,
+     "lng": 139.320107,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県飯能市仲町11番21号"
+    }
    }
   },
   {
@@ -24865,15 +25614,17 @@
      "walk_min": 9
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.859077,
-     "lng": 139.528931,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.859077,
+     "lng": 139.528931,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県ふじみ野市苗間372-9"
+    }
    }
   },
   {
@@ -24968,15 +25719,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.837456,
-     "lng": 139.547958,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.837456,
+     "lng": 139.547958,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県富士見市西みずほ台1-26-1"
+    }
    }
   },
   {
@@ -25054,16 +25807,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.880402,
-     "lng": 139.550201,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「徳'S Beer Bar」、同一住所。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.880402,
+     "lng": 139.550201,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県富士見市東大久保839"
+    }
    }
   },
   {
@@ -25072,8 +25827,8 @@
    "kind": "beer_bar",
    "municipality": "志木市",
    "address": "埼玉県志木市本町5-25-12 林ビル3F",
-   "lat": 35.823406,
-   "lng": 139.575333,
+   "lat": 35.8234074,
+   "lng": 139.5753314,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 10,
@@ -25162,16 +25917,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.823406,
-     "lng": 139.575333,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「マイクロビアホールハーフヤード」、同一住所。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8234074,
+     "lng": 139.5753314,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県志木市本町5丁目25番12号"
+    }
    }
   },
   {
@@ -25180,8 +25937,8 @@
    "kind": "retail",
    "municipality": "志木市",
    "address": "埼玉県志木市柏町4-6-26",
-   "lat": 35.82803,
-   "lng": 139.571259,
+   "lat": 35.8280284,
+   "lng": 139.571251,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -25266,17 +26023,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.82803,
-     "lng": 139.571259,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「リカー＆フード いいだ」、同一住所。届出業種のため日付なし。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8280284,
+     "lng": 139.571251,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県志木市柏町4丁目6番26号"
+    }
    }
   },
   {
@@ -25285,8 +26044,8 @@
    "kind": "beer_bar",
    "municipality": "新座市",
    "address": "埼玉県新座市東北2-26-10",
-   "lat": 35.820141,
-   "lng": 139.573685,
+   "lat": 35.820142,
+   "lng": 139.5736905,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 12,
@@ -25366,7 +26125,7 @@
     "nearest_station": {
      "name": "志木",
      "line": "東武東上線",
-     "distance_m": 268,
+     "distance_m": 267,
      "walk_min": 4
     },
     "food_license": {
@@ -25375,15 +26134,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.820141,
-     "lng": 139.573685,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.820142,
+     "lng": 139.5736905,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県新座市東北2丁目26番10号"
+    }
    }
   },
   {
@@ -25392,8 +26153,8 @@
    "kind": "restaurant",
    "municipality": "朝霞市",
    "address": "埼玉県朝霞市本町2-5-27 3F",
-   "lat": 35.796867,
-   "lng": 139.599319,
+   "lat": 35.7971553,
+   "lng": 139.598906,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 4,
@@ -25453,8 +26214,8 @@
     "nearest_station": {
      "name": "朝霞",
      "line": "東武東上線",
-     "distance_m": 84,
-     "walk_min": 1
+     "distance_m": 120,
+     "walk_min": 2
     },
     "food_license": {
      "date": "2021-07-01",
@@ -25462,15 +26223,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.796867,
-     "lng": 139.599319,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.7971553,
+     "lng": 139.598906,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県朝霞市本町2丁目5番"
+    }
    }
   },
   {
@@ -25479,8 +26242,8 @@
    "kind": "beer_bar",
    "municipality": "和光市",
    "address": "埼玉県和光市新倉1-1-4 2階",
-   "lat": 35.789238,
-   "lng": 139.612411,
+   "lat": 35.78908,
+   "lng": 139.6126535,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 10,
@@ -25539,8 +26302,8 @@
     "nearest_station": {
      "name": "和光市",
      "line": "副都心線 / 東京メトロ副都心線 : 和光市→渋谷 / 東京メトロ副都心線 : 渋谷→和光市 / 東京メトロ有楽町線 : 和光市→新木場 / 東京メトロ有楽町線 : 新木場→和光市 / 東武東上線",
-     "distance_m": 94,
-     "walk_min": 2
+     "distance_m": 74,
+     "walk_min": 1
     },
     "food_license": {
      "date": "2021-04-01",
@@ -25548,15 +26311,17 @@
      "source": "埼玉県 食品営業施設 旧法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2681"
     },
-    "gsi": {
-     "lat": 35.789238,
-     "lng": 139.612411,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.78908,
+     "lng": 139.6126535,
+     "source": "abr",
+     "precision": "街区レベル（ABR街区代表点）",
+     "matched_address": "埼玉県和光市新倉1丁目1番"
+    }
    }
   },
   {
@@ -25565,8 +26330,8 @@
    "kind": "retail",
    "municipality": "鶴ヶ島市",
    "address": "埼玉県鶴ヶ島市富士見2丁目18番14号",
-   "lat": 35.950554,
-   "lng": 139.414017,
+   "lat": 35.9505557,
+   "lng": 139.4140162,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -25660,17 +26425,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.950554,
-     "lng": 139.414017,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "同一施設の他業種: その他の食料品製造・加工業（日付なし）。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "OSM突合: OSM「キングショップ誠屋」と一致"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9505557,
+     "lng": 139.4140162,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県鶴ヶ島市富士見2丁目18番14号"
+    }
    }
   },
   {
@@ -25751,15 +26518,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.959602,
-     "lng": 139.394455,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.959602,
+     "lng": 139.394455,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県坂戸市日の出町34-6 坂戸駅前通りハイツ106"
+    }
    }
   },
   {
@@ -25768,8 +26537,8 @@
    "kind": "bottle_shop",
    "municipality": "鴻巣市",
    "address": "埼玉県鴻巣市雷電1-3-35",
-   "lat": 36.063515,
-   "lng": 139.509003,
+   "lat": 36.063514,
+   "lng": 139.5090076,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -25842,15 +26611,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.063515,
-     "lng": 139.509003,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.063514,
+     "lng": 139.5090076,
+     "source": "abr",
+     "precision": "住居レベル（ABR住居代表点）",
+     "matched_address": "埼玉県鴻巣市雷電1丁目3番35号"
+    }
    }
   },
   {
@@ -25940,15 +26711,17 @@
      "walk_min": 13
     },
     "food_license": null,
-    "gsi": {
-     "lat": 35.981876,
-     "lng": 139.569214,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "使用した食品営業許可・届出データでは同一施設の許可を確認できなかった。酒類販売業免許のみの場合、届出対象外、掲載同意なし、住所・屋号表記の差異等があり得るため、未確認は無許可を意味しない。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.981876,
+     "lng": 139.569214,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県上尾市中妻2-18-1"
+    }
    }
   },
   {
@@ -25957,8 +26730,8 @@
    "kind": "retail",
    "municipality": "上尾市",
    "address": "埼玉県上尾市南113",
-   "lat": 35.994709,
-   "lng": 139.587799,
+   "lat": 35.9946212,
+   "lng": 139.5872399,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -26042,8 +26815,8 @@
     "nearest_station": {
      "name": "北上尾",
      "line": "JR高崎線 / 湘南新宿ライン",
-     "distance_m": 1393,
-     "walk_min": 23
+     "distance_m": 1351,
+     "walk_min": 22
     },
     "food_license": {
      "date": null,
@@ -26051,18 +26824,20 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.994709,
-     "lng": 139.587799,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。",
      "確認できたのは米穀類販売業の届出のみで、酒類販売に関する食品営業許可ではない。",
      "OSM突合: 名称完全一致"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.9946212,
+     "lng": 139.5872399,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "須田商店, 上尾久喜線, 寿二丁目, 大字小針新宿, 上尾市, 北足立郡, 埼玉県, 362-0004, 日本"
+    }
    }
   },
   {
@@ -26148,15 +26923,17 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 35.994183,
-     "lng": 139.54422,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.994183,
+     "lng": 139.54422,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県桶川市下日出谷西2-15-1"
+    }
    }
   },
   {
@@ -26165,8 +26942,8 @@
    "kind": "retail",
    "municipality": "北本市",
    "address": "埼玉県北本市北本3-38",
-   "lat": 36.034397,
-   "lng": 139.536041,
+   "lat": 36.0351388,
+   "lng": 139.535941,
    "serves_on_tap": null,
    "sells_cans_bottles": true,
    "tap_count": null,
@@ -26244,8 +27021,8 @@
     "nearest_station": {
      "name": "北本",
      "line": "JR高崎線 / 湘南新宿ライン",
-     "distance_m": 358,
-     "walk_min": 6
+     "distance_m": 427,
+     "walk_min": 7
     },
     "food_license": {
      "date": null,
@@ -26253,17 +27030,19 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.034397,
-     "lng": 139.536041,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。",
      "届出業種等のため出典に日付がない。",
      "OSM突合: OSM「くわな屋」と一致（酒店接尾辞なし）"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.0351388,
+     "lng": 139.535941,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "くわな屋, 三軒茶屋通り, 北本三丁目, 北本市, 埼玉県, 364-0006, 日本"
+    }
    }
   },
   {
@@ -26349,16 +27128,18 @@
      "source": "埼玉県 食品営業施設 新法（埼玉県GIS）",
      "source_url": "https://opendata.pref.saitama.lg.jp/datasets/2679"
     },
-    "gsi": {
-     "lat": 36.055531,
-     "lng": 139.259842,
-     "diff_m": 0.0
-    },
     "tourism": null,
     "notes": [
      "許可データの屋号は「Chug」、住所は小川町大塚28-1-2。",
      "日付は現行許可の有効開始年月日（更新日を含む場合があり、初回許可日とは限らない）。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 36.055531,
+     "lng": 139.259842,
+     "source": "csis",
+     "precision": "住所検索（地理院地図／CSISシンプルジオコーディング実験、街区レベル位置参照情報）",
+     "matched_address": "埼玉県比企郡小川町大塚28 2階"
+    }
    }
   },
   {
@@ -26367,8 +27148,8 @@
    "kind": "beer_bar",
    "municipality": "三郷市",
    "address": "埼玉県三郷市三郷1-32",
-   "lat": 35.84518,
-   "lng": 139.88563,
+   "lat": 35.8451849,
+   "lng": 139.885629,
    "serves_on_tap": true,
    "sells_cans_bottles": true,
    "tap_count": 11,
@@ -26431,15 +27212,21 @@
     "nearest_station": {
      "name": "三郷",
      "line": "JR武蔵野線",
-     "distance_m": 76,
-     "walk_min": 1
+     "distance_m": 103,
+     "walk_min": 2
     },
     "food_license": null,
-    "gsi": null,
     "tourism": null,
     "notes": [
      "座標はOSM node/12033546499由来の候補座標（35.84518, 139.88563）。公開時はOpenStreetMap contributorsへの帰属表記（ODbL 1.0）が必要。"
-    ]
+    ],
+    "coordinate": {
+     "lat": 35.8451849,
+     "lng": 139.885629,
+     "source": "osm",
+     "precision": "施設レベル（OSM POI）",
+     "matched_address": "TAP STATION, 草加流山線, 早稲田一丁目, 仁蔵, 三郷市, 埼玉県, 341-0024, 日本"
+    }
    }
   },
   {

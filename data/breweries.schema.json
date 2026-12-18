@@ -599,11 +599,19 @@
         ],
         "description": "ライセンス未確認の提供元分は confirmed のみで詳細を含めない"
        },
-       "gsi": {
+       "coordinate": {
         "type": [
          "object",
          "null"
-        ]
+        ],
+        "description": "座標の由来。source=abr はアドレス・ベース・レジストリ（デジタル庁、PDL1.0）、source=osm はOpenStreetMap（ODbL、CC BY対象外）、source=csis は住所検索（地理院地図／CSISシンプルジオコーディング実験）由来の旧座標（CC BY対象外、商用・再配布可否は不明）",
+        "properties": {
+         "lat": {"type": "number"},
+         "lng": {"type": "number"},
+         "source": {"enum": ["abr", "osm", "csis"]},
+         "precision": {"type": "string"},
+         "matched_address": {"type": ["string", "null"]}
+        }
        },
        "tourism": {
         "type": [
@@ -894,11 +902,19 @@
         ],
         "description": "ライセンス未確認の提供元分は confirmed のみで詳細を含めない"
        },
-       "gsi": {
+       "coordinate": {
         "type": [
          "object",
          "null"
-        ]
+        ],
+        "description": "座標の由来。source=abr はアドレス・ベース・レジストリ（デジタル庁、PDL1.0）、source=osm はOpenStreetMap（ODbL、CC BY対象外）、source=csis は住所検索（地理院地図／CSISシンプルジオコーディング実験）由来の旧座標（CC BY対象外、商用・再配布可否は不明）",
+        "properties": {
+         "lat": {"type": "number"},
+         "lng": {"type": "number"},
+         "source": {"enum": ["abr", "osm", "csis"]},
+         "precision": {"type": "string"},
+         "matched_address": {"type": ["string", "null"]}
+        }
        },
        "tourism": {
         "type": [
